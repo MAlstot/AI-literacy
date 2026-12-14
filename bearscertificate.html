@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEARS AI Basics Certificate of Completion</title>
+<!--
+  BEARS AI Basics · Course Completion
+  Students type their name; the date fills in (editable). Print or save as PDF.
+  Nothing typed here is saved, stored, or sent anywhere.
+-->
+<style>
+  :root{ --green:#154734; --gold:#FFB81C; --amber:#D99A1C; --cream:#FAF6EC; --ink:#2B2B2B; --line:#D6D2C8; }
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:980px;margin:0 auto}
+  .form{border:2px solid var(--green);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .form h1{font-size:1.25rem;color:var(--green);margin:0 0 4px}
+  .form p{margin:0 0 10px;font-size:.95rem}
+  .fields{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .fields label{display:flex;flex-direction:column;font-weight:700;font-size:.9rem;color:var(--green);gap:4px}
+  .fields input{font:inherit;font-size:1rem;padding:8px 10px;border:2px solid var(--line);border-radius:8px;min-width:240px;color:var(--ink)}
+  .fields input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn{font:inherit;font-weight:700;border:2px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--green)}
+  .hint{font-size:.85rem;margin:12px 0 0}
+
+  /* certificate */
+  .cert{position:relative;aspect-ratio:11/8.5;width:100%;background:var(--cream);border:10px solid var(--green);outline:3px solid var(--gold);outline-offset:-20px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5% 8%;overflow:hidden}
+  .cert .bears{display:flex;gap:6px;margin-bottom:2%}
+  .cert .bears span{width:clamp(22px,4vw,40px);height:clamp(22px,4vw,40px);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(.8rem,2vw,1.3rem)}
+  .cert .kicker{font-family:Cambria,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-size:clamp(.7rem,1.6vw,1rem);margin:0}
+  .cert h2{font-family:Cambria,Georgia,serif;color:var(--green);font-size:clamp(1.4rem,4.4vw,2.8rem);margin:.4em 0 .2em}
+  .cert .lead{font-size:clamp(.75rem,1.6vw,1.05rem);margin:0}
+  .cert .name{font-family:Cambria,Georgia,serif;font-size:clamp(1.3rem,4.6vw,3rem);color:var(--ink);border-bottom:2px solid var(--amber);padding:0 .4em .1em;margin:.35em 0 .3em;min-width:55%;min-height:1.2em}
+  .cert .course{font-size:clamp(.8rem,1.9vw,1.25rem);margin:0}
+  .cert .course strong{color:var(--green)}
+  .cert .modules{font-size:clamp(.6rem,1.25vw,.85rem);margin:.6em 0 0;max-width:90%}
+  .cert .tag{font-family:Cambria,Georgia,serif;font-style:italic;color:var(--green);font-size:clamp(.75rem,1.6vw,1.05rem);margin:.8em 0 0}
+  .cert .foot{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:3%;gap:12px}
+  .cert .foot div{flex:1;font-size:clamp(.6rem,1.3vw,.9rem)}
+  .cert .foot .line{border-top:1.5px solid var(--ink);padding-top:4px}
+  .cert .foot .val{font-weight:700;margin-bottom:2px;min-height:1.2em}
+  .cert .bot{position:absolute;right:5%;top:6%;width:11%}
+  .cert .bot img{width:100%;display:block}
+  .cert .foot .seal{flex:0 0 17%}
+  .cert .seal svg{width:100%;height:auto;display:block}
+
+  @media print{
+    @page{size:letter landscape;margin:0}
+    body{padding:0}
+    .form,.sr{display:none!important}
+    .wrap{max-width:none}
+    .cert{width:11in;height:8.5in;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .cert h2{font-size:44px}.cert .name{font-size:46px}.cert .course{font-size:20px}.cert .kicker{font-size:15px}
+    .cert .lead,.cert .tag{font-size:17px}.cert .modules{font-size:13px}.cert .foot div{font-size:14px}
+    .cert .bears span{width:40px;height:40px;font-size:21px}
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="form" aria-labelledby="formTitle">
+    <h1 id="formTitle">Your Certificate of Completion</h1>
+    <p>Type your name the way you want it to appear, check the date, then print it or save it as a PDF. Nothing you type here is saved or sent anywhere.</p>
+    <div class="fields">
+      <label for="nm">Your name<input id="nm" type="text" autocomplete="name" maxlength="60" placeholder="First and last name"></label>
+      <label for="dt">Date completed<input id="dt" type="date"></label>
+      <button class="btn" id="print" type="button">Print or save as PDF</button>
+      <a class="btn ghost" id="newtab" href="#" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <p class="hint">To save a PDF, choose <strong>Save as PDF</strong> as the printer. If printing doesn't work inside Canvas, use <strong>Open in a new tab</strong> first.</p>
+  </section>
+
+  <div class="cert" id="cert" role="img" aria-label="">
+    <div class="bears" aria-hidden="true">
+      <span style="background:#E0C35F;color:#154734">B</span><span style="background:#688992;color:#fff">E</span><span style="background:#C98E70;color:#154734">A</span><span style="background:#8290BA;color:#fff">R</span><span style="background:#9A7C9E;color:#fff">S</span>
+    </div>
+    <p class="kicker">Baylor University</p>
+    <h2>Certificate of Completion</h2>
+    <p class="lead">This certifies that</p>
+    <div class="name" id="cName"></div>
+    <p class="course">has completed <strong>The BEARS AI Basics</strong>, an AI literacy course</p>
+    <p class="modules">Build AI Awareness · Evaluate the Ethics · Activate Your Thinking · Reach for the AI Assist · Scale Up Your Skills</p>
+    <p class="tag">AI assists. You decide.</p>
+    <div class="foot">
+      <div><div class="val" id="cDate"></div><div class="line">Date completed</div></div>
+      <div><div class="val">Academy for Teaching and Learning<br>University Libraries</div><div class="line">Baylor University</div></div>
+      <div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="#FFB81C"/>
+        <circle cx="100" cy="100" r="88" fill="#154734"/>
+        <circle cx="100" cy="100" r="60" fill="#FAF6EC"/>
+        <text font-family="Cambria,Georgia,serif" font-size="15" font-weight="700" fill="#FFB81C" letter-spacing="3"><textPath href="#ring" startOffset="0">THE BEARS AI BASICS · BAYLOR UNIVERSITY ·</textPath></text>
+        <g font-family="Calibri,Arial,sans-serif" font-weight="800" font-size="15" text-anchor="middle">
+          <rect x="49" y="62" width="19" height="19" rx="3" fill="#E0C35F"/><text x="58.5" y="77" fill="#154734">B</text>
+          <rect x="70" y="62" width="19" height="19" rx="3" fill="#688992"/><text x="79.5" y="77" fill="#fff">E</text>
+          <rect x="91" y="62" width="19" height="19" rx="3" fill="#C98E70"/><text x="100.5" y="77" fill="#154734">A</text>
+          <rect x="112" y="62" width="19" height="19" rx="3" fill="#8290BA"/><text x="121.5" y="77" fill="#fff">R</text>
+          <rect x="133" y="62" width="19" height="19" rx="3" fill="#9A7C9E"/><text x="142.5" y="77" fill="#fff">S</text>
+        </g>
+        <text x="100" y="112" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="22" font-weight="700" fill="#154734">AI</text>
+        <text x="100" y="134" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="17" font-weight="700" fill="#154734">LITERATE</text>
+        <path d="M84 142 L100 150 L116 142" fill="none" stroke="#D99A1C" stroke-width="3" stroke-linecap="round"/>
+      </svg></div>
+    </div>
+    <div class="bot"><img src="bearbotliterate.png" alt=""></div>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</div>
+
+<script>
+(function(){
+  var nm=document.getElementById('nm'), dt=document.getElementById('dt');
+  var cName=document.getElementById('cName'), cDate=document.getElementById('cDate'), cert=document.getElementById('cert');
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function nice(v){ if(!v) return ''; var p=v.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); }
+  /* A name passed in the URL (from "Open in a new tab") is read once; it is never stored. */
+  var q=new URLSearchParams(location.search);
+  nm.value=q.get('name')||''; dt.value=q.get('date')||today();
+  function update(){
+    cName.textContent=nm.value.trim();
+    cDate.textContent=nice(dt.value);
+    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, an AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Badge: The BEARS AI Basics, AI Literate.');
+    document.getElementById('newtab').href=location.pathname+'?name='+encodeURIComponent(nm.value.trim())+'&date='+encodeURIComponent(dt.value);
+    setTimeout(sendHeight,60);
+  }
+  nm.addEventListener('input',update); dt.addEventListener('input',update);
+  document.getElementById('print').addEventListener('click',function(){
+    if(!nm.value.trim()){ document.getElementById('live').textContent='Type your name first.'; nm.focus(); return; }
+    window.print();
+  });
+  update();
+
+  /* --- Canvas iframe auto-resize (correct pattern) --- */
+  var lastH=0;
+  function sendHeight(){
+    try{
+      var el=document.querySelector('.wrap'); var h=(el?el.offsetHeight:document.body.offsetHeight)+24;
+      if(Math.abs(h-lastH)<4) return; lastH=h;
+      var msg={subject:'lti.frameResize',height:h};
+      window.parent.postMessage(msg,'*'); window.parent.postMessage(JSON.stringify(msg),'*');
+    }catch(e){}
+  }
+  window.sendHeight=sendHeight;
+  window.addEventListener('load',sendHeight); window.addEventListener('resize',sendHeight);
+  if(window.ResizeObserver){ new ResizeObserver(sendHeight).observe(document.querySelector('.wrap')); }
+})();
+</script>
+</body>
+</html>
