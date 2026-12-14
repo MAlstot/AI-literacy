@@ -7,7 +7,7 @@
 <!--
   BEARS AI Basics · Module 4: Reach for the AI Assist
   Prompt Guide: take-it-with-you resource, organized like the M3 Study Strategy Toolkit.
-  Link to one section with #basics, #writing, #reading, #exam, or #problems.
+  Link to one section with #basics (Parts of a Prompt), #roles, #writing, #reading, #exam, or #problems.
   Nothing typed or copied here is saved or sent anywhere.
 -->
 <style>
@@ -17,19 +17,19 @@
     --warn:#8B2820; --warn-bg:#FDECEA;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5}
+  body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5}
   a{color:var(--blue)}
   .wrap{max-width:1000px;margin:0 auto;padding:16px}
   header.top{background:var(--green);color:#fff;border-radius:12px 12px 0 0;padding:20px 22px;border-bottom:6px solid var(--blue)}
   header.top h1{margin:0;font-size:1.6rem;line-height:1.2}
   header.top p{margin:8px 0 0;color:#E3EDE7}
-  .intro{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px 22px;margin-bottom:12px}
+  .intro{background:#fff;border:1px solid var(--line);border-top:0;box-shadow:0 2px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;padding:16px 22px;margin-bottom:12px}
   .intro p{margin:0 0 10px}
   .blank-key{background:var(--blue-pale);border-radius:4px;padding:0 4px;font-weight:600;color:var(--blue)}
   details.save{background:var(--sage);border-radius:8px;padding:10px 14px}
   details.save summary{cursor:pointer;font-weight:700;color:var(--green)}
   details.save ul{margin:8px 0 0;padding-left:20px}
-  nav.filterbar{position:sticky;top:0;z-index:20;background:var(--cream);margin:0 -16px 6px;padding:10px 16px;border-bottom:1px solid transparent;transition:box-shadow .15s,border-color .15s}
+  nav.filterbar{position:sticky;top:0;z-index:20;background:#fff;margin:0 -16px 6px;padding:10px 16px;border-bottom:1px solid transparent;transition:box-shadow .15s,border-color .15s}
   nav.filterbar.stuck{box-shadow:0 4px 10px rgba(0,0,0,.08);border-bottom-color:var(--line)}
   .filters{display:flex;gap:8px;margin:0;padding:0 0 2px;list-style:none;overflow-x:auto;scrollbar-width:thin}
   .filters li{flex:0 0 auto}
@@ -41,23 +41,29 @@
   p.sec-lead{margin:6px 0 10px;font-size:.95rem}
   h3.sub{margin:16px 0 6px;font-size:1rem;color:var(--ink)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin:8px 0}
-  .card{background:var(--blue-soft);border-top:5px solid var(--blue);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+  .card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(21,71,52,.10)}
   .card.wide{grid-column:1/-1}
-  .card.basic{background:#fff;border:1px solid var(--line);border-top:5px solid var(--green)}
+  .card.basic{background:#fff;border-top:5px solid var(--green)}
   .card.alert{background:#FBDDD8;border:2px solid var(--warn);border-top-width:2px;padding:0 0 4px;align-self:start;overflow:hidden}
   .card.alert h3{background:var(--warn);color:#fff;margin:0 0 10px;padding:9px 16px;font-size:1.05rem;display:flex;gap:8px;align-items:center}
   .card.alert p{padding:0 16px;color:#2a1a18}
   .card.role{background:var(--sage);border-top-color:var(--green)}
+  .card.role .tag{background:var(--green)}
+  .card.lvl-Opponent .tag{background:var(--green-deep)}
+  .card ol.parts{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+  .parts li{background:var(--sage);border-left:5px solid var(--green);border-radius:6px;padding:8px 12px;margin:0;font-size:.95rem}
+  .human{background:var(--green);color:#fff;border-radius:10px;padding:12px 16px;margin-top:20px}
+  .human p{margin:0;font-size:.93rem}
   .card.lvl-Reflector{background:var(--blue-soft);border-top-color:var(--blue)}
   .card.lvl-Opponent{background:var(--blue-pale);border-top-color:var(--blue-lt)}
   .card h3{margin:0 0 6px;font-size:1.05rem}
   .card p{margin:0 0 8px;font-size:.93rem}
   .card ol,.card ul{margin:0 0 8px;padding-left:20px;font-size:.93rem}
   .card li{margin:0 0 4px}
-  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mid);background:#fff;border-radius:999px;padding:2px 8px;margin:0 0 8px;align-self:flex-start}
-  .tpl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:10px 12px;margin:2px 0 8px;font-size:.92rem}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;margin:0 0 8px;align-self:flex-start}
+  .tpl{background:var(--blue-soft);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:10px 12px;margin:2px 0 8px;font-size:.92rem}
   .tpl .b{background:var(--blue-pale);border-radius:4px;padding:0 3px;color:var(--blue);font-weight:600}
-  .next{background:#fff;border-radius:6px;padding:8px 10px;font-size:.88rem;margin-top:auto}
+  .next{background:var(--sage);border-radius:6px;padding:8px 10px;font-size:.88rem;margin-top:auto}
   .row{display:flex;gap:8px;align-items:center;margin:0 0 8px}
   .copy{font:inherit;font-size:.85rem;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:6px;padding:6px 12px;cursor:pointer}
   .copy:hover{background:var(--green-deep)}
@@ -99,7 +105,8 @@
   <nav class="filterbar" id="filterbar" aria-label="Choose what to show">
     <ul class="filters" id="filters">
       <li><button type="button" data-f="all" aria-pressed="true">All</button></li>
-      <li><button type="button" data-f="basics" aria-pressed="false">Prompt Basics</button></li>
+      <li><button type="button" data-f="basics" aria-pressed="false">Parts of a Prompt</button></li>
+      <li><button type="button" data-f="roles" aria-pressed="false">Roles</button></li>
       <li><button type="button" data-f="writing" aria-pressed="false">Writing</button></li>
       <li><button type="button" data-f="reading" aria-pressed="false">Reading and Watching</button></li>
       <li><button type="button" data-f="exam" aria-pressed="false">Exam Prep</button></li>
@@ -109,6 +116,8 @@
   <p class="note" id="showing" role="status" aria-live="polite"></p>
 
   <main id="main"></main>
+
+  <div class="human"><p><strong>Bring a human into the loop.</strong> Getting help is what successful students do. At Baylor: office hours, your TA, tutoring at the Paul L. Foster Success Center, the Center for Writing Excellence, and your subject librarian.</p></div>
 
   <p class="sr" id="status" role="status" aria-live="polite"></p>
   <footer>
@@ -139,44 +148,17 @@
     ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
     ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
   ];
-  var RAILS = [
-    ["Start the right way","Next, I'll give you my work. Wait for it."],
-    ["Hold back answers","Don't show the answer until I've tried."],
-    ["Don't do my work","Don't rewrite my work. Point to the spot instead."],
-    ["One at a time","Ask one question at a time and wait for my answer."],
-    ["Stick to my material","Use only my notes and the rubric."],
-    ["Be honest","Point out weaknesses, not just strengths."],
-    ["Keep it short","Keep each response under 100 words."],
-    ["No answer shortcuts","Don't suggest answers."]
-  ];
-  var FIXES = [
-    ["It rewrote my work.","Fix the rails: \"Don't rewrite it. Point to the sentence. I'll fix it myself.\""],
-    ["It gave away the answer.","Fix the rails: \"Stop. Don't show answers until I've tried.\""],
-    ["The response is too long.","Fix the help needed or rails: \"One suggestion at a time. Under 100 words.\""],
-    ["It answered something I didn't ask.","Fix the help needed: name one goal."],
-    ["It was generic.","Fix the context: add the class, assignment, and requirements."],
-    ["It forgot its role.","Fix the role: \"Remember, you're my quiz partner.\" Still drifting? Start a new chat with your rails at the top."]
-  ];
   function basicsHTML(){
-    var h = '<p class="sec-lead">Every prompt in this guide follows the same four parts. Start here if you\'re building your own.</p><div class="grid">';
-    h += '<div class="card basic"><h3>The Four Parts</h3><ol>' +
-      '<li><strong>Context:</strong> who you are, the assignment, the requirements, and where you are in it. Paste in the directions and rubric.</li>' +
-      '<li><strong>Role:</strong> the job you want AI to do, with a short description of that job.</li>' +
-      '<li><strong>Help needed:</strong> one specific goal, so AI knows what success looks like.</li>' +
-      '<li><strong>Rails:</strong> the rules of engagement: what AI can and can\'t do, and how the conversation goes.</li></ol>' +
+    return '<p class="sec-lead">Every prompt in this guide has the same four parts.</p><div class="card basic wide">' +
+      '<ol class="parts">' +
+      '<li><strong>Context:</strong> your class, your assignment, and where you are in it. Paste the directions and rubric.</li>' +
+      '<li><strong>Role:</strong> the job you want AI to do, plus what that job does.</li>' +
+      '<li><strong>Help needed:</strong> the one specific thing you want AI to do.</li>' +
+      '<li><strong>Rails:</strong> the limits that keep AI helping you think instead of thinking for you.</li></ol>' +
       '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
-    h += '<div class="card basic"><h3>Help Needed: Name One Goal</h3><p>"Help me" and "give me feedback" make AI guess. Pick one goal at a time.</p><ul>' +
-      '<li><strong>Writing:</strong> "Tell me whether my main point is clear, and where it gets fuzzy."</li>' +
-      '<li><strong>Reading:</strong> "Ask me how and why questions about [chapter]."</li>' +
-      '<li><strong>Exam prep:</strong> "Quiz me on the study guide topics I missed last time."</li>' +
-      '<li><strong>Practice problems:</strong> "Show me which step has the error, and help me figure out why I made it. Don\'t fix it for me."</li></ul><p class="note">Each study task has a Help Needed Menu with more goals to choose from.</p></div>';
-    h += '<div class="card basic"><h3>Rails</h3><p>A role tells AI what job to do. Rails set the rules of engagement. You need both. Stack two to four.</p><ul class="rl">' +
-      RAILS.map(function(r){ return '<li><span><span class="t">' + esc(r[0]) + '</span>"' + esc(r[1]) + '"</span>' + copyBtn(r[1], r[0] + " rail", true) + '</li>'; }).join("") + '</ul></div>';
-    h += '<div class="card basic"><h3>When AI Goes Off Track, Revise</h3><p>You\'re in charge, so correct it. Ask which part needs fixing, then try again.</p><ul>' +
-      FIXES.map(function(f){ return '<li><strong>' + esc(f[0]) + '</strong> ' + esc(f[1]) + '</li>'; }).join("") + '</ul></div>';
-    h += '<div class="card basic"><h3>Check the Suggestions Before You Click</h3><p>Many AI tools offer clickable suggestions or next steps. Scan them first. If one hands you the answer or does the thinking for you, skip it and type your own. In Copilot, a suggested reply can answer the question it just asked you.</p></div>';
-    h += '<div class="card basic"><h3>Bring a Human Into the Loop</h3><p>Getting help in college is normal, and successful students do it often. AI can help you figure out what you\'re stuck on, so you walk in with better questions.</p><p><strong>At Baylor:</strong> your professor\'s office hours, your TA, tutoring at the Paul L. Foster Success Center, the Center for Writing Excellence, and your subject librarian.</p></div>';
-    h += '</div><h3 class="sub">Role Cards</h3><p class="sec-lead">A role is a title plus what that job does. The higher the role on the AI Cognitive Use Pyramid, the more of the thinking stays with you. Evidence isn\'t a role you give AI (it\'s you checking AI\'s work), and Executor fits tasks that aren\'t the learning.</p><div class="grid">';
+  }
+  function rolesHTML(){
+    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the role on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
     h += ROLES.map(function(r){
       return '<div class="card role lvl-' + r[0] + '"><span class="tag">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2]) + '</p><p class="note">Good for: ' + esc(r[3]) + '</p><div class="row" style="margin-top:auto">' + copyBtn(r[2], r[1] + " role") + '</div></div>';
     }).join("");
@@ -311,7 +293,7 @@
     return h + '</div></div></div>';
   }
 
-  var SECTIONS = [["basics","Prompt Basics",basicsHTML],["writing","Writing",function(){return taskHTML("writing");}],
+  var SECTIONS = [["basics","Parts of a Prompt",basicsHTML],["roles","Roles",rolesHTML],["writing","Writing",function(){return taskHTML("writing");}],
                   ["reading","Reading and Watching",function(){return taskHTML("reading");}],["exam","Exam Prep",function(){return taskHTML("exam");}],
                   ["problems","Practice Problems",function(){return taskHTML("problems");}]];
   var main = document.getElementById("main");
