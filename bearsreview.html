@@ -58,8 +58,9 @@
 
   /* progress */
   .progress{display:flex;align-items:center;gap:10px;margin-top:18px}
-  .bot{width:74px;text-align:center;flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--green)}
-  .bot img,.bot svg{width:64px;height:64px;display:block;margin:0 auto}
+  .bot{width:84px;text-align:center;flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--green)}
+  .bot svg{width:64px;height:64px;display:block;margin:0 auto}
+  .bot img{height:80px;width:auto;max-width:74px;object-fit:contain;display:block;margin:0 auto}
   .track{flex:1;position:relative}
   .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:2px solid var(--green);border-radius:999px;padding:4px;background:#fff}
   .seg{height:16px;border-radius:999px;background:#e8ecea}
@@ -124,8 +125,8 @@
    Each clue: points, clue (a statement), answers (phrased as questions,
    the FIRST one is correct; the game shuffles them), why (one line).
    ===================================================================== */
-const BEARBOT_LEARNER_IMG  = "";   // e.g. "bearbot-learner.png" (leave "" for the built-in drawing)
-const BEARBOT_LITERATE_IMG = "";   // e.g. "bearbot-gradcap.png"
+const BEARBOT_LEARNER_IMG  = "bearbotlearner.png";   // e.g. "bearbot-learner.png" (leave "" for the built-in drawing)
+const BEARBOT_LITERATE_IMG = "bearbotliterate.png";   // e.g. "bearbot-gradcap.png"
 
 const COLUMNS = [
   { letter:"B", module:"Module 1: Build AI Awareness",      short:"Build AI Awareness",      color:"#E0C35F", text:"#154734", clues:[
