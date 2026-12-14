@@ -70,9 +70,8 @@
       <label for="nm">Your name<input id="nm" type="text" autocomplete="name" maxlength="60" placeholder="First and last name"></label>
       <label for="dt">Date completed<input id="dt" type="date"></label>
       <button class="btn" id="print" type="button">Print or save as PDF</button>
-      <a class="btn ghost" id="newtab" href="#" target="_blank" rel="noopener">Open in a new tab</a>
     </div>
-    <p class="hint">To save a PDF, choose <strong>Save as PDF</strong> as the printer. If printing doesn't work inside Canvas, use <strong>Open in a new tab</strong> first.</p>
+    <p class="hint">To save a PDF, choose <strong>Save as PDF</strong> as the printer.</p>
   </section>
 
   <div class="cert" id="cert" role="img" aria-label="">
@@ -111,14 +110,11 @@
   var cName=document.getElementById('cName'), cDate=document.getElementById('cDate'), cert=document.getElementById('cert');
   function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function nice(v){ if(!v) return ''; var p=v.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); }
-  /* A name passed in the URL (from "Open in a new tab") is read once; it is never stored. */
-  var q=new URLSearchParams(location.search);
-  nm.value=q.get('name')||''; dt.value=q.get('date')||today();
+  nm.value=''; dt.value=today();
   function update(){
     cName.textContent=nm.value.trim();
     cDate.textContent=nice(dt.value);
     cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, a foundational AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
-    document.getElementById('newtab').href=location.pathname+'?name='+encodeURIComponent(nm.value.trim())+'&date='+encodeURIComponent(dt.value);
     setTimeout(sendHeight,60);
   }
   nm.addEventListener('input',update); dt.addEventListener('input',update);
