@@ -101,9 +101,9 @@
           <rect x="112" y="62" width="19" height="19" rx="3" fill="#8290BA"/><text x="121.5" y="77" fill="#fff">R</text>
           <rect x="133" y="62" width="19" height="19" rx="3" fill="#9A7C9E"/><text x="142.5" y="77" fill="#fff">S</text>
         </g>
-        <text x="100" y="112" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="22" font-weight="700" fill="#154734">AI</text>
-        <text x="100" y="134" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="17" font-weight="700" fill="#154734">LITERATE</text>
-        <path d="M84 142 L100 150 L116 142" fill="none" stroke="#D99A1C" stroke-width="3" stroke-linecap="round"/>
+        <text x="100" y="104" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="12.5" font-weight="700" fill="#154734" letter-spacing="1">FOUNDATIONAL</text>
+        <text x="100" y="125" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" font-weight="700" fill="#154734">AI</text>
+        <text x="100" y="142" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="13" font-weight="700" fill="#154734" letter-spacing="1">LITERACY</text>
       </svg></div>
     </div>
     <div class="bot"><img src="bearbotliterate.png" alt=""></div>
@@ -123,7 +123,7 @@
   function update(){
     cName.textContent=nm.value.trim();
     cDate.textContent=nice(dt.value);
-    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, an AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Badge: The BEARS AI Basics, AI Literate.');
+    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, an AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
     document.getElementById('newtab').href=location.pathname+'?name='+encodeURIComponent(nm.value.trim())+'&date='+encodeURIComponent(dt.value);
     setTimeout(sendHeight,60);
   }
