@@ -28,8 +28,7 @@
   /* certificate */
   .cert{position:relative;aspect-ratio:11/8.5;width:100%;background:var(--cream);border:10px solid var(--green);outline:3px solid var(--gold);outline-offset:-20px;
         display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5% 8%;overflow:hidden}
-  .cert .bears{display:flex;gap:6px;margin-bottom:2%}
-  .cert .bears span{width:clamp(22px,4vw,40px);height:clamp(22px,4vw,40px);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(.8rem,2vw,1.3rem)}
+  .cert .bearsword{font-family:Cambria,Georgia,serif;font-weight:700;letter-spacing:.35em;color:var(--amber);font-size:clamp(1rem,2.6vw,1.7rem);margin:0 0 .3em;padding-left:.35em}
   .cert .kicker{font-family:Cambria,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-size:clamp(.7rem,1.6vw,1rem);margin:0}
   .cert h2{font-family:Cambria,Georgia,serif;color:var(--green);font-size:clamp(1.4rem,4.4vw,2.8rem);margin:.4em 0 .2em}
   .cert .lead{font-size:clamp(.75rem,1.6vw,1.05rem);margin:0}
@@ -55,7 +54,7 @@
     .cert{width:11in;height:8.5in;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .cert h2{font-size:44px}.cert .name{font-size:46px}.cert .course{font-size:20px}.cert .kicker{font-size:15px}
     .cert .lead,.cert .tag{font-size:17px}.cert .modules{font-size:13px}.cert .foot div{font-size:14px}
-    .cert .bears span{width:40px;height:40px;font-size:21px}
+    .cert .bearsword{font-size:28px}
   }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -75,9 +74,7 @@
   </section>
 
   <div class="cert" id="cert" role="img" aria-label="">
-    <div class="bears" aria-hidden="true">
-      <span style="background:#E0C35F;color:#154734">B</span><span style="background:#688992;color:#fff">E</span><span style="background:#C98E70;color:#154734">A</span><span style="background:#8290BA;color:#fff">R</span><span style="background:#9A7C9E;color:#fff">S</span>
-    </div>
+    <p class="bearsword" aria-hidden="true">BEARS</p>
     <p class="kicker">Baylor University</p>
     <h2>Certificate of Completion</h2>
     <p class="lead">This certifies that</p>
@@ -94,13 +91,8 @@
         <circle cx="100" cy="100" r="88" fill="#154734"/>
         <circle cx="100" cy="100" r="60" fill="#FAF6EC"/>
         <text font-family="Cambria,Georgia,serif" font-size="15" font-weight="700" fill="#FFB81C" letter-spacing="3"><textPath href="#ring" startOffset="0">THE BEARS AI BASICS · BAYLOR UNIVERSITY ·</textPath></text>
-        <g font-family="Calibri,Arial,sans-serif" font-weight="800" font-size="15" text-anchor="middle">
-          <rect x="49" y="62" width="19" height="19" rx="3" fill="#E0C35F"/><text x="58.5" y="77" fill="#154734">B</text>
-          <rect x="70" y="62" width="19" height="19" rx="3" fill="#688992"/><text x="79.5" y="77" fill="#fff">E</text>
-          <rect x="91" y="62" width="19" height="19" rx="3" fill="#C98E70"/><text x="100.5" y="77" fill="#154734">A</text>
-          <rect x="112" y="62" width="19" height="19" rx="3" fill="#8290BA"/><text x="121.5" y="77" fill="#fff">R</text>
-          <rect x="133" y="62" width="19" height="19" rx="3" fill="#9A7C9E"/><text x="142.5" y="77" fill="#fff">S</text>
-        </g>
+        <text x="100" y="80" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="17" font-weight="700" fill="#D99A1C" letter-spacing="5">BEARS</text>
+        <line x1="72" y1="88" x2="128" y2="88" stroke="#D99A1C" stroke-width="1.5"/>
         <text x="100" y="104" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="12.5" font-weight="700" fill="#154734" letter-spacing="1">FOUNDATIONAL</text>
         <text x="100" y="125" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" font-weight="700" fill="#154734">AI</text>
         <text x="100" y="142" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="13" font-weight="700" fill="#154734" letter-spacing="1">LITERACY</text>
