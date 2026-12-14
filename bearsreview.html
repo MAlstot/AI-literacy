@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEARS Review Game</title>
+<style>
+  :root{
+    --green:#154734; --gold:#FFB81C; --ink:#1f2a2e; --paper:#ffffff; --mist:#f1f4f3; --line:#d5ddd9;
+    --ok:#1e6b3a; --miss:#9b2c2c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.5rem;color:var(--green);margin:0 0 2px}
+  .sub{margin:0 0 12px;font-size:.95rem}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:3px solid var(--gold);padding-bottom:8px;margin-bottom:12px}
+  .score{font-weight:700;color:var(--green);font-size:1.05rem}
+  button{font:inherit;cursor:pointer}
+  .btn{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:8px;padding:6px 12px;font-weight:600}
+  .btn:hover{background:var(--mist)}
+  .btn.primary{background:var(--green);color:#fff}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* board */
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .colhead{border-radius:8px;text-align:center;padding:6px 2px;font-weight:800;font-size:2rem;line-height:1.1;position:relative}
+  .colhead .meta{display:block;background:#fff;color:var(--ink);border-radius:0 0 6px 6px;margin:6px -2px -6px;padding:3px 2px;font-size:.74rem;font-weight:700;line-height:1.25;border:2px solid var(--c);border-top:0}
+  .colhead .meta .pts{display:block;font-weight:600}
+  .tile{perspective:600px;height:62px}
+  .tile button{width:100%;height:100%;border:0;background:none;padding:0}
+  .card{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:800;font-size:1.35rem}
+  .front{background:var(--green);color:var(--gold);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+  .back{transform:rotateY(180deg);background:var(--mist);color:var(--ink);font-size:.95rem;font-weight:700;border:2px solid var(--line)}
+  .tile.flipped .card{transform:rotateY(180deg)}
+  .tile.open .front{outline:4px solid var(--gold);outline-offset:-4px}
+  .back.right{color:var(--ok)} .back.wrong{color:var(--miss)}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+  /* clue panel */
+  .panel{margin-top:14px;border:2px solid var(--green);border-radius:10px;padding:14px;background:#fff}
+  .panel[hidden]{display:none}
+  .panel .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem;margin-bottom:6px;background:#fff;color:var(--ink);border:3px solid var(--c)}
+  .panel h2{font-size:1.05rem;margin:0 0 4px;color:var(--green)}
+  .clue{font-size:1.15rem;font-weight:600;margin:4px 0 10px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;border:2px solid var(--line);background:var(--mist);border-radius:8px;padding:9px 12px;color:var(--ink)}
+  .opt:hover:not([disabled]){border-color:var(--green)}
+  .opt[disabled]{cursor:default}
+  .opt.correct{border-color:var(--ok);background:#e3f1e8}
+  .opt.chosen.incorrect{border-color:var(--miss);background:#f8e6e6}
+  .mark{font-weight:800;margin-right:6px}
+  .fb{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--mist)}
+  .fb strong{display:block}
+  .fb .revisit{margin-top:4px;font-weight:600}
+  .panel .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+
+  /* progress */
+  .progress{display:flex;align-items:center;gap:10px;margin-top:18px}
+  .bot{width:84px;text-align:center;flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--green)}
+  .bot svg{width:64px;height:64px;display:block;margin:0 auto}
+  .bot img{height:80px;width:auto;max-width:74px;object-fit:contain;display:block;margin:0 auto}
+  .track{flex:1;position:relative}
+  .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:2px solid var(--green);border-radius:999px;padding:4px;background:#fff}
+  .seg{height:16px;border-radius:999px;background:#e8ecea}
+  .seg.done{background:var(--c)}
+  .trackLabel{font-size:.85rem;margin-top:4px;text-align:center}
+  .win{margin-top:14px;border:3px solid var(--gold);border-radius:10px;padding:14px;text-align:center;background:#fffaf0}
+  .win[hidden]{display:none}
+  .win h2{color:var(--green);margin:0 0 6px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .how{font-size:.9rem;margin:0 0 10px}
+  @media (max-width:560px){.colhead{font-size:1.4rem}.colhead .meta .nm{display:none}.tile{height:48px}.face{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="topbar">
+    <div>
+      <h1>BEARS Review Game</h1>
+      <p class="sub">Pick a tile, read the clue, and answer in the form of a question.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="score" id="score" aria-live="polite">Score: 0</span>
+      <button class="btn" id="restart" type="button">Start over</button>
+    </div>
+  </div>
+  <p class="how">Earn 500 points in a column to clear it. Each cleared column moves Bearbot closer to AI literate. Higher points mean harder clues. Nothing is saved or graded.</p>
+
+  <div class="board" id="board"></div>
+
+  <section class="panel" id="panel" hidden aria-labelledby="panelTitle">
+    <span class="tag" id="panelTag"></span>
+    <h2 id="panelTitle" tabindex="-1">Clue</h2>
+    <p class="clue" id="clue"></p>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices"></div>
+    <div class="fb" id="fb" hidden role="status"></div>
+    <div class="actions" id="panelActions" hidden>
+      <button class="btn primary" id="backBtn" type="button">Back to the board</button>
+      <button class="btn" id="retryCol" type="button" hidden>Retry this column</button>
+    </div>
+  </section>
+
+  <div class="progress" aria-label="Bearbot's progress">
+    <div class="bot" id="botStart"></div>
+    <div class="track">
+      <div class="bar" id="bar"></div>
+      <div class="trackLabel" id="trackLabel">0 of 5 columns cleared</div>
+    </div>
+    <div class="bot" id="botEnd"></div>
+  </div>
+
+  <section class="win" id="win" hidden aria-labelledby="winTitle">
+    <h2 id="winTitle" tabindex="-1">Bearbot is AI literate!</h2>
+    <p>You cleared all five BEARS columns. You're ready for the knowledge check.</p>
+    <button class="btn primary" id="again" type="button">Play again</button>
+  </section>
+  <div class="sr" id="announce" aria-live="assertive"></div>
+</div>
+
+<script>
+/* =====================================================================
+   EDITABLE DATA. Change images, column labels, or clues here only.
+   Each clue: points, clue (a statement), answers (phrased as questions,
+   the FIRST one is correct; the game shuffles them), why (one line).
+   ===================================================================== */
+const BEARBOT_LEARNER_IMG  = "bearbotlearner.png";   // e.g. "bearbot-learner.png" (leave "" for the built-in drawing)
+const BEARBOT_LITERATE_IMG = "bearbotliterate.png";   // e.g. "bearbot-gradcap.png"
+
+const COLUMNS = [
+  { letter:"B", module:"Module 1: Build AI Awareness",      short:"Build AI Awareness",      color:"#E0C35F", text:"#154734", clues:[
+    { points:100, clue:"This kind of AI creates new text, images, or code in response to a prompt.",
+      answers:["What is generative AI?","What is a search engine?","What is a recommendation algorithm?","What is a spell checker?"],
+      why:"Generative AI makes new content from patterns. It doesn't look up an existing answer." },
+    { points:200, clue:"Before a chatbot can work with your words, it breaks them into these small units and turns them into numbers.",
+      answers:["What are tokens?","What are keywords?","What are hashtags?","What are footnotes?"],
+      why:"AI doesn't understand language the way people do. It works with tokens converted into numbers." },
+    { points:300, clue:"A chatbot greets you by name in a brand-new chat. This feature, not retraining, explains it.",
+      answers:["What is memory, a saved note about you added to new chats?","What is the model learning from you overnight?","What is a look-up of your student records?","What is a name it picked up from another user's chat?"],
+      why:"Chat is not training. With memory on, the tool saves notes about you. The model itself doesn't change." },
+    { points:400, clue:"An AI confidently gives you a citation for a study that turns out not to exist.",
+      answers:["What is a hallucination?","What is a typo in a real citation?","What is a broken internet connection?","What is an article the journal deleted?"],
+      why:"The model predicted text shaped like a citation, with no real study behind it. Confident is not correct." },
+    { points:500, clue:"Name both reasons a confident AI answer can still be wrong: how it builds the answer, and what it builds from.",
+      answers:["What is predicting the next word from patterns in its training data, without checking facts?","What is copying the most popular website and summarizing it?","What is looking answers up in a fact database that may be out of date?","What is a person reviewing each answer before you see it?"],
+      why:"AI predicts from patterns in its training data. It doesn't check facts, so you keep a human in the loop." }
+  ]},
+  { letter:"E", module:"Module 2: Evaluate the Ethics",      short:"Evaluate the Ethics",     color:"#688992", text:"#ffffff", clues:[
+    { points:100, clue:"This tells your instructor what AI did in your process, even when none of its words are in your paper.",
+      answers:["What is a disclosure?","What is a citation?","What is a bibliography?","What is a rubric?"],
+      why:"Cite what AI wrote. Disclose what AI did." },
+    { points:200, clue:"You keep one sentence AI wrote, word for word, in your paper. You owe this.",
+      answers:["What is a citation?","What is nothing, since AI isn't a person?","What is a disclosure only?","What is nothing, as long as you change a word or two?"],
+      why:"Words AI wrote need a citation, even though AI isn't an author." },
+    { points:300, clue:"AI explains a war almost entirely from one country's point of view. This type of bias is the likely cause.",
+      answers:["What is training data bias?","What is evaluation bias?","What is proxy data bias?","What is algorithm design bias?"],
+      why:"If most of the text AI learned from tells one side, its answer will too. Ask whose perspective is missing." },
+    { points:400, clue:"These two Baylor tools keep what you enter in a protected environment that isn't used to train future models.",
+      answers:["What are Copilot and Box AI?","What are ChatGPT and Gemini?","What are any tools that require a login?","What are Canvas and Google Docs?"],
+      why:"Baylor's agreements with Microsoft and Box limit what happens to what you submit." },
+    { points:500, clue:"Even inside Copilot, you can't upload these, because a protected tool covers where a file goes, not your right to share it.",
+      answers:["What are library database articles?","What are your own class notes?","What is your own essay draft?","What is your own weekly schedule?"],
+      why:"Baylor's publisher licenses rule out library content in any AI tool. Share your notes, not the source." }
+  ]},
+  { letter:"A", module:"Module 3: Activate Your Thinking",   short:"Activate Your Thinking",  color:"#C98E70", text:"#154734", clues:[
+    { points:100, clue:"A buzzing phone adds this kind of cognitive load: effort that isn't part of the learning.",
+      answers:["What is extraneous load?","What is germane load?","What is intrinsic load?","What is no load, if you don't reply?"],
+      why:"Extraneous load clutters your workbench. Cut it." },
+    { points:200, clue:"Rereading until a page feels familiar can trick you into thinking you know it. This is the name for that trap.",
+      answers:["What is the fluency trap?","What is the testing effect?","What is spaced practice?","What is chunking?"],
+      why:"Familiar is not known. Test it by explaining without looking." },
+    { points:300, clue:"Pulling information from memory, then checking it, strengthens it more than rereading does. This is the name for that effect.",
+      answers:["What is the testing effect?","What is the fluency trap?","What is dual coding?","What is extraneous load?"],
+      why:"Retrieval takes effort, and that effort makes the memory stronger." },
+    { points:400, clue:"You sketch how the parts of a cell connect and label each part in your own words. This encoding strategy pairs pictures with words.",
+      answers:["What is dual coding?","What is elaboration?","What is highlighting?","What is chunking?"],
+      why:"Dual coding pairs a picture with your own words that explain it." },
+    { points:500, clue:"Short self-quiz sessions spread across the week, with sleep in between, combine these three.",
+      answers:["What are retrieval, spacing, and consolidation?","What are rereading, highlighting, and cramming?","What are chunking, dual coding, and elaboration?","What are summarizing, outlining, and recopying?"],
+      why:"Quiz yourself (retrieval), spread it out (spacing), and sleep (consolidation)." }
+  ]},
+  { letter:"R", module:"Module 4: Reach for the AI Assist",  short:"Reach for the AI Assist", color:"#8290BA", text:"#ffffff", clues:[
+    { points:100, clue:"These are the four parts of an effective prompt.",
+      answers:["What are context, role, help needed, and rails?","What are topic, length, tone, and format?","What are question, answer, check, and repeat?","What are goal, deadline, grade, and rubric?"],
+      why:"Context sets up the task, role names the job, help needed names the exact help, and rails set the limits." },
+    { points:200, clue:"\"Don't rewrite it. Point to the problem.\" is an example of this prompt part.",
+      answers:["What is a rail?","What is a role?","What is context?","What is help needed?"],
+      why:"Rails are the limits that keep AI helping you think instead of thinking for you." },
+    { points:300, clue:"You type \"Fix this paragraph\" with no role, and AI takes this role on the AI Cognitive Use Pyramid.",
+      answers:["What is Executor?","What is Scaffold?","What is Reflector?","What is Opponent?"],
+      why:"With no role, AI defaults to doing the task for you." },
+    { points:400, clue:"You want AI to poke holes in your thesis instead of praising it. This is the role you give it.",
+      answers:["What is a skeptical reader?","What is a quiz partner?","What is a feedback coach?","What is a study guide builder?"],
+      why:"A skeptical reader questions your claims and shows where the evidence is thin." },
+    { points:500, clue:"Add these two rails to turn an AI quiz into real retrieval practice.",
+      answers:["What are \"Ask one question at a time\" and \"Don't show the answer until I've tried\"?","What are \"Explain each topic first\" and \"Then quiz me\"?","What are \"Give me all the answers\" and \"I'll check myself\"?","What are \"Keep it short\" and \"Use bullet points\"?"],
+      why:"Rails that make you try first turn a quiz into retrieval practice." }
+  ]},
+  { letter:"S", module:"Module 5: Scale Up Your Skills",     short:"Scale Up Your Skills",    color:"#9A7C9E", text:"#ffffff", clues:[
+    { points:100, clue:"An AI notebook answers from these, which you choose.",
+      answers:["What are the sources you add?","What is the whole internet?","What are other students' notebooks?","What are your Canvas grades?"],
+      why:"You pick what a notebook reads." },
+    { points:200, clue:"In Lab 1, you delegate this kind of work to AI and keep the learning for yourself.",
+      answers:["What is planning your week?","What is writing your paper?","What is taking your quiz?","What is reading your chapters?"],
+      why:"Delegate the planning. Keep the learning." },
+    { points:300, clue:"Copilot Notebook sits inside this, so what you add stays protected.",
+      answers:["What is the Baylor environment?","What is the open internet?","What is your phone's storage?","What is a shared class folder?"],
+      why:"Sign in with your Baylor account, and Copilot Notebook stays inside the Baylor environment." },
+    { points:400, clue:"Scopus AI gives you a summary with numbered citations. This is your next step.",
+      answers:["What is opening the cited articles and checking the summary against them?","What is copying the summary into your paper?","What is trusting it, since it's a library tool?","What is ending your search, since it found the key studies?"],
+      why:"AI research tools are a starting point. Always double-check." },
+    { points:500, clue:"You need both of these before you add your professor's slides to a study notebook.",
+      answers:["What are her permission and a tool inside the Baylor environment?","What are a free account and a fast connection?","What are a summary and a citation?","What are her syllabus and a due date?"],
+      why:"Permission comes from the owner. The Baylor environment protects where the file goes." }
+  ]}
+];
+const CLEAR_AT = 500;
+
+/* =====================================================================
+   GAME CODE (no edits needed below)
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let state;
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function newColState(col){ return { earned:0, cleared:false, tiles: col.clues.map(c=>({done:false, right:null, order:shuffle(c.answers.map((t,i)=>({t,ok:i===0})))})) }; }
+function init(){ state={ score:0, cols: COLUMNS.map(newColState), open:null }; render(); $('panel').hidden=true; $('win').hidden=true; }
+
+function botSVG(cap){
+  return `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="18" r="8" fill="#154734"/><circle cx="48" cy="18" r="8" fill="#154734"/>
+    <rect x="12" y="16" width="40" height="34" rx="14" fill="#154734"/>
+    <rect x="19" y="26" width="26" height="14" rx="6" fill="#e8ecea"/>
+    <circle cx="27" cy="33" r="3" fill="#154734"/><circle cx="37" cy="33" r="3" fill="#154734"/>
+    <rect x="26" y="44" width="12" height="3" rx="1.5" fill="#FFB81C"/>
+    ${cap?'<polygon points="32,2 58,12 32,22 6,12" fill="#1f2a2e"/><rect x="22" y="13" width="20" height="6" fill="#1f2a2e"/><line x1="56" y1="12" x2="56" y2="24" stroke="#FFB81C" stroke-width="2"/><circle cx="56" cy="25" r="2" fill="#FFB81C"/>':''}
+  </svg>`;
+}
+function botHTML(img,cap,label){ return (img?`<img src="${img}" alt="">`:botSVG(cap)) + `<span>${label}</span>`; }
+
+function canStillClear(ci){
+  const c=state.cols[ci]; if(c.cleared) return true;
+  const left = COLUMNS[ci].clues.reduce((s,cl,ti)=> s + (c.tiles[ti].done?0:cl.points),0);
+  return c.earned + left >= CLEAR_AT;
+}
+
+function render(){
+  const b=$('board'); b.innerHTML='';
+  COLUMNS.forEach((col,ci)=>{
+    const h=document.createElement('div'); h.className='colhead';
+    h.style.background=col.color; h.style.color=col.text; h.style.setProperty('--c',col.color);
+    const cs=state.cols[ci];
+    h.innerHTML=`<span aria-hidden="true">${col.letter}</span><span class="sr">${col.module}</span><span class="meta"><span class="nm" aria-hidden="true">${col.short}</span><span class="pts">${cs.cleared?'Cleared!':cs.earned+' / '+CLEAR_AT}</span></span>`;
+    h.style.gridColumn=(ci+1); h.style.gridRow=1; b.appendChild(h);
+    col.clues.forEach((cl,ti)=>{
+      const t=cs.tiles[ti]; const wrap=document.createElement('div');
+      wrap.className='tile'+(t.done?' flipped':'')+(state.open&&state.open[0]===ci&&state.open[1]===ti?' open':'');
+      wrap.style.gridColumn=(ci+1); wrap.style.gridRow=ti+2;
+      const btn=document.createElement('button'); btn.type='button';
+      const status = t.done ? (t.right?', answered correctly':', missed') : '';
+      btn.setAttribute('aria-label', `${col.letter}, ${col.short}, ${cl.points} points${status}`);
+      if(t.done || cs.cleared){ btn.disabled = true; }
+      btn.innerHTML=`<div class="card"><div class="face front" aria-hidden="true">${cl.points}</div><div class="face back ${t.done?(t.right?'right':'wrong'):''}" aria-hidden="true">${t.done?(t.right?'&#10003; ':'&#10007; ')+cl.points:''}</div></div>`;
+      if(cs.cleared && !t.done){ btn.querySelector('.front').style.opacity='.35'; }
+      btn.addEventListener('click',()=>openClue(ci,ti));
+      wrap.appendChild(btn); b.appendChild(wrap);
+    });
+  });
+  $('score').textContent='Score: '+state.score;
+  const n=state.cols.filter(c=>c.cleared).length;
+  $('bar').innerHTML=COLUMNS.map((c,i)=>`<div class="seg ${state.cols[i].cleared?'done':''}" style="--c:${c.color}" title="${c.letter}: ${state.cols[i].cleared?'cleared':'not cleared'}"></div>`).join('');
+  $('trackLabel').textContent=`${n} of 5 columns cleared`;
+  $('botStart').innerHTML=botHTML(BEARBOT_LEARNER_IMG,false,'Learner');
+  $('botEnd').innerHTML=botHTML(BEARBOT_LITERATE_IMG,true,'AI Literate');
+  setTimeout(sendHeight,80);
+}
+
+function openClue(ci,ti){
+  const col=COLUMNS[ci], cl=col.clues[ti], t=state.cols[ci].tiles[ti];
+  state.open=[ci,ti]; render();
+  const tag=$('panelTag'); tag.textContent=`${col.letter} for ${cl.points}`; tag.style.setProperty('--c',col.color);
+  $('panelTitle').textContent=col.module;
+  $('clue').textContent=cl.clue;
+  $('fb').hidden=true; $('panelActions').hidden=true; $('retryCol').hidden=true;
+  const o=$('opts'); o.innerHTML='';
+  t.order.forEach((a,k)=>{
+    const bt=document.createElement('button'); bt.type='button'; bt.className='opt';
+    bt.innerHTML=`<span class="mark" aria-hidden="true">${'ABCD'[k]}.</span>${a.t.replace(/</g,'&lt;')}`;
+    bt.addEventListener('click',()=>answer(ci,ti,k));
+    o.appendChild(bt);
+  });
+  $('panel').hidden=false; $('panelTitle').focus(); $('panel').scrollIntoView({block:'nearest'});
+  setTimeout(sendHeight,80);
+}
+
+function answer(ci,ti,k){
+  const col=COLUMNS[ci], cl=col.clues[ti], cs=state.cols[ci], t=cs.tiles[ti];
+  const right=t.order[k].ok; t.done=true; t.right=right; state.lastCol=ci;
+  [...$('opts').children].forEach((b,i)=>{ b.disabled=true;
+    if(t.order[i].ok){ b.classList.add('correct'); b.insertAdjacentHTML('beforeend',' <strong>(correct answer)</strong>'); }
+    if(i===k){ b.classList.add('chosen'); if(!right){ b.classList.add('incorrect'); b.insertAdjacentHTML('beforeend',' <strong>(your answer)</strong>'); } }
+  });
+  let msg;
+  if(right){ state.score+=cl.points; cs.earned+=cl.points; msg=`<strong>Correct! +${cl.points}</strong>${cl.why}`; }
+  else { msg=`<strong>Not quite.</strong>${cl.why}<div class="revisit">Revisit ${col.module}.</div>`; }
+  let extra='';
+  if(!cs.cleared && cs.earned>=CLEAR_AT){ cs.cleared=true; extra=`<div class="revisit">You cleared ${col.letter}! Bearbot moves one step closer to AI literate.</div>`; }
+  else if(!canStillClear(ci)){ extra=`<div class="revisit">${col.letter} can't reach ${CLEAR_AT} now. Retry this column for a fresh try.</div>`; $('retryCol').hidden=false; }
+  $('fb').innerHTML=msg+extra; $('fb').hidden=false; $('panelActions').hidden=false;
+  $('announce').textContent = right?`Correct. ${cl.points} points.`:`Not quite. The correct answer is: ${cl.answers[0]}`;
+  state.open=null; render();
+  if(state.cols.every(c=>c.cleared)){ $('win').hidden=false; }
+  setTimeout(sendHeight,80);
+}
+
+function backToBoard(){
+  $('panel').hidden=true;
+  if(state.cols.every(c=>c.cleared)){ $('winTitle').focus(); }
+  else { const first=[...$('board').querySelectorAll('button:not([disabled])')][0]; if(first) first.focus(); }
+  setTimeout(sendHeight,80);
+}
+$('backBtn').addEventListener('click',backToBoard);
+$('retryCol').addEventListener('click',()=>{
+  const idx=state.lastCol; const cs=state.cols[idx];
+  state.score-=cs.earned; state.cols[idx]=newColState(COLUMNS[idx]); $('panel').hidden=true; render();
+  const firstTile=$('board').querySelectorAll('.tile button')[idx*5]; if(firstTile) firstTile.focus();
+});
+$('restart').addEventListener('click',init);
+$('again').addEventListener('click',()=>{ init(); $('board').querySelector('button').focus(); });
+
+/* --- Canvas iframe auto-resize (correct pattern) --- */
+var lastH = 0;
+function sendHeight(){
+  try{
+    var el = document.querySelector('.wrap');
+    var h = (el ? el.offsetHeight : document.body.offsetHeight) + 24;
+    if (Math.abs(h - lastH) < 4) return;
+    lastH = h;
+    var msg = {subject:'lti.frameResize', height:h};
+    window.parent.postMessage(msg,'*');
+    window.parent.postMessage(JSON.stringify(msg),'*');
+  }catch(e){}
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if(window.ResizeObserver){ new ResizeObserver(sendHeight).observe(document.querySelector('.wrap')); }
+
+init();
+</script>
+</body>
+</html>
