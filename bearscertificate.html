@@ -28,7 +28,8 @@
   /* certificate */
   .cert{position:relative;aspect-ratio:11/8.5;width:100%;background:var(--cream);border:10px solid var(--green);outline:3px solid var(--gold);outline-offset:-20px;
         display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5% 8%;overflow:hidden}
-  .cert .bearsword{font-family:Cambria,Georgia,serif;font-weight:700;letter-spacing:.35em;color:#8A6A14;font-size:clamp(1rem,2.6vw,1.7rem);margin:0 0 .3em;padding-left:.35em}
+  .cert .bu{width:22%;height:auto;display:block;margin:0 0 2.2%}
+  .cert .bearsword{font-family:Cambria,Georgia,serif;font-weight:700;letter-spacing:.08em;color:#8A6A14;font-size:clamp(1rem,2.6vw,1.7rem);margin:0 0 .3em}
   .cert .kicker{font-family:Cambria,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-size:clamp(.7rem,1.6vw,1rem);margin:0}
   .cert h2{font-family:Cambria,Georgia,serif;color:var(--green);font-size:clamp(1.4rem,4.4vw,2.8rem);margin:.4em 0 .2em}
   .cert .lead{font-size:clamp(.75rem,1.6vw,1.05rem);margin:0}
@@ -54,7 +55,8 @@
     .cert{width:11in;height:8.5in;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .cert h2{font-size:44px}.cert .name{font-size:46px}.cert .course{font-size:20px}.cert .kicker{font-size:15px}
     .cert .lead,.cert .tag{font-size:17px}.cert .modules{font-size:13px}.cert .foot div{font-size:14px}
-    .cert .bearsword{font-size:28px}
+    .cert .bu{width:22%;height:auto;display:block;margin:0 0 2.2%}
+  .cert .bearsword{font-size:28px}
   }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -74,14 +76,14 @@
   </section>
 
   <div class="cert" id="cert" role="img" aria-label="">
-    <p class="bearsword" aria-hidden="true">BEARS</p>
-    <p class="kicker">Baylor University</p>
+    <img class="bu" src="baylorstackedgreen.png" alt="">
+    <p class="bearsword">The BEARS AI Basics</p>
     <h2>Certificate of Completion</h2>
     <p class="lead">This certifies that</p>
     <div class="name" id="cName"></div>
-    <p class="course">has completed <strong>The BEARS AI Basics</strong>, a foundational AI literacy course</p>
+    <p class="course">has completed this foundational AI literacy course</p>
     <p class="modules">Build AI Awareness · Evaluate the Ethics · Activate Your Thinking · Reach for the AI Assist · Scale Up Your Skills</p>
-    <p class="tag">AI assists. You decide.</p>
+    <p class="tag">With knowledge, intentionality, and integrity, for human flourishing.</p>
     <div class="foot">
       <div><div class="val" id="cDate"></div><div class="line">Date completed</div></div>
       <div><div class="val">Academy for Teaching and Learning<br>University Libraries</div><div class="line">Baylor University</div></div>
