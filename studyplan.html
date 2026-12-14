@@ -132,7 +132,7 @@
   };
 
   /* Same ids as the Study Check-Up, in the future tense, plus four Module 3
-     strategies. Both lists hold the same 10 habits: five fluency traps and five strategies. */
+     strategies. Both lists hold the same 12 habits: five fluency traps and seven strategies. */
   var Q2 = {
     title: "What will you do?",
     help: "Check everything you plan to do. Be honest: it\u2019s fine to keep some old habits.",
@@ -144,8 +144,10 @@
       { id: 5,  text: "Copy my notes over to make them neat", tag: "fragile" },
       { id: 21, text: "Draw a concept map from memory, then check my notes", tag: "durable" },
       { id: 16, text: "Work through the professor\u2019s study guide with my notes open", tag: "fragile" },
-      { id: 6,  text: "Ask myself \u201cwhy?\u201d or \u201chow?\u201d and explain it in my own words", tag: "durable" },
+      { id: 25, text: "Answer the professor\u2019s study guide with my notes closed, then check to see what needs more review", tag: "durable" },
       { id: 7,  text: "Ask AI to summarize the reading or the lecture", tag: "fragile" },
+      { id: 26, text: "Read actively: preview the headings and visuals, and set a purpose before I start reading", tag: "durable" },
+      { id: 6,  text: "Ask myself \u201cwhy?\u201d or \u201chow?\u201d and explain it in my own words", tag: "durable" },
       { id: 24, text: "Study in short sessions spread over several days", tag: "durable" }
     ]
   };
@@ -174,6 +176,8 @@
     2:  "<b>Brain dump, then check.</b> Retrieval practice: pull it out first, then fix what you missed.",
     9:  "<b>Answer before you check.</b> Flashcard, practice question, or AI quiz: the pause where you try to remember is where the learning happens.",
     21: "<b>Concept map from memory.</b> Rebuilding how ideas connect, then checking, is retrieval and schema building at once.",
+    25: "<b>Study guide, notes closed.</b> Answering from memory first shows what you don\u2019t know yet, so your next session goes where it\u2019s needed.",
+    26: "<b>Read with a plan.</b> Previewing and setting a purpose give new ideas somewhere to land, so you\u2019re not juggling them all at once.",
     6:  "<b>Why and how, in your own words.</b> Elaboration: it gives new ideas something to stick to.",
     24: "<b>Short sessions over several days.</b> Each return, with sleep in between, makes the memory stronger."
   };
