@@ -82,7 +82,7 @@
     <h2>Certificate of Completion</h2>
     <p class="lead">This certifies that</p>
     <div class="name" id="cName"></div>
-    <p class="course">has completed <strong>The BEARS AI Basics</strong>, an AI literacy course</p>
+    <p class="course">has completed <strong>The BEARS AI Basics</strong>, a foundational AI literacy course</p>
     <p class="modules">Build AI Awareness · Evaluate the Ethics · Activate Your Thinking · Reach for the AI Assist · Scale Up Your Skills</p>
     <p class="tag">AI assists. You decide.</p>
     <div class="foot">
@@ -123,7 +123,7 @@
   function update(){
     cName.textContent=nm.value.trim();
     cDate.textContent=nice(dt.value);
-    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, an AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
+    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, a foundational AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
     document.getElementById('newtab').href=location.pathname+'?name='+encodeURIComponent(nm.value.trim())+'&date='+encodeURIComponent(dt.value);
     setTimeout(sendHeight,60);
   }
