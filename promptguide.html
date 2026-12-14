@@ -43,6 +43,17 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin:8px 0}
   .card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(21,71,52,.10)}
   .card.wide{grid-column:1/-1}
+  .card{scroll-margin-top:72px}
+  .stack{display:flex;flex-direction:column;gap:12px;align-self:start}
+  .card.jump{border-top-color:var(--green);padding:12px 16px}
+  .card.jump h3{font-size:.95rem;color:var(--green);margin:0 0 6px}
+  .card.jump ul{list-style:none;padding:0;margin:0}
+  .card.jump li{margin:0;border-top:1px dashed var(--line)}
+  .card.jump li:first-child{border-top:0}
+  .card.jump a{display:block;padding:6px 2px;color:var(--blue);font-weight:600;font-size:.92rem;text-decoration:none}
+  .card.jump a:hover{text-decoration:underline}
+  .card.jump a::before{content:"\2193  ";color:var(--green)}
+  .card.jump a:focus-visible,.card:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
   .card.basic{background:#fff;border-top:5px solid var(--green)}
   .card.alert{background:#FBDDD8;border:2px solid var(--warn);border-top-width:2px;padding:0 0 4px;align-self:start;overflow:hidden}
   .card.alert h3{background:var(--warn);color:#fff;margin:0 0 10px;padding:9px 16px;font-size:1.05rem;display:flex;gap:8px;align-items:center}
@@ -278,15 +289,18 @@
   function taskHTML(k){
     var t = TASKS[k];
     var h = '<p class="sec-lead">' + esc(t.lead) + '</p><div class="grid">';
-    h += '<div class="card alert" role="note" aria-label="Illusion Alert"><h3><span aria-hidden="true">&#9888;</span> Illusion Alert</h3><p>' + esc(t.trap) + '</p></div>';
-    t.strats.forEach(function(s){
-      h += '<div class="card"><span class="tag">' + esc(s.role) + '</span><h3>' + esc(s.n) + '</h3><p>' + esc(s.why) + '</p>' +
+    var jump = t.strats.map(function(s, i){ return '<li><a href="#' + k + '-' + i + '" data-jump="' + k + '-' + i + '">' + esc(s.n) + '</a></li>'; }).join('') +
+      '<li><a href="#' + k + '-help" data-jump="' + k + '-help">Help Needed Menu</a></li><li><a href="#' + k + '-rails" data-jump="' + k + '-rails">Rail Menu</a></li>';
+    h += '<div class="stack"><div class="card alert" role="note" aria-label="Illusion Alert"><h3><span aria-hidden="true">&#9888;</span> Illusion Alert</h3><p>' + esc(t.trap) + '</p></div>' +
+      '<nav class="card jump" aria-label="' + esc(t.name) + ' prompts in this section"><h3>Jump to a prompt</h3><ul>' + jump + '</ul></nav></div>';
+    t.strats.forEach(function(s, i){
+      h += '<div class="card" id="' + k + '-' + i + '" tabindex="-1"><span class="tag">' + esc(s.role) + '</span><h3>' + esc(s.n) + '</h3><p>' + esc(s.why) + '</p>' +
         '<div class="tpl">' + marked(s.p) + '</div><div class="row">' + copyBtn(s.p, s.n + " prompt") + '</div>' +
         '<p class="next"><strong>Next step:</strong> ' + esc(s.next) + '</p></div>';
     });
-    h += '<div class="card wide basic"><h3>' + esc(t.name) + ' Help Needed Menu</h3><p>What do you need right now? Pick one goal and copy it into the Help Needed part of your prompt.</p><div class="menu">' +
+    h += '<div class="card wide basic" id="' + k + '-help" tabindex="-1"><h3>' + esc(t.name) + ' Help Needed Menu</h3><p>What do you need right now? Pick one goal and copy it into the Help Needed part of your prompt.</p><div class="menu">' +
       t.help.map(function(x){ return '<div class="grp"><h4>' + esc(x[0]) + '</h4><ul class="rl"><li><span>' + marked(x[1]) + '</span>' + copyBtn(x[1], x[0], true) + '</li></ul></div>'; }).join('') + '</div></div>';
-    h += '<div class="card wide basic"><h3>' + esc(t.name) + ' Rail Menu</h3><p>Copy the rails that fit and stack them at the end of your prompt.</p><div class="menu">';
+    h += '<div class="card wide basic" id="' + k + '-rails" tabindex="-1"><h3>' + esc(t.name) + ' Rail Menu</h3><p>Copy the rails that fit and stack them at the end of your prompt.</p><div class="menu">';
     t.menu.forEach(function(g){
       h += '<div class="grp"><h4>' + esc(g[0]) + '</h4><ul class="rl">' + g[1].map(function(r){ return '<li><span>' + esc(r) + '</span>' + copyBtn(r, "rail: " + r, true) + '</li>'; }).join("") + '</ul></div>';
     });
@@ -321,6 +335,15 @@
   if (window.IntersectionObserver){
     new IntersectionObserver(function(es){ document.getElementById("filterbar").classList.toggle("stuck", !es[0].isIntersecting); }).observe(document.getElementById("sentinel"));
   }
+
+  /* Jump menu: scroll to the card and move focus, without changing the section hash */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("a[data-jump]"); if (!a) return;
+    var el = document.getElementById(a.getAttribute("data-jump")); if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "start"});
+    el.focus({preventScroll: true});
+  });
 
   /* Copy handling */
   var status = document.getElementById("status");
