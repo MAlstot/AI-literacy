@@ -37,6 +37,7 @@
   .cert .course{font-size:clamp(.8rem,1.9vw,1.25rem);margin:0}
   .cert .course strong{color:var(--green)}
   .cert .modules{font-size:clamp(.6rem,1.25vw,.85rem);margin:.6em 0 0;max-width:90%}
+  .cert .verify{position:absolute;left:0;right:0;bottom:3.2%;font-size:clamp(.5rem,1.05vw,.72rem);color:#5a5a5a;margin:0}
   .cert .verse{font-size:clamp(.6rem,1.3vw,.85rem);color:var(--ink);margin:.35em 0 0}
   .cert .tag{font-family:Cambria,Georgia,serif;font-style:italic;color:var(--green);font-size:clamp(.75rem,1.6vw,1.05rem);margin:.8em 0 0}
   .cert .foot{display:flex;justify-content:center;align-items:flex-end;width:86%;margin-top:2.5%;gap:4%}
@@ -57,6 +58,7 @@
     .cert .bu{width:250px}
     .cert .bearsword{font-size:28px}
     .cert .verse{font-size:13px}
+    .cert .verify{font-size:11px}
   }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -100,6 +102,7 @@
       </svg></div>
       <div class="sig"><div class="line">University Libraries</div></div>
     </div>
+    <p class="verify">Official completion is recorded in Baylor’s Navigate system.</p>
   </div>
   <p class="sr" id="live" aria-live="polite"></p>
 </div>
@@ -114,7 +117,7 @@
   function update(){
     cName.textContent=nm.value.trim();
     cDate.textContent=nice(dt.value);
-    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, a foundational AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
+    cert.setAttribute('aria-label','Certificate of Completion. '+(nm.value.trim()||'Your name')+' has completed The BEARS AI Basics, a foundational AI literacy course, on '+(nice(dt.value)||'the date shown')+'. Academy for Teaching and Learning and University Libraries, Baylor University. Official completion is recorded in Baylor’s Navigate system. Seal: The BEARS AI Basics, Baylor University, Foundational AI Literacy.');
     setTimeout(sendHeight,60);
   }
   nm.addEventListener('input',update); dt.addEventListener('input',update);
