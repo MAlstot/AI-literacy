@@ -28,7 +28,7 @@
   /* certificate */
   .cert{position:relative;aspect-ratio:11/8.5;width:100%;background:var(--cream);border:10px solid var(--green);outline:3px solid var(--gold);outline-offset:-20px;
         display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5% 8%;overflow:hidden}
-  .cert .bu{width:22%;height:auto;display:block;margin:0 0 2.2%}
+  .cert .bu{width:30%;height:auto;display:block;margin:0 0 2.2%}
   .cert .bearsword{font-family:Cambria,Georgia,serif;font-weight:700;letter-spacing:.08em;color:#8A6A14;font-size:clamp(1rem,2.6vw,1.7rem);margin:0 0 .3em}
   .cert .kicker{font-family:Cambria,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-size:clamp(.7rem,1.6vw,1rem);margin:0}
   .cert h2{font-family:Cambria,Georgia,serif;color:var(--green);font-size:clamp(1.4rem,4.4vw,2.8rem);margin:.4em 0 .2em}
@@ -37,14 +37,13 @@
   .cert .course{font-size:clamp(.8rem,1.9vw,1.25rem);margin:0}
   .cert .course strong{color:var(--green)}
   .cert .modules{font-size:clamp(.6rem,1.25vw,.85rem);margin:.6em 0 0;max-width:90%}
+  .cert .verse{font-size:clamp(.6rem,1.3vw,.85rem);color:var(--ink);margin:.35em 0 0}
   .cert .tag{font-family:Cambria,Georgia,serif;font-style:italic;color:var(--green);font-size:clamp(.75rem,1.6vw,1.05rem);margin:.8em 0 0}
   .cert .foot{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:3%;gap:12px}
   .cert .foot div{flex:1;font-size:clamp(.6rem,1.3vw,.9rem)}
   .cert .foot .line{border-top:1.5px solid var(--ink);padding-top:4px}
   .cert .foot .val{font-weight:700;margin-bottom:2px;min-height:1.2em}
-  .cert .bot{position:absolute;right:5%;top:6%;width:11%}
-  .cert .bot img{width:100%;display:block}
-  .cert .foot .seal{flex:0 0 17%}
+  .cert .foot .seal{flex:0 0 22%}
   .cert .seal svg{width:100%;height:auto;display:block}
 
   @media print{
@@ -55,8 +54,9 @@
     .cert{width:11in;height:8.5in;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .cert h2{font-size:44px}.cert .name{font-size:46px}.cert .course{font-size:20px}.cert .kicker{font-size:15px}
     .cert .lead,.cert .tag{font-size:17px}.cert .modules{font-size:13px}.cert .foot div{font-size:14px}
-    .cert .bu{width:22%;height:auto;display:block;margin:0 0 2.2%}
-  .cert .bearsword{font-size:28px}
+    .cert .bu{width:250px}
+    .cert .bearsword{font-size:28px}
+    .cert .verse{font-size:13px}
   }
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -84,6 +84,7 @@
     <p class="course">has completed this foundational AI literacy course</p>
     <p class="modules">Build AI Awareness · Evaluate the Ethics · Activate Your Thinking · Reach for the AI Assist · Scale Up Your Skills</p>
     <p class="tag">With knowledge, intentionality, and integrity, for human flourishing.</p>
+    <p class="verse">“Whoever walks in integrity walks securely.” Proverbs 10:9 (NIV)</p>
     <div class="foot">
       <div><div class="val" id="cDate"></div><div class="line">Date completed</div></div>
       <div><div class="val">Academy for Teaching and Learning<br>University Libraries</div><div class="line">Baylor University</div></div>
@@ -100,7 +101,6 @@
         <text x="100" y="142" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="13" font-weight="700" fill="#154734" letter-spacing="1">LITERACY</text>
       </svg></div>
     </div>
-    <div class="bot"><img src="bearbotliterate.png" alt=""></div>
   </div>
   <p class="sr" id="live" aria-live="polite"></p>
 </div>
