@@ -273,10 +273,6 @@
       <p class="hint">Skills, examples, tools, time, backup — anything. This becomes a great agenda item for your 1:1 consultation.</p>
       <textarea id="ready" placeholder="e.g., I'd want to see a model assignment in my discipline, and practice evaluating AI output on the kind of analysis I assign…"></textarea>
     </div>
-    <div class="q">
-      <label class="qlabel" for="fourds">Which of the 4Ds feels strongest for you right now — and which needs the most growth?</label>
-      <textarea id="fourds" placeholder="e.g., Discernment is my strength — I can spot a weak AI answer in my field. Description (framing the problem for AI) is where I need practice…"></textarea>
-    </div>
   </div>
 </section>
 
@@ -384,7 +380,6 @@
       return;
     }
     const ready = document.getElementById('ready').value.trim() || '(not answered)';
-    const fourds = document.getElementById('fourds').value.trim() || '(not answered)';
 
     // Optional candidate-assignment placement
     const assignName = document.getElementById('assignName').value.trim();
@@ -471,7 +466,7 @@
 'PLACEMENT NOTE\n'+gapNote+comfortNote+'\n\n'+
 assignTxt+
 'WHAT I NEED TO FEEL READY\n'+ready+'\n\n'+
-'MY 4Ds REFLECTION (strongest / growth area)\n'+fourds+'\n\n'+
+
 'YOUR WORKSHOP ROADMAP — how each day builds your confidence\n(All four sessions build on each other; this is where to focus your attention given your placements.)\n\n'+roadTxt+'\n\n'+
 'NEXT STEP\nBring this summary to the synchronous workshops and your 1:1 consultation.\n';
 
@@ -482,7 +477,7 @@ assignTxt+
       '<div class="row gap-flag">'+gapNote+comfortNote+'</div>'+
       assignHtml+
       '<div class="row" style="margin-top:.8rem"><b>What I need to feel ready:</b><br>'+escapeHtml(ready)+'</div>'+
-      '<div class="row"><b>My 4Ds reflection:</b><br>'+escapeHtml(fourds)+'</div>'+
+
       '<div class="row" style="margin-top:1rem"><b>Your workshop roadmap</b> — how each day builds your confidence <em style="font-weight:400;font-size:.85rem">(all four sessions build on each other; this is where to focus given your placements)</em></div>'+
       roadmap.map(r => '<div class="row" style="padding-left:.75rem;border-left:3px solid var(--gold);margin-left:.15rem"><b>'+r.d+'</b><br>'+r.n+'</div>').join('');
     document.getElementById('summary').style.display = 'block';
