@@ -214,6 +214,26 @@
   <span class="step-label">Step 2 · Reflect</span>
   <h2>Your Self-Placement</h2>
   <div class="card">
+    <div class="optional-block" style="margin-bottom:1.35rem">
+      <span class="optional-tag">Required for submission</span>
+      <div class="q" style="margin-bottom:1rem">
+        <label class="qlabel" for="assignName">The assignment you plan to revise</label>
+        <p class="hint">Write the title of the assignment you plan to revise.</p>
+        <textarea id="assignName" placeholder="e.g., The semester marketing-plan analysis in MKT 3310…" style="min-height:52px"></textarea>
+      </div>
+      <div class="q">
+        <label class="qlabel">Where on the AI Literacy Continuum does that assignment sit <em>today</em>, as it's currently written?</label>
+        <p class="hint">Not where you'd like it to be — where it actually lands right now.</p>
+        <div class="choices" role="radiogroup" aria-label="Assignment current level" id="q-assignnow">
+          <label><input type="radio" name="assignnow" value="1">1 · No AI</label>
+          <label><input type="radio" name="assignnow" value="2">2 · Limited</label>
+          <label><input type="radio" name="assignnow" value="3">3 · Collaborative</label>
+          <label><input type="radio" name="assignnow" value="4">4 · Integrated</label>
+          <label><input type="radio" name="assignnow" value="5">5 · Innovation</label>
+        </div>
+      </div>
+    </div>
+
     <div class="q">
       <label class="qlabel">Where does your current instruction sit?</label>
       <p class="hint">Think about the assignments you actually give today — not aspirations, just current practice.</p>
@@ -238,33 +258,13 @@
     </div>
     <div class="q">
       <label class="qlabel">What level should your redesign candidate aim for?</label>
-      <p class="hint">Choose the level that best serves your learning goals and students' AI literacy — even if it stretches beyond your current comfort. If you name a specific assignment below, this is the level you'd move it toward.</p>
+      <p class="hint">Choose the level that best serves your learning goals and students' AI literacy — even if it stretches beyond your current comfort. This is the level you would move your assignment toward.</p>
       <div class="choices" role="radiogroup" aria-label="Target level" id="q-target">
         <label><input type="radio" name="target" value="1">1 · No AI</label>
         <label><input type="radio" name="target" value="2">2 · Limited</label>
         <label><input type="radio" name="target" value="3">3 · Collaborative</label>
         <label><input type="radio" name="target" value="4">4 · Integrated</label>
         <label><input type="radio" name="target" value="5">5 · Innovation</label>
-      </div>
-    </div>
-
-    <div class="optional-block">
-      <span class="optional-tag">Required for submission</span>
-      <div class="q" style="margin-bottom:1rem">
-        <label class="qlabel" for="assignName">The assignment you plan to revise</label>
-        <p class="hint">Write the title of the assignment you plan to revise.</p>
-        <textarea id="assignName" placeholder="e.g., The semester marketing-plan analysis in MKT 3310…" style="min-height:52px"></textarea>
-      </div>
-      <div class="q">
-        <label class="qlabel">Where on the AI Literacy Continuum does that assignment sit <em>today</em>, as it's currently written?</label>
-        <p class="hint">Not where you'd like it to be — where it actually lands right now.</p>
-        <div class="choices" role="radiogroup" aria-label="Assignment current level" id="q-assignnow">
-          <label><input type="radio" name="assignnow" value="1">1 · No AI</label>
-          <label><input type="radio" name="assignnow" value="2">2 · Limited</label>
-          <label><input type="radio" name="assignnow" value="3">3 · Collaborative</label>
-          <label><input type="radio" name="assignnow" value="4">4 · Integrated</label>
-          <label><input type="radio" name="assignnow" value="5">5 · Innovation</label>
-        </div>
       </div>
     </div>
 
