@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The AI Literacy Continuum — How the Levels Build</title>
+<title>The AI Literacy Continuum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +77,13 @@
   .litbox li{font-size:.95rem;margin-bottom:.2rem}
   .litbox .accrue{font-size:.82rem;color:var(--ink-soft);font-style:italic;margin-top:.5rem}
 
+  .tag.src{background:#EEF0EA;color:var(--ink-soft)}
+  .facet p.iwu{font-style:italic;border-left:3px solid var(--line);padding-left:.7rem}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  ul.plain{margin:.15rem 0 0 1.05rem}
+  ul.plain li{font-size:.93rem;margin-bottom:.15rem}
+  .footnote a{color:var(--pine)}
+  @media (max-width:560px){.twocol{grid-template-columns:1fr}}
   .footnote{font-size:.82rem;color:var(--ink-soft);margin-top:1.8rem;border-top:1px solid var(--line);padding-top:.8rem}
   @media (max-width:560px){
     .stop{font-size:.66rem}.stop b{font-size:.9rem}
@@ -88,9 +95,9 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">Teaching Forward · Module 4 · The Continuum</div>
+  <div class="eyebrow">Teaching Forward · The AI Literacy Continuum</div>
   <h1>Explore the Continuum</h1>
-  <p>The IWU AI Literacy Continuum is <strong>cumulative</strong>: each level assumes the judgment of the levels beneath it and adds one more. Open each level to see three things — what it <strong>builds on</strong>, the <strong>cognitive payoff</strong> of placing an assignment there, and the <strong>AI literacy it develops</strong>. That last point is the heart of the framework: <em>every level develops AI literacy — even Level 1, No AI Use</em>, where the literacy comes from explaining to students why AI is set aside. "Higher" is not "better"; it is just more integrated.</p>
+  <p>The IWU AI Literacy and Integration Scale describes five levels of AI use in an assignment. Open each level to see IWU’s <strong>description</strong>, the <strong>AI literacy focus</strong> it develops, the <strong>documentation</strong> students provide, and <strong>examples</strong>. Every level develops AI literacy, even Level 1, No AI Use, where the literacy comes from explaining to students why generative AI is set aside. “Higher” is not “better”; it is just more integrated.</p>
 </header>
 
 <div class="track-wrap" aria-hidden="true"><div class="track"></div></div>
@@ -102,13 +109,12 @@
   <button class="stop" data-go="4"><b>4</b>Integrated</button>
   <button class="stop" data-go="5"><b>5</b>Innovation</button>
 </nav>
-<p class="cumnote">Each level rests on all the ones before it — the filled blocks on each card show its foundation.</p>
 
 <div class="toolbar"><button class="linkbtn" id="toggleAll" aria-expanded="false">Expand all</button></div>
 
 <div class="levels" id="levels"></div>
 
-<p class="footnote">Supports MLO A4.1–A4.2 (the five levels, how they build, and the AI literacy each develops). AI-literacy focus adapted from the IWU N&amp;G AI Literacy and Integration Scale (Bleistein &amp; Snyder, EDUCAUSE Review, 2026); continuum adapted from the IWU 5-Level AI Literacy Continuum (Indiana Wesleyan University).</p>
+<p class="footnote">Description, AI literacy focus, documentation requirements, and examples are adapted from “IWU N&amp;G AI Literacy and Integration Scale” (Figure 1) in Bleistein, T., &amp; Snyder, T. (2026). <em>Advancing AI literacy: A faculty course refresh institute at Indiana Wesleyan University</em>. EDUCAUSE Review. <a href="https://er.educause.edu/articles/2026/3/advancing-ai-literacy-a-faculty-course-refresh-institute-at-indiana-wesleyan-university" target="_blank" rel="noopener">Read the article</a>. © 2026 Tasha Bleistein and Tiffany Snyder. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Changes: the IWU wording is reproduced as published; the short notes under each literacy list were added by Teaching Forward.</p>
 </div>
 
 <script>
@@ -141,32 +147,127 @@
 (function(){
   const COLORS = ['#8A9BA8','#5F8A8B','#3D6F6B','#1D4E4A','#B98A2E'];
   const DATA = [
-    {n:1,name:'No AI Use',sub:'Delegate nothing — by design',
-      builds:'This is the foundation. Every level above assumes students can do this core cognitive work unaided when it matters.',
-      why:'Place an assignment here when the learning <em>is</em> the unaided effort — mastering a concept, building a skill to fluency, demonstrating individual competence. The cognitive payoff is durable foundational knowledge and genuine self-efficacy, secured before any tool can stand in for the thinking.',
-      lit:['Understand the limits of AI use','Recognize ethical boundaries','Identify AI-detection and plagiarism concerns'],
-      litnote:'Delivered by <em>you</em> — by explaining to students <em>why</em> AI is set aside and teaching these points alongside the task. This is exactly what makes an AI-resistant assignment (Module 5) still an AI-literacy assignment: the literacy is in the "why."'},
-    {n:2,name:'Limited AI Use',sub:'Bounded, disclosed help at the edges',
-      builds:'Builds on Level 1 by keeping the core work student-owned — while allowing narrow, disclosed AI help at the edges (brainstorming, feedback on a draft, cleanup).',
-      why:'Place an assignment here to offload low-value friction so students spend their effort on the skill that matters. The payoff is judgment about <em>where</em> help is appropriate, plus early habits of transparency — without surrendering the thinking.',
-      lit:['Demonstrate transparency and disclosure of AI use','Recognize and evaluate bias and misinformation','Practice effective prompting for clarification or revision'],
-      litnote:'Disclosure becomes a taught habit here — the seed of the AI disclosure statement you write in Module 6.'},
-    {n:3,name:'Collaborative AI Use',sub:'AI as a thought partner, critically judged',
-      builds:'Builds on Level 2’s transparency by moving AI from the edges into the thinking itself — but now students must judge it, not just disclose it.',
-      why:'Place an assignment here when the target skill is critical evaluation. Students generate with AI, then adapt or reject its contributions <em>with justification</em> — and defending those calls is where discernment and deeper understanding actually form. The payoff is metacognition: you learn by critiquing.',
-      lit:['Develop prompt strategy and iterative refinement','Evaluate and edit AI-generated content critically','Identify AI’s limitations, biases, and reasoning gaps'],
-      litnote:'The 4Ds’ Discernment is now explicit, assessable literacy.'},
-    {n:4,name:'Integrated AI Use',sub:'AI woven into a professional workflow',
-      builds:'Builds on Level 3’s discernment by making AI a routine, strategically-selected part of the workflow — judgment becomes habitual and professional.',
-      why:'Place an assignment here when the outcome is authentic professional performance: choosing the right tool, orchestrating a workflow, and synthesizing several outputs into one coherent deliverable. The payoff is higher-order integration and transfer — cognition that mirrors how the discipline actually works.',
-      lit:['Apply ethical reasoning and responsible integration','Demonstrate domain-specific fluency and purposeful tool selection','Use iterative improvement and workflow integration'],
-      litnote:'Literacy becomes discipline-specific — the competencies your professional bodies name (Modules 7–8).'},
-    {n:5,name:'AI Innovation',sub:'Create, evaluate, and steward the new',
-      builds:'Builds on Level 4’s fluency by turning the student from a skilled user into an innovator and ethical steward.',
-      why:'Place an assignment here for capstone or innovation goals: using AI to create novel approaches, products, or insights, and taking responsibility for evaluating and advocating for responsible use. The payoff is the highest-order cognition — original creation paired with ethical ownership.',
-      lit:['Demonstrate literacy in AI policy, ethics, and governance','Lead or innovate in emerging AI applications','Evaluate and advocate for responsible AI practices'],
-      litnote:'Literacy widens from personal practice to policy, ethics, and advocacy.'}
-  ];
+ {
+  "n": 1,
+  "name": "No AI Use",
+  "sub": "Generative AI set aside, by design",
+  "litnote": "Taught by the instructor: explain <em>why</em> generative AI is set aside, show where it falls short on this task, and name the learning students would skip by relying on it. That is what keeps an AI-resistant assignment an AI-literacy assignment.",
+  "desc": "Students may not use AI for brainstorming, writing, or research. AI tools can be used for assistance with grammar, syntax, and formatting, but students should not accept suggestions that rewrite sentences or add new ideas.",
+  "lit": [
+   "Understand limits of AI use",
+   "Recognize ethical boundaries",
+   "Identify AI detection and plagiarism concerns"
+  ],
+  "doc": [
+   "No acknowledgment of tools used (e.g., Grammarly, spell check)"
+  ],
+  "ex": [
+   "Checking grammar and spelling",
+   "Generating citations"
+  ]
+ },
+ {
+  "n": 2,
+  "name": "Limited AI Use",
+  "sub": "Disclosed help with revision and clarification",
+  "litnote": "Disclosure becomes a taught habit here, the seed of the AI disclosure statement you draft in the ethics module.",
+  "desc": "Students may use AI to support revisions and clarification. AI should not be used to generate, plan, or write content. Focus on building foundational skills and AI literacy.",
+  "lit": [
+   "Demonstrate transparency and disclosure of AI use",
+   "Recognize and evaluate bias and misinformation",
+   "Practice effective prompting for clarification or revision",
+   "Reflect on AI’s moral, ethical, and academic implications"
+  ],
+  "doc": [
+   "Tools used",
+   "Purpose of use",
+   "How output was modified or how it influenced work",
+   "Reflection on AI effectiveness",
+   "Evidence of interaction"
+  ],
+  "ex": [
+   "Revising outlines",
+   "Clarifying difficult concepts",
+   "Offering editing suggestions"
+  ]
+ },
+ {
+  "n": 3,
+  "name": "Collaborative AI Use",
+  "sub": "AI as a thought partner, critically judged",
+  "litnote": "The 4Ds’ Discernment is now explicit, assessable literacy.",
+  "desc": "Students use AI as a thought partner, but students may not accept or submit AI-generated text without revision. They must adapt, reshape, and/or reject AI suggestions as part of their process, demonstrating critical decision-making in what to keep, revise, or discard.",
+  "lit": [
+   "Develop prompt strategy and iterative refinement",
+   "Evaluate and edit AI-generated content critically",
+   "Identify AI’s limitations, biases, and reasoning gaps",
+   "Work effectively with AI tools as a thought partner",
+   "Reflect on decision-making and human-AI collaboration"
+  ],
+  "doc": [
+   "Tools and prompts used",
+   "Explanation of how AI suggestions were changed or revised",
+   "Reflection on AI’s contributions, biases, and shortcomings",
+   "Usage statements and citations"
+  ],
+  "ex": [
+   "Drafting collaboratively with AI",
+   "Analyzing AI-generated ideas",
+   "Interpreting data with AI",
+   "Creating multimedia with AI"
+  ]
+ },
+ {
+  "n": 4,
+  "name": "Integrated AI Use",
+  "sub": "AI woven into a professional workflow",
+  "litnote": "Literacy becomes discipline-specific: the competencies your professional bodies name (the discipline module).",
+  "desc": "AI tools are embedded in the learning process. Students apply advanced AI techniques while emphasizing reflection, originality, and responsibility with evidence of purposeful tool choice, iterative refinement, and improvement across multiple steps.",
+  "lit": [
+   "Apply ethical reasoning and responsible integration of AI",
+   "Demonstrate domain-specific AI fluency and purposeful tool selection",
+   "Use iterative improvement and workflow integration across multiple stages",
+   "Communicate how AI-informed decisions shaped outcomes"
+  ],
+  "doc": [
+   "Transcripts or snapshots of interactions",
+   "Prompting and tool rationale",
+   "Evaluative reflection",
+   "Ethical consideration analysis"
+  ],
+  "ex": [
+   "Developing AI-enhanced creative projects",
+   "Creating AI prompt engineering portfolios",
+   "Completing domain-specific simulations",
+   "Analyzing policy with AI assistance"
+  ]
+ },
+ {
+  "n": 5,
+  "name": "AI Innovation",
+  "sub": "Create, evaluate, and steward the new",
+  "litnote": "Literacy widens from personal practice to policy, ethics, and advocacy.",
+  "desc": "Students innovate with AI. They design, evaluate, and/or advocate for responsible AI practices in academic, professional, or civic domains demonstrating originality, ethical rigor, and meaningful disciplinary or societal impact with clear evidence of outcomes.",
+  "lit": [
+   "Demonstrate literacy in AI policy, ethics, and governance",
+   "Lead or innovate in emerging AI applications",
+   "Collaborate effectively with human and AI systems to produce original work",
+   "Evaluate and advocate for responsible AI practices with societal or disciplinary impact"
+  ],
+  "doc": [
+   "Documentation of innovation in context",
+   "Peer or stakeholder feedback",
+   "Reflection on ethical and societal implications",
+   "Optional publication or presentation records"
+  ],
+  "ex": [
+   "Leading an AI ethics workshop",
+   "Drafting AI guidelines for clubs or departments",
+   "Comparing outputs across AI models",
+   "Conducting original AI-integrated research"
+  ]
+ }
+];
   const wrap = document.getElementById('levels');
   DATA.forEach(d=>{
     const det = document.createElement('details');
@@ -177,20 +278,20 @@
     det.innerHTML =
       '<summary>'+
         '<span class="lvl-num l'+d.n+'">'+d.n+'</span>'+
-        '<span class="lvl-name">Level '+d.n+' — '+d.name+'<span>'+d.sub+'</span></span>'+
-        '<span class="stack" title="Rests on levels 1–'+d.n+'" aria-hidden="true">'+segs+'</span>'+
+        '<span class="lvl-name">Level '+d.n+': '+d.name+'<span>'+d.sub+'</span></span>'+
+        
         '<span class="chev" aria-hidden="true">▶</span>'+
       '</summary>'+
       '<div class="body">'+
-        '<div class="facet"><span class="tag builds">Builds on</span>'+
-          '<p>'+d.builds+'</p>'+
-          (d.n>1?'<p class="foundnote">Filled blocks above: this level rests on Levels 1–'+d.n+'.</p>':'<p class="foundnote">The base of the continuum.</p>')+
+        '<div class="facet"><span class="tag src">IWU description</span>'+
+          '<p class="iwu">'+d.desc+'</p>'+
         '</div>'+
-        '<div class="facet"><span class="tag why">The cognitive payoff — why place an assignment here</span>'+
-          '<p>'+d.why+'</p>'+
-        '</div>'+
-        '<div class="facet"><span class="tag lit">The AI literacy it develops</span>'+
+        '<div class="facet"><span class="tag lit">AI literacy focus (IWU)</span>'+
           '<div class="litbox"><ul>'+litItems+'</ul><p class="accrue">'+d.litnote+'</p></div>'+
+        '</div>'+
+        '<div class="twocol">'+
+          '<div class="facet"><span class="tag src">Documentation required (IWU)</span><ul class="plain">'+d.doc.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+          '<div class="facet"><span class="tag src">Examples (IWU)</span><ul class="plain">'+d.ex.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
         '</div>'+
       '</div>';
     wrap.appendChild(det);
