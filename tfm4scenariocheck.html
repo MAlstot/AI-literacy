@@ -59,9 +59,9 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">Teaching Forward · Module 4 · Scenario Check</div>
+  <div class="eyebrow">Teaching Forward · Module 3 · Scenario Check</div>
   <h1>Where Do Professors Alvarez and Lin Land?</h1>
-  <p>You met Dr. Alvarez and Dr. Lin in the overview. Using the levels you just reviewed, where does each one’s assignment sit on the continuum? Choose a level for each, then reveal the answer. It’s ungraded — just a quick check of your read.</p>
+  <p>You met Dr. Alvarez and Dr. Lin in the overview. Using the levels you just reviewed, where does each one’s assignment sit on the continuum? Choose a level for each, then reveal the answer. It’s ungraded, just a quick check of your read.</p>
 </header>
 
 <div class="strip-wrap" aria-hidden="true">
@@ -99,15 +99,15 @@
   <div class="answer" id="ans-b" role="region" aria-live="polite"></div>
 </div>
 
-<p class="footnote">Ungraded self-check · supports MLO A4.1 (place assignments on the IWU AI Literacy Continuum). Continuum adapted from the IWU 5-Level AI Literacy Continuum (Indiana Wesleyan University).</p>
+<p class="footnote">Ungraded self-check · supports MLO A3.3 (place assignments on the IWU AI Literacy Continuum). Continuum adapted from the IWU 5-Level AI Literacy Continuum (Indiana Wesleyan University).</p>
 </div>
 
 <script>
 (function(){
   const NAMES = {1:'No AI Use',2:'Limited AI Use',3:'Collaborative AI Use',4:'Integrated AI Use',5:'AI Innovation'};
   const ITEMS = {
-    a:{answer:2,rationale:'AI helps with one bounded task — idea generation — while the core intellectual work stays the student’s. That bounded, on-the-edges help is the signature of Limited AI Use.'},
-    b:{answer:3,rationale:'AI is a thought partner throughout, and the real work is judging what to keep or reject with justification — the signature of Collaborative AI Use. If students simply accepted the AI’s draft, it would fall lower; the line-by-line defense is what makes it Level 3.'}
+    a:{answer:3,rationale:'Level 2 does not allow AI to generate or plan content, so brainstorming campaign angles with AI moves past Limited use. AI acts as a thought partner for ideas, students judge which angles to keep, and the strategic analysis stays entirely their own. That is the signature of Collaborative AI Use.'},
+    b:{answer:4,rationale:'AI is embedded across the whole assignment: students co-write the market analysis with AI, then document and defend every suggestion they kept or rejected. Purposeful use across multiple steps, with evidence of each decision, is the signature of Integrated AI Use.'}
   };
 
   document.querySelectorAll('button.reveal').forEach(btn=>{
@@ -119,9 +119,9 @@
       const chosen = picked ? parseInt(picked.value,10) : null;
       let verdict='';
       if(chosen===item.answer){
-        verdict = '<div class="verdict correct">✓ You chose Level '+chosen+' — that’s it.</div>';
+        verdict = '<div class="verdict correct">✓ You chose Level '+chosen+'. That’s it.</div>';
       } else if(chosen){
-        verdict = '<div class="verdict">You chose Level '+chosen+' ('+NAMES[chosen]+'). The signature here is Level '+item.answer+' — see why:</div>';
+        verdict = '<div class="verdict">You chose Level '+chosen+' ('+NAMES[chosen]+'). The signature here is Level '+item.answer+'. See why:</div>';
       }
       box.innerHTML = verdict +
         '<span class="badge b'+item.answer+'">Level '+item.answer+' · '+NAMES[item.answer]+'</span>'+
