@@ -18,8 +18,8 @@ const CONTENT = {
       q:"Will you teach this assignment's course again in a named upcoming semester?",
       sendback:"This gate protects the Day 4 Commitment Card — a redesign with no delivery date dead-ends at the showcase. Choose an assignment from a course with a named next run." },
     { id:"g2", name:"Gate 2 — Materials in hand",
-      q:"Do you have the current assignment prompt AND rubric as documents you can paste?",
-      sendback:"This gate protects Day 2 — the AI Stress Test scores AI output against YOUR rubric. No rubric, no finding. Choose an assignment whose materials exist in pasteable form." },
+      q:"Do you have the current assignment prompt AND its rubric or grading criteria as documents you can paste?",
+      sendback:"This gate protects Day 2 — the AI Stress Test scores AI output against YOUR rubric or grading criteria. Without them, there is no finding. Choose an assignment whose materials exist in pasteable form." },
     { id:"g3", name:"Gate 3 — Yours to change",
       q:"Do you have the authority and the intention to revise this assignment?",
       sendback:"This gate protects your three workshop days — a redesign you can't deploy is an exercise, not a change. Coordinated multi-section courses often fail here; choose an assignment you control." },
@@ -43,35 +43,33 @@ const CONTENT = {
   },
 
   signals: [
-    { id:"s1", name:"Signal 1 — AI-competency richness",
-      help:"Gate 6 guaranteed the floor: at least one student AI step. This rates the ceiling — how many discipline AI competencies could this assignment authentically develop?",
-      stops:["Hard to picture even one meaningful AI task","One thin AI task; competency unclear","One solid task; one clear competency","Multiple tasks; two competencies in reach","AI woven through; three or more competencies"] },
-    { id:"s2", name:"Signal 2 — Cognitive layers",
-      help:"Day 1's Activity Inventory is one row per cognitive task — layered assignments produce a real Gap Analysis.",
-      stops:["A single task","Two steps, mostly one skill","Three distinct tasks","Four-plus tasks, varied skills","Rich multi-stage cognitive work"] },
+    { id:"s1", name:"Signal 1 — AI literacy focus richness",
+      help:"Gate 6 guaranteed the floor: at least one student AI step. This rates the ceiling: how many opportunities does this assignment offer students to build an AI literacy focus from the continuum?",
+      stops:["Low: one opportunity, or hard to picture","Moderate: a few opportunities","High: several opportunities across its steps"] },
+    { id:"s2", name:"Signal 2 — Process steps",
+      help:"Does completing this assignment take multiple steps? More steps mean more places to decide whether AI plays a role.",
+      stops:["Low: a single step or final product","Moderate: two or three steps","High: several steps, such as drafts or checkpoints"] },
     { id:"s3", name:"Signal 3 — Suspected AI-vulnerability",
-      help:"Suspicion is enough — Day 2 confirms or surprises.",
-      stops:["AI adds little here","AI helps at the margins","AI could do meaningful chunks","AI could produce most of it","AI could plausibly pass this today"] },
-    { id:"s4", name:"Signal 4 — Rubric specificity",
-      help:"The rubric doesn't need to be good — Day 3 rebuilds it. It needs to be diagnostic enough that scoring AI output tells you something.",
-      stops:["Holistic single score","Broad categories only","Criteria named; descriptors thin","Criterion-level descriptors","Specific, observable descriptors throughout"] },
-    { id:"s5", name:"Signal 5 — Grade weight",
+      help:"Suspicion is enough. Day 2 confirms or surprises.",
+      stops:["Low: AI adds little here","Moderate: AI could do meaningful parts","High: AI could plausibly complete it today"] },
+    { id:"s4", name:"Signal 4 — Grade weight",
       help:"Higher stakes, higher payoff from the redesign.",
-      stops:["Under 5% of the course grade","Roughly 5–10%","Roughly 10–20%","Roughly 20–30%","Major deliverable — 30% or more"] }
+      stops:["Low: under 10% of the course grade","Moderate: roughly 10% to 30%","High: a major deliverable, 30% or more"] }
   ],
 
   VERDICTS: [
-    { min:17, stamp:"CLEARED FOR THE BUILDING SITE", label:"STRONG CANDIDATE",
+    { min:10, stamp:"CLEARED FOR THE BUILDING SITE", label:"STRONG CANDIDATE",
       text:"All six gates passed and the signals are strong. Copy your summary below and submit this assignment in the M3.4 Knowledge Check." },
-    { min:12, stamp:"PROCEED — WITH NOTES", label:"WORKABLE CANDIDATE",
+    { min:7,  stamp:"PROCEED — WITH NOTES", label:"WORKABLE CANDIDATE",
       text:"All six gates passed. The signal total is workable — proceed, and name your weakest signal in your M3.4 Knowledge Check submission so it's on the table for Day 1." },
-    { min:5,  stamp:"RECONSIDER", label:"WEAK CANDIDATE",
+    { min:4,  stamp:"RECONSIDER", label:"WEAK CANDIDATE",
       text:"The gates passed, but the signals are thin. Before investing three workshop days here, consider running a different assignment through the scorecard." }
   ],
 
   attribution:"Teaching Forward: AI Fluency for Practitioners · Hankamer School of Business · Baylor University"
 };
 /* ================== END OF EDITABLE CONTENT ================== */
+const MAXT = CONTENT.signals.reduce((t,x)=>t+x.stops.length,0);
 </script>
 <style>
   :root{
@@ -287,7 +285,7 @@ const CONTENT = {
     </div>
 
     <div id="sigSec">
-      <div class="seclabel">FIVE QUALITY SIGNALS — RATE 1–5</div>
+      <div class="seclabel">FOUR QUALITY SIGNALS · RATE LOW, MODERATE, OR HIGH (1 TO 3)</div>
       <div class="lockmsg" id="sigLock">UNLOCKS WHEN THE GATES AND FLAG ARE COMPLETE</div>
       <div id="signals"></div>
     </div>
@@ -368,16 +366,16 @@ const CONTENT = {
     const d = document.createElement('div');
     d.className = 'signal';
     d.innerHTML =
-      '<div class="stop"><h3>' + s.name + '</h3><span class="val" id="val-' + s.id + '">— / 5</span></div>' +
+      '<div class="stop"><h3>' + s.name + '</h3><span class="val" id="val-' + s.id + '">— / ' + s.stops.length + '</span></div>' +
       '<p class="help">' + s.help + '</p>' +
-      '<input type="range" min="1" max="5" step="1" value="3" id="rng-' + s.id + '" aria-label="' + s.name + '">' +
+      '<input type="range" min="1" max="' + s.stops.length + '" step="1" value="2" id="rng-' + s.id + '" aria-label="' + s.name + '">' +
       '<div class="desc" id="desc-' + s.id + '">Slide to rate</div>';
     sigsEl.appendChild(d);
     const rng = d.querySelector('input');
     rng.addEventListener('input', () => {
       sigTouched.add(s.id);
       sigState[s.id] = +rng.value;
-      $('val-' + s.id).textContent = rng.value + ' / 5';
+      $('val-' + s.id).textContent = rng.value + ' / ' + s.stops.length;
       $('desc-' + s.id).textContent = s.stops[+rng.value - 1];
       rng.setAttribute('aria-valuetext', rng.value + ' — ' + s.stops[+rng.value - 1]);
       refresh();
@@ -416,7 +414,7 @@ const CONTENT = {
     } else {
       const v = CONTENT.VERDICTS.find(v => total >= v.min) || CONTENT.VERDICTS[CONTENT.VERDICTS.length-1];
       const cls = v === CONTENT.VERDICTS[0] ? 'gold' : (v === CONTENT.VERDICTS[2] ? 'warn' : '');
-      setVerdict(v.stamp.replace(/ — /g,'<br>').replace('FOR THE','FOR THE<br>'), v.label, v.text, cls, total + ' / 25', true);
+      setVerdict(v.stamp.replace(/ — /g,'<br>').replace('FOR THE','FOR THE<br>'), v.label, v.text, cls, total + ' / ' + MAXT, true);
       stamp.classList.add('stamped');
     }
 
@@ -439,7 +437,7 @@ const CONTENT = {
       'Assignment: ' + ($('c-name').value || '[name]') + '  |  Course: ' + ($('c-course').value || '[course]') + '  |  Next taught: ' + ($('c-sem').value || '[semester]'),
       'Gates: 6/6 passed — including Gate 6 commitment: the redesigned assignment will include at least one student-facing AI task.',
       'Proprietary-materials flag: ' + (flagYes ? 'APPLIES — workaround: ' + $('workaround').value.trim() : 'not applicable'),
-      'Signals (1–5): ' + CONTENT.signals.map(s => s.name.replace(/Signal \d — /,'') + ' ' + sigState[s.id]).join(' · ') + '  —  TOTAL ' + total + ' / 25',
+      'Signals (1 to 3): ' + CONTENT.signals.map(s => s.name.replace(/Signal \d — /,'') + ' ' + sigState[s.id]).join(' · ') + '  —  TOTAL ' + total + ' / ' + MAXT,
       'Verdict: ' + v.label
     ];
     const text = lines.join('\n');
@@ -458,7 +456,7 @@ const CONTENT = {
     document.querySelectorAll('input[type=range]').forEach(r => { r.value = 3; });
     CONTENT.signals.forEach(s => {
       sigState[s.id] = 3;
-      $('val-' + s.id).textContent = '— / 5';
+      $('val-' + s.id).textContent = '— / ' + s.stops.length;
       $('desc-' + s.id).textContent = 'Slide to rate';
     });
     sigTouched.clear();
