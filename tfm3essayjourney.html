@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Essay, Many Levels: AI Permissibility as a Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2937; --ink-soft:#4B5563; --paper:#FCFCFA; --panel:#FFFFFF;
+    --line:#D8DCD3; --pine:#1D4E4A; --pine-soft:#EAF1EF; --gold:#B98A2E;
+    --gold-soft:#F7EFDD; --radius:10px;
+    --l1:#8A9BA8; --l2:#5F8A8B; --l3:#3D6F6B; --l4:#1D4E4A; --l5:#B98A2E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:16.5px}
+  .wrap{max-width:880px;margin:0 auto;padding:clamp(16px,4vw,40px)}
+  h1,h2{font-family:'Bitter',Georgia,serif;color:var(--pine);line-height:1.25}
+  h1{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:700}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+  header{margin-bottom:1.2rem;border-bottom:2px solid var(--pine);padding-bottom:1rem}
+  header p{color:var(--ink-soft);margin-top:.5rem;max-width:66ch}
+
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem .6rem .4rem;margin-bottom:1.2rem}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart text{font-family:'Source Sans 3',system-ui,sans-serif}
+
+  .steps{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.1rem}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--pine);border-radius:8px;padding:.65rem .9rem;display:grid;grid-template-columns:220px 1fr;gap:.2rem 1rem;align-items:center}
+  .steps .head{display:flex;flex-direction:column}
+  .steps .num{font-family:'Bitter',serif;font-weight:700;color:var(--pine);font-size:.9rem}
+  .steps .what{font-weight:700;margin:.05rem 0 .3rem;font-size:.95rem;line-height:1.3}
+  .steps .lvl{display:inline-block;align-self:flex-start;font-family:'Bitter',serif;font-weight:700;color:#fff;font-size:.78rem;padding:.12rem .5rem;border-radius:5px}
+  .steps p{font-size:.93rem;color:var(--ink)}
+  @media (max-width:600px){.steps li{grid-template-columns:1fr}}
+  .lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}.lv5{background:var(--l5)}
+  .lv23{background:linear-gradient(90deg,var(--l2),var(--l3))}
+  .legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.85rem;color:var(--ink-soft);padding:.2rem .6rem .4rem}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .legend i{display:inline-block;width:28px;height:0;border-top:4px solid #3D6F6B}
+  .legend i.dash{border-top:4px dashed #5F8A8B}
+
+  .note{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:8px;padding:.75rem .9rem;font-size:.95rem}
+  .footnote{font-size:.82rem;color:var(--ink-soft);margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.7rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Teaching Forward · Module 3 · AI Permissibility as a Process</div>
+  <h1>One Essay, Many Levels</h1>
+  <p>For example, writing an essay requires multiple steps.</p>
+</header>
+
+<figure class="chart">
+<svg viewBox="0 0 820 385" role="img" aria-labelledby="ct cd">
+  <title id="ct">Line chart of the essay assignment moving across the AI Literacy Continuum</title>
+  <desc id="cd">Step 1, plan and write the first draft, is Level 1, No AI Use. Step 2, AI review against the directions and rubric, rises to Level 3, Collaborative. Step 3, evaluate the feedback and revise, branches: it stays at Level 3 if students can include AI-generated prose, or drops to Level 2 if they cannot. Step 4, polish the final draft, is Level 2, Limited. Step 5, the disclosure reflection, returns to Level 1.</desc>
+  <!-- level bands: y for level n = 330 - (n-1)*65 -->
+  <g>
+    <rect x="150" y="297.5" width="650" height="65" fill="#8A9BA8" opacity=".10"/>
+    <rect x="150" y="232.5" width="650" height="65" fill="#5F8A8B" opacity=".12"/>
+    <rect x="150" y="167.5" width="650" height="65" fill="#3D6F6B" opacity=".12"/>
+    <rect x="150" y="102.5" width="650" height="65" fill="#1D4E4A" opacity=".10"/>
+    <rect x="150" y="37.5"  width="650" height="65" fill="#B98A2E" opacity=".12"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1F2937" text-anchor="end">
+    <text x="140" y="335">1 · No AI</text>
+    <text x="140" y="270">2 · Limited</text>
+    <text x="140" y="205">3 · Collaborative</text>
+    <text x="140" y="140">4 · Integrated</text>
+    <text x="140" y="75">5 · Innovation</text>
+  </g>
+  <text x="18" y="200" font-size="12" fill="#4B5563" transform="rotate(-90 18 200)" text-anchor="middle" font-weight="700" letter-spacing="1">AI LITERACY CONTINUUM</text>
+
+  <!-- path: shared segments -->
+  <polyline points="210,330 340,200" fill="none" stroke="#1D4E4A" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="600,265 730,330" fill="none" stroke="#1D4E4A" stroke-width="4" stroke-linecap="round"/>
+  <!-- branch A: AI-generated prose allowed (Level 3) -->
+  <polyline points="340,200 470,200 600,265" fill="none" stroke="#3D6F6B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- branch B: AI-generated prose not allowed (Level 2) -->
+  <polyline points="340,200 470,265 600,265" fill="none" stroke="#5F8A8B" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- points -->
+  <g stroke="#fff" stroke-width="3">
+    <circle cx="210" cy="330" r="11" fill="#8A9BA8"/>
+    <circle cx="340" cy="200" r="11" fill="#3D6F6B"/>
+    <circle cx="470" cy="200" r="11" fill="#3D6F6B"/>
+    <circle cx="470" cy="265" r="11" fill="#5F8A8B"/>
+    <circle cx="600" cy="265" r="11" fill="#5F8A8B"/>
+    <circle cx="730" cy="330" r="11" fill="#8A9BA8"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="210" y="334.5">1</text><text x="340" y="204.5">2</text><text x="470" y="204.5">3</text><text x="470" y="269.5">3</text><text x="600" y="269.5">4</text><text x="730" y="334.5">5</text>
+  </g>
+  <!-- step labels -->
+  <g font-size="13" fill="#1F2937" text-anchor="middle">
+    <text x="210" y="372">Plan and draft</text>
+    <text x="340" y="180">AI review</text>
+    <text x="470" y="160" font-weight="700">Evaluate and revise</text>
+    <text x="600" y="245">Polish</text>
+    <text x="730" y="372">Disclosure reflection</text>
+  </g>
+  <!-- branch labels -->
+  <g font-size="11.5" fill="#1F2937" text-anchor="middle">
+    <text x="470" y="182">AI-generated prose allowed</text>
+    <text x="470" y="292">AI-generated prose not allowed</text>
+  </g>
+</svg>
+<div class="legend"><span><i></i>Students can include AI-generated prose (Level 3)</span><span><i class="dash"></i>Students cannot include AI-generated prose (Level 2)</span></div>
+</figure>
+
+<ol class="steps">
+  <li><div class="head"><span class="num">Step 1</span><span class="what">Plan and write the first draft</span><span class="lvl lv1">Level 1 · No AI Use</span></div><p>AI permissibility may begin with no AI when planning and writing the first draft.</p></li>
+  <li><div class="head"><span class="num">Step 2</span><span class="what">AI reviews the draft</span><span class="lvl lv3">Level 3 · Collaborative</span></div><p>Then, students may be permitted to use AI to review their first draft against the assignment directions and grading rubric.</p></li>
+  <li><div class="head"><span class="num">Step 3</span><span class="what">Evaluate the feedback and revise</span><span class="lvl lv23">Level 2 or 3</span></div><p>Students evaluate AI&rsquo;s feedback, judge its validity, and decide how much to incorporate when revising their first draft (level 2 or 3, depending on whether students can include AI-generated prose).</p></li>
+  <li><div class="head"><span class="num">Step 4</span><span class="what">Polish the final draft</span><span class="lvl lv2">Level 2 · Limited</span></div><p>Spelling and grammar tools are allowed to polish phrasing in the final draft.</p></li>
+  <li><div class="head"><span class="num">Step 5</span><span class="what">Write the disclosure reflection</span><span class="lvl lv1">Level 1 · No AI Use</span></div><p>Students submit their final essay and, without any AI assistance, write a disclosure reflection explaining which AI tools they used (e.g., Grammarly, ChatGPT), how AI influenced their final paper, and which AI suggestions they included or excluded and why.</p></li>
+</ol>
+
+<p class="note">The instructor may require students to submit chat logs and essay drafts along with their final assignment.</p>
+
+<p class="footnote">Continuum levels from the IWU AI Literacy and Integration Scale (Bleistein &amp; Snyder, 2026), adapted from the AI Assessment Scale (Perkins et al., 2024). Process view of AI assignments after Bowen and Watson (2025).</p>
+</div>
+
+<script>
+(function(){
+  /* Canvas iframe auto-resize: measures the .wrap wrapper (viewport-independent) */
+  var lastH = 0;
+  function sendHeight(){
+    try{
+      var el = document.querySelector('.wrap');
+      var h = (el ? el.offsetHeight : document.body.offsetHeight);
+      if (Math.abs(h - lastH) < 4) return;
+      lastH = h;
+      var msg = {subject:'lti.frameResize', height:h};
+      window.parent.postMessage(msg,'*');
+      window.parent.postMessage(JSON.stringify(msg),'*');
+    }catch(e){}
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if(window.ResizeObserver){ var w=document.querySelector('.wrap'); if(w) new ResizeObserver(sendHeight).observe(w); }
+  setTimeout(sendHeight,120);
+})();
+</script>
+</body>
+</html>
