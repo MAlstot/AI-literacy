@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Where Do Professors Alvarez and Lin Land?</title>
+<title>Where Do These Assignments Land?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -60,8 +60,8 @@
 <div class="wrap">
 <header>
   <div class="eyebrow">Teaching Forward · Module 3 · Scenario Check</div>
-  <h1>Where Do Professors Alvarez and Lin Land?</h1>
-  <p>You met Dr. Alvarez and Dr. Lin in the overview. Using the levels you just reviewed, where does each one’s assignment sit on the continuum? Choose a level for each, then reveal the answer. It’s ungraded, just a quick check of your read.</p>
+  <h1>Where Do These Assignments Land?</h1>
+  <p>Five business assignments, one at each level of the continuum, including the two you met in the overview: Dr. Alvarez’s and Dr. Lin’s. Using the levels you just reviewed, choose a level for each, then reveal the answer. It’s ungraded, just a quick check of your read.</p>
 </header>
 
 <div class="strip-wrap" aria-hidden="true">
@@ -70,8 +70,8 @@
 </div>
 
 <div class="card" data-card="a">
-  <div class="who">Dr. Alvarez</div>
-  <p class="scenario">Students brainstorm campaign angles with AI, but the strategic analysis must be entirely their own.</p>
+  <div class="who">Dr. Lin</div>
+  <p class="scenario">Students co-write the market analysis with AI, then defend, line by line, every suggestion they kept or rejected.</p>
   <span class="qlabel" id="lbl-a">Where does this assignment sit?</span>
   <div class="choices" role="radiogroup" aria-labelledby="lbl-a">
     <label><input type="radio" name="a" value="1">1 · No AI</label>
@@ -85,8 +85,8 @@
 </div>
 
 <div class="card" data-card="b">
-  <div class="who">Dr. Lin</div>
-  <p class="scenario">Students co-write the market analysis with AI, then defend, line by line, every suggestion they kept or rejected.</p>
+  <div class="who">Case analysis</div>
+  <p class="scenario">A closed-book, closed-note, in-class written case analysis.</p>
   <span class="qlabel" id="lbl-b">Where does this assignment sit?</span>
   <div class="choices" role="radiogroup" aria-labelledby="lbl-b">
     <label><input type="radio" name="b" value="1">1 · No AI</label>
@@ -99,6 +99,51 @@
   <div class="answer" id="ans-b" role="region" aria-live="polite"></div>
 </div>
 
+<div class="card" data-card="c">
+  <div class="who">Dr. Alvarez</div>
+  <p class="scenario">Students brainstorm campaign angles with AI, but the strategic analysis must be entirely their own.</p>
+  <span class="qlabel" id="lbl-c">Where does this assignment sit?</span>
+  <div class="choices" role="radiogroup" aria-labelledby="lbl-c">
+    <label><input type="radio" name="c" value="1">1 · No AI</label>
+    <label><input type="radio" name="c" value="2">2 · Limited</label>
+    <label><input type="radio" name="c" value="3">3 · Collaborative</label>
+    <label><input type="radio" name="c" value="4">4 · Integrated</label>
+    <label><input type="radio" name="c" value="5">5 · Innovation</label>
+  </div>
+  <button class="reveal" data-for="c" aria-expanded="false" aria-controls="ans-c">Reveal answer</button>
+  <div class="answer" id="ans-c" role="region" aria-live="polite"></div>
+</div>
+
+<div class="card" data-card="d">
+  <div class="who">Product prototype</div>
+  <p class="scenario">Design a novel AI-assisted product prototype and a responsible-use plan.</p>
+  <span class="qlabel" id="lbl-d">Where does this assignment sit?</span>
+  <div class="choices" role="radiogroup" aria-labelledby="lbl-d">
+    <label><input type="radio" name="d" value="1">1 · No AI</label>
+    <label><input type="radio" name="d" value="2">2 · Limited</label>
+    <label><input type="radio" name="d" value="3">3 · Collaborative</label>
+    <label><input type="radio" name="d" value="4">4 · Integrated</label>
+    <label><input type="radio" name="d" value="5">5 · Innovation</label>
+  </div>
+  <button class="reveal" data-for="d" aria-expanded="false" aria-controls="ans-d">Reveal answer</button>
+  <div class="answer" id="ans-d" role="region" aria-live="polite"></div>
+</div>
+
+<div class="card" data-card="e">
+  <div class="who">Client memo</div>
+  <p class="scenario">Draft a client memo yourself. You may use AI to suggest clarity edits on your finished draft, and disclose any AI help.</p>
+  <span class="qlabel" id="lbl-e">Where does this assignment sit?</span>
+  <div class="choices" role="radiogroup" aria-labelledby="lbl-e">
+    <label><input type="radio" name="e" value="1">1 · No AI</label>
+    <label><input type="radio" name="e" value="2">2 · Limited</label>
+    <label><input type="radio" name="e" value="3">3 · Collaborative</label>
+    <label><input type="radio" name="e" value="4">4 · Integrated</label>
+    <label><input type="radio" name="e" value="5">5 · Innovation</label>
+  </div>
+  <button class="reveal" data-for="e" aria-expanded="false" aria-controls="ans-e">Reveal answer</button>
+  <div class="answer" id="ans-e" role="region" aria-live="polite"></div>
+</div>
+
 <p class="footnote">Ungraded self-check · supports MLO A3.3 (place assignments on the IWU AI Literacy Continuum). Continuum adapted from the IWU 5-Level AI Literacy Continuum (Indiana Wesleyan University).</p>
 </div>
 
@@ -106,8 +151,11 @@
 (function(){
   const NAMES = {1:'No AI Use',2:'Limited AI Use',3:'Collaborative AI Use',4:'Integrated AI Use',5:'AI Innovation'};
   const ITEMS = {
-    a:{answer:3,rationale:'Level 2 does not allow AI to generate or plan content, so brainstorming campaign angles with AI moves past Limited use. AI acts as a thought partner for ideas, students judge which angles to keep, and the strategic analysis stays entirely their own. That is the signature of Collaborative AI Use.'},
-    b:{answer:4,rationale:'AI is embedded across the whole assignment: students co-write the market analysis with AI, then document and defend every suggestion they kept or rejected. Purposeful use across multiple steps, with evidence of each decision, is the signature of Integrated AI Use.'}
+    a:{answer:4,rationale:'AI is embedded across the whole assignment: students co-write the market analysis with AI, then document and defend every suggestion they kept or rejected. Purposeful use across multiple steps, with evidence of each decision, is the signature of Integrated AI Use.'},
+    b:{answer:1,rationale:'The task deliberately protects unaided reasoning. It is a designed No AI choice, not a default, and it builds AI literacy only when students hear the why behind it.'},
+    c:{answer:3,rationale:'Level 2 does not allow AI to generate or plan content, so brainstorming campaign angles with AI moves past Limited use. AI acts as a thought partner for ideas, students judge which angles to keep, and the strategic analysis stays entirely their own. That is the signature of Collaborative AI Use.'},
+    d:{answer:5,rationale:'Students create something new with AI and take responsibility for how it is used. Designing and advocating for responsible AI practice is the signature of AI Innovation.'},
+    e:{answer:2,rationale:'AI supports revision and clarity on work the student has already written; it does not generate, plan, or write content. That bounded support, with disclosure, is the signature of Limited AI Use.'}
   };
 
   document.querySelectorAll('button.reveal').forEach(btn=>{
