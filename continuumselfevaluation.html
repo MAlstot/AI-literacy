@@ -179,7 +179,7 @@
 <header>
   <div class="eyebrow">Teaching Forward · The AI Literacy Continuum · Practice Activity</div>
   <h1>Where Am I on the Continuum?</h1>
-  <p>Take a few minutes to place <em>yourself</em> on the AI Literacy Continuum, then place the assignment you currently plan to revise. There are no wrong answers here; the goal is an honest snapshot of where your teaching sits today, where you feel confident, and where your assignment might go. Your pick is provisional: you will confirm or change it in Module 6. Your responses stay on this page until you download them; nothing is submitted or saved.</p>
+  <p>Take a few minutes to place <em>yourself</em> on the AI Literacy Continuum, then place the assignment you currently plan to revise. There are no wrong answers here; the goal is an honest snapshot of where your teaching sits today, where you feel confident, and where your assignment might go. Your pick is provisional: you will confirm or change it in Module 7. Your responses stay on this page until you download them; nothing is submitted or saved.</p>
 </header>
 
 <section>
@@ -415,12 +415,12 @@
         (assignNow
           ? 'Sits today at:    '+LEVELS[assignNow]+'\nCould move toward: '+LEVELS[state.target]+mv+'\n'
           : 'Could move toward: '+LEVELS[state.target]+'\n')+
-        '(Provisional: you will confirm or change your redesign assignment in Module 6.)\n\n';
+        '(Provisional: you will confirm or change your redesign assignment in Module 7.)\n\n';
       assignHtml = '<div class="row gap-flag" style="margin-top:.9rem"><b>The assignment I plan to revise:</b> '+escapeHtml(nm)+
         (assignNow
           ? '<br>Sits today at <b>'+LEVELS[assignNow]+'</b>; could move toward <b>'+LEVELS[state.target]+'</b>'+escapeHtml(mv)
           : '<br>Could move toward <b>'+LEVELS[state.target]+'</b>')+
-        '<br><em style="font-size:.85rem">Provisional: you will confirm or change your redesign assignment in Module 6.</em></div>';
+        '<br><em style="font-size:.85rem">Provisional: you will confirm or change your redesign assignment in Module 7.</em></div>';
     }
 
     const SHORT = {1:'No AI Use',2:'Limited AI Use',3:'Collaborative AI Use',4:'Integrated AI Use',5:'AI Innovation'};
