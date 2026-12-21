@@ -127,7 +127,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
     <div class="cp-sh">
       <i class="ti ti-chart-bar cp-si" aria-hidden="true"></i>
       <span class="cp-st">Your fluency snapshot</span>
-      <span class="cp-sn">Updates live as you rate each D</span>
+      <span class="cp-sn">Where you feel you are right now</span>
     </div>
     <div id="cp-bars"></div>
     <div class="cp-prof" id="cp-prof" aria-live="polite">Rate each D above to generate your snapshot.</div>
@@ -137,7 +137,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
 <script>
 var DATA = {
   delegation:{name:'Delegation',icon:'ti-scale',coreQ:'What should I give to AI \u2014 and what should stay with me?',disc:'Finance / Accounting',ex:'A Finance professor needs a rubric for a case study analysis. She asks Claude to generate criteria aligned to Bloom\u2019s level: Analyze, reviews the output, adjusts two descriptors to match Hankamer\u2019s standards, and posts it to Canvas. She delegated the drafting. She retained the judgment.',mis:'\u201cIf AI can do it, I should let it.\u201d Delegation is not about offloading everything possible. High-stakes decisions \u2014 grades, academic integrity determinations, and student welfare \u2014 stay with you regardless of what AI can technically produce.',sq:'How confidently do I decide what to delegate vs. keep?'},
-  description:{name:'Description',icon:'ti-edit',coreQ:'How do I communicate with AI so it gives me something I can actually use?',disc:'Marketing',ex:'A Marketing professor prompts Claude: \u201cWrite discussion questions about marketing.\u201d The output is generic. She rewrites using CARE \u2014 specifying her course level, the brand strategy case, her Bloom\u2019s target, and two examples of the depth she wants. The revised prompt produces classroom-ready questions on the first pass.',mis:'\u201cA better AI should understand what I mean without me explaining it.\u201d No AI can read your disciplinary context, your students\u2019 level, or your course objectives. The quality of your output is always proportional to the quality of your prompt.',sq:'How well do I currently structure my prompts for clear, usable AI output?'},
+  description:{name:'Description',icon:'ti-edit',coreQ:'How do I communicate with AI so it gives me something I can actually use?',disc:'Marketing',ex:'A Marketing professor prompts Claude: \u201cWrite discussion questions about marketing.\u201d The output is generic. She rewrites the prompt, specifying her course level, the brand strategy case, her Bloom\u2019s target, and two examples of the depth she wants. The revised prompt produces classroom-ready questions on the first pass.',mis:'\u201cA better AI should understand what I mean without me explaining it.\u201d No AI can read your disciplinary context, your students\u2019 level, or your course objectives. The quality of your output is always proportional to the quality of your prompt.',sq:'How well do I currently structure my prompts for clear, usable AI output?'},
   discernment:{name:'Discernment',icon:'ti-search',coreQ:'How do I evaluate what AI gives me before I use it with students?',disc:'Management',ex:'A Management professor asks Claude to summarize ethical leadership frameworks. The output looks polished \u2014 but attributes a quote to Peter Drucker that Drucker never said. Without the 4+1 Discernment Check, that error reaches 40 students. With it, he catches it in under two minutes.',mis:'\u201cIf AI produced it confidently, it\u2019s probably right.\u201d AI systems do not know when they are wrong. Confident tone is not a reliability signal. The 4+1 Check (Accurate? Mine? Aligned? Safe? Accessible?) exists precisely because AI does not flag its own errors.',sq:'How consistently do I verify AI output before using it with students?'},
   diligence:{name:'Diligence',icon:'ti-shield-check',coreQ:'How do I use AI responsibly, ethically, and in alignment with Baylor\u2019s expectations?',disc:'Accounting / Tax Law',ex:'An Accounting professor wants to deploy an AI FAQ bot for her Tax Law course. Before launch, she reviews Baylor\u2019s AI use policy, confirms the tool does not store student data, drafts a student-facing disclosure, and defines the questions the bot must decline. That preparation is Diligence \u2014 not optional setup, but professional obligation.',mis:'\u201cInstitutional policy is IT\u2019s problem, not mine.\u201d When you deploy AI in your course, you are the responsible party \u2014 not the vendor, not the IT department. FERPA compliance, academic integrity, and student transparency are your professional obligations, regardless of which tool you use.',sq:'How confidently do I apply institutional and ethical standards to my AI use?'}
 };
@@ -192,21 +192,16 @@ function updBars(){
   if(rated.length === 0){
     prof = 'Rate each D above to generate your snapshot.';
   } else if(rated.length < 4){
-    prof = rated.length + ' of 4 D\u2019s rated \u2014 click each quadrant to complete your snapshot.';
+    prof = rated.length + ' of 4 D\u2019s rated. Click each quadrant to complete your snapshot.';
   } else {
     var srt = KEYS.slice().sort(function(a,b){ return scores[b]-scores[a]; });
     var hi = NAMES[srt[0]], lo = NAMES[srt[3]];
     var hiS = scores[srt[0]], loS = scores[srt[3]];
-    var avg = Math.round(KEYS.reduce(function(s,k){ return s+scores[k]; },0)/4*10)/10;
+    var note = ' All four D\u2019s are ongoing practices, so your snapshot will shift with the task and the tool.';
     if(hiS === loS){
-      prof = avg >= 4 ? 'You are showing consistent confidence across all four D\u2019s. Your focus now is bringing this level of intentionality to every AI interaction.'
-           : avg >= 3 ? 'You are building solid fluency across all four D\u2019s. Consistent practice in each area will accelerate your development.'
-           : 'You are at the beginning of your AI fluency journey \u2014 and that is exactly the right place to start this course.';
+      prof = 'Right now you feel about the same across all four D\u2019s.' + note;
     } else {
-      prof = (hiS >= 4 ? hi+' is your current strength \u2014 you are applying it with confidence. '
-                       : hi+' is your strongest D at this point. ')
-           + (loS <= 2 ? lo+' is your biggest growth opportunity heading into Module 3.'
-                       : lo+' has the most room for development.');
+      prof = 'Right now you feel most confident with ' + hi + '. ' + lo + ' is where you are still developing and thinking things through.' + note;
     }
   }
   document.getElementById('cp-prof').textContent = prof;
