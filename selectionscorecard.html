@@ -22,15 +22,16 @@ const CONTENT = {
       sendback:"This gate protects Day 2 — the AI Stress Test scores AI output against YOUR rubric or grading criteria. Without them, there is no finding. Choose an assignment whose materials exist in pasteable form." },
     { id:"g3", name:"Gate 3 — Yours to change",
       q:"Do you have the authority and the intention to revise this assignment?",
-      sendback:"This gate protects your three workshop days — a redesign you can't deploy is an exercise, not a change. Coordinated multi-section courses often fail here; choose an assignment you control." },
-    { id:"g4", name:"Gate 4 — Individual and non-exam",
-      q:"Is this an individual assignment (not an exam, not a group project)?",
-      sendback:"Exams and group projects are out of scope for this workshop cycle — the redesign process ahead assumes an individual, non-exam assignment. Choose a different candidate." },
+      sendback:"This gate protects your four workshop days — a redesign you can't deploy is an exercise, not a change. Coordinated multi-section courses often fail here; choose an assignment you control." },
+    { id:"g4", name:"Gate 4 — Not an exam",
+      q:"Is this a non-exam assignment? Individual assignments and group projects both qualify.",
+      note:"Group projects work for this redesign when the group's assignment is self-contained (Gate 5) and you can see each student's thinking and AI use, for example through individual reflections or disclosure statements.",
+      sendback:"Exams are out of scope for this workshop cycle. The redesign process ahead assumes a non-exam assignment. Choose a different candidate." },
     { id:"g5", name:"Gate 5 — Self-contained",
-      q:"Could a student complete it from the pasteable materials in one sitting — no in-class experiences, live performance, or fieldwork required?",
-      sendback:"This gate protects Day 2's 30-minute stress-test window. If a student can't hand the prompt to AI, neither can you when it counts. Choose a discrete, self-contained deliverable." },
+      q:"Could a student or group complete it from the pasteable materials, with no in-class experiences, live performance, or fieldwork required?",
+      sendback:"This gate protects Day 2's stress test. If a student or group can't hand the assignment to AI, neither can you on Day 2. Choose a discrete, self-contained deliverable." },
     { id:"g6", name:"Gate 6 — At least one AI step",
-      q:"Do you commit that your redesigned assignment will include at least one step where students use AI — sanctioned, visible, and tied to a discipline AI competency?",
+      q:"Do you commit that your redesigned assignment will include at least one step where students use AI — sanctioned, visible, and tied to an AI literacy focus?",
       note:"The AI-Resistant approach still matters — task by task. Your redesign will likely protect some tasks as human-essential; that's exactly what the Day 2 Gap Analysis sorts out. This gate commits the assignment, not every step.",
       sendback:"This gate protects the program's purpose: an assignment that develops students' AI fluency for a GenAI-integrated business environment. If you can't picture any task here where student AI use would serve the learning objective, choose a different assignment." }
   ],
@@ -63,7 +64,7 @@ const CONTENT = {
     { min:7,  stamp:"PROCEED — WITH NOTES", label:"WORKABLE CANDIDATE",
       text:"All six gates passed. The signal total is workable — proceed, and name your weakest signal in your M3.4 Knowledge Check submission so it's on the table for Day 1." },
     { min:4,  stamp:"RECONSIDER", label:"WEAK CANDIDATE",
-      text:"The gates passed, but the signals are thin. Before investing three workshop days here, consider running a different assignment through the scorecard." }
+      text:"The gates passed, but the signals are thin. Before investing four workshop days here, consider running a different assignment through the scorecard." }
   ],
 
   attribution:"Teaching Forward: AI Fluency for Practitioners · Hankamer School of Business · Baylor University"
