@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roles and Rails: Module 5 Knowledge Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2937; --ink-soft:#4B5563; --paper:#FCFCFA; --panel:#FFFFFF; --line:#D8DCD3;
+    --pine:#1D4E4A; --pine-soft:#EAF1EF; --gold:#B98A2E; --gold-soft:#F7EFDD; --stretch:#C9B27F; --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:16.5px}
+  .wrap{max-width:880px;margin:0 auto;padding:clamp(16px,4vw,40px)}
+  h1,h2{font-family:'Bitter',Georgia,serif;color:var(--pine);line-height:1.25}
+  h1{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:700}
+  h2{font-size:1.2rem;font-weight:600;margin-bottom:.5rem}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.4rem}
+  header{margin-bottom:2rem;border-bottom:2px solid var(--pine);padding-bottom:1.25rem}
+  header p{color:var(--ink-soft);margin-top:.6rem;max-width:62ch}
+  section{margin-bottom:2.25rem}
+  .step-label{display:inline-block;background:var(--pine);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px;margin-bottom:.6rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.15rem;margin-top:.75rem}
+  label.qlabel{display:block;font-weight:700;margin-bottom:.15rem}
+  .hint{font-size:.88rem;color:var(--ink-soft);margin-bottom:.55rem}
+  textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:.6rem .7rem;font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--pine)}
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
+  .role{position:relative;display:block;border:1.5px solid var(--line);border-radius:var(--radius);padding:.75rem .85rem;background:#fff;cursor:pointer;transition:all .15s ease}
+  .role input{position:absolute;opacity:0;pointer-events:none}
+  .role:hover{border-color:var(--pine)}
+  .role .rn{font-family:'Bitter',serif;font-weight:700;color:var(--pine);display:block;margin-bottom:.2rem}
+  .role .rd{font-size:.9rem;color:var(--ink-soft)}
+  .role:has(input:checked){background:var(--pine);border-color:var(--pine)}
+  .role:has(input:checked) .rn,.role:has(input:checked) .rd{color:#fff}
+  .role:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+  .note{border:1.5px dashed var(--stretch);background:var(--gold-soft);border-radius:var(--radius);padding:.7rem .9rem;margin-top:.8rem;font-size:.9rem;color:var(--ink-soft)}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+  button{font:inherit;font-weight:700;border-radius:8px;cursor:pointer;padding:.55rem 1.15rem;border:1.5px solid var(--pine);transition:all .15s ease;font-size:.95rem}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn-primary{background:var(--pine);color:#fff}
+  .btn-primary:hover{background:#16403C}
+  .btn-secondary{background:#fff;color:var(--pine)}
+  .btn-secondary:hover{background:var(--pine-soft)}
+  .btn-secondary[disabled]{opacity:.45;cursor:not-allowed}
+  #msg{font-size:.9rem;color:#8a3b12;margin-top:.6rem;min-height:1.2em}
+  #summary{display:none;background:var(--pine-soft);border:1px solid var(--pine);border-radius:var(--radius);padding:1.15rem 1.2rem;margin-top:1.25rem}
+  #summary .row{margin-bottom:.7rem;font-size:.97rem}
+  #summary .row b{color:var(--pine)}
+  .footnote{font-size:.82rem;color:var(--ink-soft);margin-top:2rem;border-top:1px solid var(--line);padding-top:.8rem}
+  @media print{.no-print{display:none !important}#summary{display:block !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Teaching Forward · Module 5 · Knowledge Check</div>
+  <h1>Roles and Rails</h1>
+  <p>Think about the assignment you've picked. Name one step where students may lean on AI too heavily, the role you would rather AI take there, and the rails that keep it in that role. Your answers stay on this page until you download them; nothing is submitted or saved.</p>
+</header>
+
+<section>
+  <span class="step-label">Step 1 · The Step</span>
+  <div class="card">
+    <label class="qlabel" for="assign">Your assignment</label>
+    <p class="hint">The assignment you chose in Module 4.</p>
+    <input type="text" id="assign" placeholder="e.g., Market entry case analysis">
+    <div style="margin-top:1.1rem">
+      <label class="qlabel" for="step">Describe one step or part of the assignment you think may be vulnerable to over-reliance on AI.</label>
+      <p class="hint">What would a student be tempted to hand to AI, and what thinking would they skip?</p>
+      <textarea id="step"></textarea>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-label">Step 2 · The Role</span>
+  <h2>Rather than an answer machine, what role would you prefer AI take in supporting students in that step?</h2>
+  <p class="hint">Choose one role from Scott's pyramid.</p>
+  <div class="roles" role="radiogroup" aria-label="Role for AI">
+    <label class="role"><input type="radio" name="role" value="Scaffold"><span class="rn">Scaffold</span><span class="rd">AI supports without deciding for the student. It slides easily into Executor without clear limits.</span></label>
+    <label class="role"><input type="radio" name="role" value="Reflector"><span class="rn">Reflector</span><span class="rd">AI makes the learner's thinking visible: feedback, gaps, prompts to reflect. Interpretation stays with the learner.</span></label>
+    <label class="role"><input type="radio" name="role" value="Evidence"><span class="rn">Evidence</span><span class="rd">AI output is the object of analysis. Students need enough background knowledge to critique it.</span></label>
+    <label class="role"><input type="radio" name="role" value="Opponent"><span class="rn">Opponent</span><span class="rd">AI challenges, debates, or defends a flawed position by design.</span></label>
+  </div>
+  <p class="note">The answer machine is Scott's <b>Executor</b> role: AI does the task for the learner. It is not wrong when chosen on purpose to reduce load, but this activity asks you to name a role that keeps the thinking with your students.</p>
+  <div class="card">
+    <label class="qlabel" for="why">Why this role for this step? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+    <textarea id="why" style="min-height:70px"></textarea>
+  </div>
+</section>
+
+<section>
+  <span class="step-label">Step 3 · The Rails</span>
+  <div class="card">
+    <label class="qlabel" for="rails">What are some rails that could keep AI in the role you'd like?</label>
+    <p class="hint">What should AI do, and what should it not do? For example: ask questions rather than give answers, never write the analysis, point to the rubric criterion a draft misses.</p>
+    <textarea id="rails" style="min-height:120px"></textarea>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn-primary" id="btnGenerate">Generate my summary</button>
+    <button class="btn-secondary" id="btnDownload" disabled>Download (.txt)</button>
+    <button class="btn-secondary" id="btnPrint" disabled>Print / save as PDF</button>
+  </div>
+  <p id="msg" class="no-print" aria-live="polite"></p>
+
+  <div id="summary" role="region" aria-live="polite">
+    <h2>Roles and Rails Summary</h2>
+    <div id="summaryBody"></div>
+  </div>
+</section>
+
+<p class="footnote">Upload your downloaded summary to the Module 5 Knowledge Check for facilitator feedback, and bring it to the Day 2 stress test. Roles adapted from Scott's (2026) AI Cognitive Pyramid.</p>
+</div>
+
+<script>
+(function(){
+  var lastH = 0;
+  function sendHeight(){
+    try{
+      var el = document.querySelector('.wrap');
+      var h = (el ? el.offsetHeight : document.body.offsetHeight);
+      if (Math.abs(h - lastH) < 4) return;
+      lastH = h;
+      var msg = {subject:'lti.frameResize', height:h};
+      window.parent.postMessage(msg,'*');
+      window.parent.postMessage(JSON.stringify(msg),'*');
+    }catch(e){}
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if(window.ResizeObserver){ var w=document.querySelector('.wrap'); if(w) new ResizeObserver(sendHeight).observe(w); }
+  setTimeout(sendHeight, 120);
+})();
+
+(function(){
+  var summaryText = '';
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+  document.getElementById('btnGenerate').addEventListener('click', function(){
+    var r = document.querySelector('input[name="role"]:checked');
+    var assign = val('assign'), step = val('step'), rails = val('rails'), why = val('why');
+    var msg = document.getElementById('msg');
+    if(!step || !r || !rails){ msg.textContent = 'Please describe the step, choose a role, and name at least one rail.'; return; }
+    msg.textContent = '';
+    var date = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    summaryText =
+      'ROLES AND RAILS: MODULE 5 KNOWLEDGE CHECK\n'+
+      'Teaching Forward: AI Fluency for Practitioners\n'+
+      'Date: '+date+'\n\n'+
+      'ASSIGNMENT\n'+(assign || '(not named)')+'\n\n'+
+      'THE STEP VULNERABLE TO OVER-RELIANCE ON AI\n'+step+'\n\n'+
+      'THE ROLE I WANT AI TO TAKE\n'+r.value+(why ? '\nWhy: '+why : '')+'\n\n'+
+      'THE RAILS\n'+rails+'\n\n'+
+      'NEXT STEP\nUpload this summary to the Module 5 Knowledge Check, and bring it to the Day 2 stress test.\n';
+    document.getElementById('summaryBody').innerHTML =
+      '<div class="row"><b>Assignment:</b> '+esc(assign || '(not named)')+'</div>'+
+      '<div class="row"><b>The step:</b><br>'+esc(step)+'</div>'+
+      '<div class="row"><b>The role:</b> '+r.value+(why ? '<br><em>'+esc(why)+'</em>' : '')+'</div>'+
+      '<div class="row"><b>The rails:</b><br>'+esc(rails)+'</div>';
+    document.getElementById('summary').style.display = 'block';
+    document.getElementById('btnDownload').disabled = false;
+    document.getElementById('btnPrint').disabled = false;
+  });
+  document.getElementById('btnDownload').addEventListener('click', function(){
+    var blob = new Blob([summaryText], {type:'text/plain'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'roles-and-rails.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('btnPrint').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+})();
+</script>
+</body>
+</html>
