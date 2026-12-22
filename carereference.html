@@ -98,8 +98,7 @@
 </section>
 
 <div class="actions">
-  <button id="copy" type="button">Copy the template</button>
-  <button id="print" class="ghost" type="button">Print or save as PDF</button>
+  <button id="print" type="button">Print or save as PDF</button>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 
@@ -110,31 +109,9 @@
 
 <script>
 (function(){
-  var TEMPLATE = [
-    "Context: I teach [course and level] at Baylor's Hankamer School of Business. My students just [what they covered]. Limits: [time, length, format].",
-    "",
-    "Assignment: Generate [how many and what] that require students to [apply, analyze, evaluate]. Format: [structure for each item].",
-    "",
-    "Role: Act as an experienced [discipline] educator familiar with [frameworks or standards] and [audience level].",
-    "",
-    "Examples: Draw on [source material or prior work]. Include [key terms or concepts]. Do not [what you do not want back].",
-    "",
-    "Before you answer, ask me any clarifying questions."
-  ].join("\n");
   var status = document.getElementById('status');
   function say(m){ status.textContent = m; }
   document.getElementById('print').addEventListener('click', function(){ window.print(); });
-  document.getElementById('copy').addEventListener('click', function(){
-    function fallback(){
-      var ta=document.createElement('textarea'); ta.value=TEMPLATE; ta.setAttribute('readonly','');
-      ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); say('Template copied.'); }catch(e){ say('Copy did not work here. Select the template text and copy it.'); }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(TEMPLATE).then(function(){ say('Template copied.'); }, fallback);
-    } else { fallback(); }
-  });
   /* Canvas iframe auto-resize */
   var lastH=0;
   function sendHeight(){
