@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose and Place Your Assignment</title>
+<meta name="claude:search" content="A three-step faculty tool for choosing a course assignment to redesign. Step 1 tests it against six gates, Step 2 rates four quality signals, and Step 3 places it on a five-level AI literacy continuum. It builds one summary to download or print. Styled like a green inspection sheet.">
+<script>
+/* ================================================================
+   EDIT YOUR CONTENT HERE — all faculty-facing text lives in this
+   block. Change text between quotes; leave the structure alone.
+   Thresholds: edit VERDICTS min values if the cut lines change.
+   ================================================================ */
+const CONTENT = {
+  intro: "Three steps, one summary. Step 1: test two or three of your assignments against the six gates; a failed gate sends that assignment back, which is the criteria doing their job. Step 2: rate the quality signals for the assignment that passes. Step 3: place it on the continuum, then download your summary to submit.",
+
+  gates: [
+    { id:"g1", name:"Gate 1 — On your schedule",
+      q:"Will you teach this assignment's course again in a named upcoming semester?",
+      sendback:"This gate protects the Day 4 Commitment Card — a redesign with no delivery date dead-ends at the showcase. Choose an assignment from a course with a named next run." },
+    { id:"g2", name:"Gate 2 — Materials in hand",
+      q:"Do you have the current assignment prompt and its rubric or grading criteria as documents you can paste?",
+      sendback:"This gate protects Day 2 — the AI Stress Test scores AI output against YOUR rubric or grading criteria. Without them, there is no finding. Choose an assignment whose materials exist in pasteable form." },
+    { id:"g3", name:"Gate 3 — Yours to change",
+      q:"Do you have the authority and the intention to revise this assignment?",
+      sendback:"This gate protects your four workshop days — a redesign you can't deploy is an exercise, not a change. Coordinated multi-section courses often fail here; choose an assignment you control." },
+    { id:"g4", name:"Gate 4 — Not an exam",
+      q:"Is this a non-exam assignment? Individual assignments and group projects both qualify.",
+      note:"Group projects work for this redesign when the group's assignment is self-contained (Gate 5) and you can see each student's thinking and AI use, for example through individual reflections or disclosure statements.",
+      sendback:"Exams are out of scope for this workshop cycle. The redesign process ahead assumes a non-exam assignment. Choose a different candidate." },
+    { id:"g5", name:"Gate 5 — Self-contained",
+      q:"Could a student or group complete it from the pasteable materials, with no in-class experiences, live performance, or fieldwork required?",
+      sendback:"This gate protects Day 2's stress test. If a student or group can't hand the assignment to AI, neither can you on Day 2. Choose a discrete, self-contained deliverable." },
+    { id:"g6", name:"Gate 6 — At least one AI step",
+      q:"Do you commit that your redesigned assignment will include at least one step where students use AI — sanctioned, visible, and tied to an AI literacy focus?",
+      note:"The AI-Resistant approach still matters — task by task. Your redesign will likely protect some tasks as human-essential; that's exactly what the Day 2 Gap Analysis sorts out. This gate commits the assignment, not every step.",
+      sendback:"This gate protects the program's purpose: an assignment that develops students' AI fluency for a GenAI-integrated business environment. If you can't picture any task here where student AI use would serve the learning objective, choose a different assignment." }
+  ],
+
+  flag: {
+    name:"Proprietary-materials flag",
+    q:"Does the assignment depend on licensed content you cannot legally paste into an AI tool (e.g., Harvard cases, licensed datasets)?",
+    workLabel:"Still selectable — state your workaround. Standard move: write a one-paragraph summary of the material's key elements in your own words and run the Day 2 stress test with that.",
+    workPlaceholder:"My workaround for the stress test will be…"
+  },
+
+  signals: [
+    { id:"s1", name:"Signal 1 — AI literacy focus richness",
+      help:"Gate 6 guaranteed the floor: at least one student AI step. This rates the ceiling: how many opportunities does this assignment offer students to build an AI literacy focus from the continuum?",
+      stops:["Low: one opportunity, or hard to picture","Moderate: a few opportunities","High: several opportunities across its steps"] },
+    { id:"s2", name:"Signal 2 — Process steps",
+      help:"Does completing this assignment take multiple steps? More steps mean more places to decide whether AI plays a role.",
+      stops:["Low: a single step or final product","Moderate: two or three steps","High: several steps, such as drafts or checkpoints"] },
+    { id:"s3", name:"Signal 3 — Suspected AI-vulnerability",
+      help:"Suspicion is enough. Day 2 confirms or surprises.",
+      stops:["Low: AI adds little here","Moderate: AI could do meaningful parts","High: AI could plausibly complete it today"] },
+    { id:"s4", name:"Signal 4 — Grade weight",
+      help:"Higher stakes, higher payoff from the redesign.",
+      stops:["Low: under 10% of the course grade","Moderate: roughly 10% to 30%","High: a major deliverable, 30% or more"] }
+  ],
+
+  VERDICTS: [
+    { min:10, stamp:"CLEARED FOR THE BUILDING SITE", label:"STRONG CANDIDATE",
+      text:"All six gates passed and the signals are strong. Go on to Step 3 and place this assignment on the continuum." },
+    { min:7,  stamp:"PROCEED — WITH NOTES", label:"WORKABLE CANDIDATE",
+      text:"All six gates passed. The signal total is workable. Go on to Step 3; your weakest signal will be on the table for Day 1." },
+    { min:4,  stamp:"RECONSIDER", label:"WEAK CANDIDATE",
+      text:"The gates passed, but the signals are thin. Before investing four workshop days here, consider running a different assignment through the scorecard." }
+  ],
+
+  attribution:"Teaching Forward: AI Fluency for Practitioners · Hankamer School of Business · Baylor University"
+};
+/* ================== END OF EDITABLE CONTENT ================== */
+const MAXT = CONTENT.signals.reduce((t,x)=>t+x.stops.length,0);
+</script>
+<style>
+  :root{
+    --field:#0E3123;
+    --green:#154734;
+    --green-soft:#1C583F;
+    --gold:#FFB81C;
+    --gold-dim:rgba(255,184,28,.4);
+    --paper:#F8F4E8;
+    --paper-line:#E3DCC6;
+    --ink:#173A2C;
+    --ink-soft:#4A5F53;
+    --sendback:#8C3B22;
+    --sendback-bg:#F7E7DE;
+    --mono:'Courier New',Consolas,monospace;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#ffffff;font-family:var(--sans);color:var(--ink);
+    display:flex;justify-content:center;padding:18px 12px;
+  }
+  #sheet{
+    width:100%;max-width:880px;background:var(--paper);border-radius:6px;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);border:1px solid var(--paper-line);overflow:hidden;
+  }
+  header{
+    background:var(--green);color:var(--paper);padding:20px 26px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;
+    border-bottom:4px solid var(--gold);
+  }
+  header h1{font-size:19px;letter-spacing:.2em;font-weight:700}
+  header .sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gold);margin-top:6px}
+  .dwg{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);
+    border:1px solid var(--gold-dim);padding:8px 12px;line-height:1.7;
+  }
+  .dwg b{color:var(--paper);font-weight:normal}
+
+  main{padding:24px 30px 10px}
+  .intro{font-size:14.5px;line-height:1.6;color:var(--ink);max-width:70ch;margin-bottom:22px;
+    border-left:3px solid var(--gold);padding-left:14px}
+
+  .seclabel{
+    font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--green);
+    display:flex;align-items:center;gap:12px;margin:26px 0 12px;
+  }
+  .seclabel::after{content:"";flex:1;height:1px;background:var(--paper-line)}
+
+  .cand{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  .cand label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:5px}
+  .cand input{
+    width:100%;padding:10px 12px;font-size:14px;font-family:var(--sans);color:var(--ink);
+    background:#FFFDF6;border:1px solid var(--paper-line);border-radius:4px;
+  }
+  .cand input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--green)}
+
+  .gate{
+    border:1px solid var(--paper-line);border-radius:5px;background:#FFFDF6;
+    padding:14px 16px;margin-bottom:10px;
+  }
+  .gate .gtop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .gate h3{font-size:13.5px;letter-spacing:.04em;color:var(--green)}
+  .gate .gq{font-size:13.5px;line-height:1.55;color:var(--ink);margin-top:6px;max-width:62ch}
+  .gate .gnote{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:8px;max-width:62ch;
+    border-left:2px solid var(--gold);padding-left:10px}
+  .yn{display:flex;gap:8px;flex:none;margin-top:2px}
+  .yn label{
+    cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    border:1.5px solid var(--green);border-radius:4px;padding:7px 16px;color:var(--green);
+    user-select:none;
+  }
+  .yn input{position:absolute;opacity:0;width:1px;height:1px}
+  .yn input:focus-visible + span{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+  .yn label:has(input:checked){background:var(--green);color:var(--paper)}
+  .yn label.no:has(input:checked){background:var(--sendback);border-color:var(--sendback);color:#fff}
+  .gate.passed{border-color:var(--green);box-shadow:inset 3px 0 0 var(--green)}
+  .gate.failed{border-color:var(--sendback)}
+
+  .sendback{
+    display:none;margin-top:12px;background:var(--sendback-bg);border:1px solid var(--sendback);
+    border-radius:4px;padding:12px 14px;
+  }
+  .gate.failed .sendback{display:block}
+  .sendback .sb-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--sendback);margin-bottom:6px}
+  .sendback p{font-size:13px;line-height:1.55;color:var(--ink)}
+  .sendback button{
+    margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    background:var(--sendback);color:#fff;border:none;border-radius:4px;padding:9px 14px;cursor:pointer;
+  }
+  .sendback button:hover{filter:brightness(1.12)}
+  .sendback button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .locked{opacity:.38;pointer-events:none}
+  .lockmsg{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft);margin:-4px 0 10px}
+
+  .flagbox{border:1.5px dashed var(--gold);border-radius:5px;background:#FFFBEE;padding:14px 16px}
+  .flagbox .gq{font-size:13.5px;line-height:1.55;max-width:62ch;margin-top:2px}
+  .workwrap{display:none;margin-top:12px}
+  .flagbox.on .workwrap{display:block}
+  .workwrap p{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:8px;max-width:64ch}
+  .workwrap textarea{
+    width:100%;min-height:70px;padding:10px 12px;font-size:13.5px;font-family:var(--sans);
+    border:1px solid var(--paper-line);border-radius:4px;background:#FFFDF6;color:var(--ink);resize:vertical;
+  }
+  .workwrap textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+
+  .signal{border:1px solid var(--paper-line);border-radius:5px;background:#FFFDF6;padding:14px 16px;margin-bottom:10px}
+  .signal .stop{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .signal h3{font-size:13.5px;color:var(--green)}
+  .signal .val{font-family:var(--mono);font-size:13px;color:var(--gold);background:var(--green);
+    border-radius:4px;padding:3px 10px;letter-spacing:.1em}
+  .signal .help{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:7px 0 10px;max-width:66ch}
+  .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .rate label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--paper-line);background:#fff;border-radius:4px;padding:10px;font-size:13.5px;line-height:1.4;cursor:pointer}
+  .rate label:has(input:checked){border-color:var(--green);background:#e8efea}
+  .rate input{margin-top:3px;accent-color:#154734}
+  .rate input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (max-width:640px){.rate{grid-template-columns:1fr}}
+  .signal input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .sigkey{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:4px 0 12px;max-width:70ch}
+  .signal .stoplist{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0;padding:0}
+  .signal .stoplist li{font-size:12px;line-height:1.4;color:var(--ink-soft);border-top:3px solid var(--paper-line);padding-top:6px}
+  .signal .stoplist .n{font-family:var(--mono);font-weight:700;color:var(--green);margin-right:6px}
+  @media (max-width:560px){.signal .stoplist{grid-template-columns:1fr}}
+  .signal .desc{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--green);margin-top:8px;min-height:16px}
+
+  #verdict{margin:8px 0 6px;border:1.5px solid var(--green);border-radius:6px;background:#FFFDF6;padding:20px 22px;
+    display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .stamp{
+    flex:none;width:190px;height:190px;border-radius:50%;
+    border:5px double var(--green);color:var(--green);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--mono);letter-spacing:.12em;padding:16px;
+    transform:rotate(-8deg);
+  }
+  .stamp .st-top{font-size:9px;margin-bottom:8px}
+  .stamp .st-main{font-size:14px;font-weight:700;line-height:1.45}
+  .stamp .st-score{font-size:11px;margin-top:8px;color:var(--ink-soft)}
+  .stamp.gold{border-color:#B8860B;color:#8A6508;background:rgba(255,184,28,.12)}
+  .stamp.warn{border-color:var(--sendback);color:var(--sendback);background:rgba(140,59,34,.06)}
+  .stamped{animation:stampIn .4s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes stampIn{0%{transform:rotate(-8deg) scale(2.1);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+  #vtext{flex:1;min-width:260px}
+  #vtext .vlabel{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--ink-soft);margin-bottom:8px}
+  #vtext h2{font-size:19px;color:var(--green);letter-spacing:.06em;margin-bottom:8px}
+  #vtext p{font-size:13.5px;line-height:1.6;max-width:56ch}
+  #copybtn{
+    margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    background:var(--green);color:var(--gold);border:none;border-radius:4px;padding:12px 18px;cursor:pointer;
+  }
+  #copybtn:hover{background:var(--green-soft)}
+  #copybtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  footer{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+    padding:14px 30px 20px;
+  }
+  #resetall{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;background:none;
+    border:1px solid var(--ink-soft);color:var(--ink-soft);border-radius:4px;padding:8px 13px;cursor:pointer;
+  }
+  #resetall:hover{border-color:var(--green);color:var(--green)}
+  #resetall:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .attrib{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-soft)}
+
+
+  #place.locked{opacity:.35;pointer-events:none}
+  .levels details.lvl{border:1px solid var(--paper-line);border-radius:4px;background:#fff;margin-bottom:6px}
+  .levels details.lvl summary{cursor:pointer;padding:9px 12px;font-size:14px;color:var(--green)}
+  .levels details.lvl p{padding:0 12px 9px;font-size:13.5px;line-height:1.5}
+  .pq{border:0;margin:18px 0 6px}
+  .pq legend,.pq .legend{display:block;font-weight:700;font-size:14.5px;color:var(--green);margin-bottom:8px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--paper-line);background:#fff;border-radius:4px;padding:8px 11px;font-size:13.5px;cursor:pointer}
+  .opts input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #ready{width:100%;min-height:90px;padding:10px 12px;font-size:14px;font-family:var(--sans);border:1px solid var(--paper-line);border-radius:4px}
+  .hint{font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+  #buildbtn,#dlbtn,#prbtn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;background:var(--green);color:#fff;border:0;border-radius:4px;padding:11px 16px;cursor:pointer;margin-top:14px;margin-right:8px}
+  #buildbtn:focus-visible,#dlbtn:focus-visible,#prbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .pnote{color:var(--sendback);font-size:13.5px;margin-top:8px}
+  #sumText{white-space:pre-wrap;font-family:var(--sans);font-size:13.5px;line-height:1.55;background:#fff;border:1px solid var(--paper-line);border-radius:4px;padding:14px}
+  @media print{
+    body{background:#fff;padding:0}
+    #sheet{box-shadow:none;border:0}
+    header,main>*:not(#sumSec),footer,.sumbtns,#sumSec .hint{display:none !important}
+    #sumSec{display:block !important}
+  }
+
+  .stepper{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:0}
+  .stepper li{flex:1;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:9px 4px;border:1px solid var(--paper-line);border-radius:4px;color:var(--ink-soft);background:#fff}
+  .stepper li.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .stepper li.done{border-color:var(--green);color:var(--green)}
+  .navrow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+  .nextbtn,.backbtn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;border-radius:4px;padding:12px 16px;cursor:pointer}
+  .nextbtn{background:var(--green);color:#fff;border:0}
+  .nextbtn:disabled{opacity:.4;cursor:not-allowed}
+  .backbtn{background:none;border:1px solid var(--ink-soft);color:var(--ink-soft)}
+  .nextbtn:focus-visible,.backbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .navhint{font-size:13px;color:var(--ink-soft);margin-top:8px;text-align:right}
+  @media print{.stepper,.navrow,.navhint{display:none !important}#p3{display:block !important}}
+  @media (max-width:640px){
+    .cand{grid-template-columns:1fr}
+    main{padding:18px 16px 6px}
+    header,footer{padding-left:16px;padding-right:16px}
+    #verdict{justify-content:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamped{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="sheet" role="region" aria-label="Choose and Place Your Assignment">
+  <header>
+    <div>
+      <h1>CHOOSE AND PLACE YOUR ASSIGNMENT</h1>
+      <div class="sub">MODULE 4 KNOWLEDGE CHECK · GATES · SIGNALS · PLACE</div>
+    </div>
+    <div class="dwg">
+      <b>PROJECT:</b> TEACHING FORWARD<br>
+      <b>DWG NO:</b> A4-01 · <b>SCALE:</b> ONE ASSIGNMENT
+    </div>
+  </header>
+
+  <main>
+    <p class="intro" id="intro"></p>
+
+    <ol class="stepper" aria-label="Progress">
+      <li id="t1" class="on">1 · Gates</li><li id="t2">2 · Signals</li><li id="t3">3 · Place</li>
+    </ol>
+    <div class="steppanel" id="p1">
+    <div class="seclabel">CANDIDATE UNDER INSPECTION</div>
+    <div class="cand">
+      <div><label for="c-name">ASSIGNMENT NAME</label><input id="c-name" type="text" autocomplete="off"></div>
+      <div><label for="c-course">COURSE</label><input id="c-course" type="text" autocomplete="off" placeholder="e.g., FIN 3310"></div>
+      <div><label for="c-sem">NEXT TAUGHT (SEMESTER)</label><input id="c-sem" type="text" autocomplete="off" placeholder="e.g., Fall 2026"></div>
+    </div>
+
+    <div class="seclabel">STEP 1 · THE SIX GATES: ALL MUST PASS</div>
+    <div id="gates"></div>
+
+    <div id="flagSec">
+      <div class="seclabel">SOFT FLAG</div>
+      <div class="lockmsg" id="flagLock">UNLOCKS WHEN ALL SIX GATES PASS</div>
+      <div class="flagbox" id="flagbox">
+        <h3 id="flagName" style="font-size:13.5px;color:var(--green)"></h3>
+        <p class="gq" id="flagQ"></p>
+        <div class="yn" style="margin-top:10px">
+          <label>&nbsp;<input type="radio" name="flag" value="no" id="flag-no"><span>NO</span></label>
+          <label class="no">&nbsp;<input type="radio" name="flag" value="yes" id="flag-yes"><span>YES — FLAG IT</span></label>
+        </div>
+        <div class="workwrap">
+          <p id="workLabel"></p>
+          <textarea id="workaround" aria-label="Your stated workaround for the proprietary materials"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="navrow"><span></span><button class="nextbtn" id="n1" type="button" disabled>NEXT: STEP 2, SIGNALS</button></div>
+    <p class="navhint" id="h1">Next unlocks when all six gates pass and the flag is answered. If a gate fails, try another assignment.</p>
+    </div>
+    <div class="steppanel" id="p2" hidden>
+    <div id="sigSec">
+      <div class="seclabel">STEP 2 · FOUR QUALITY SIGNALS: RATE LOW, MODERATE, OR HIGH (1 TO 3)</div>
+      <p class="sigkey"><strong>How to rate:</strong> 1 = Low, 2 = Moderate, 3 = High. Each signal describes what Low, Moderate, and High mean for it. A higher rating means a stronger candidate for this redesign, not a better assignment.</p>
+      <div class="lockmsg" id="sigLock">UNLOCKS WHEN THE GATES AND FLAG ARE COMPLETE</div>
+      <div id="signals"></div>
+    </div>
+
+    <div id="verdSec">
+      <div class="seclabel">STEP 2 · INSPECTION VERDICT</div>
+      <div id="verdict" aria-live="polite">
+        <div class="stamp" id="stamp">
+          <div class="st-top">HANKAMER · MODULE 4</div>
+          <div class="st-main" id="stampMain">AWAITING<br>INSPECTION</div>
+          <div class="st-score" id="stampScore"></div>
+        </div>
+        <div id="vtext">
+          <div class="vlabel" id="vlabel">VERDICT</div>
+          <h2 id="vtitle">Complete the gates and signals above</h2>
+          <p id="vbody">The stamp renders automatically once every gate has an answer and every signal is rated.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="navrow"><button class="backbtn" id="b2" type="button">BACK</button><button class="nextbtn" id="n2" type="button" disabled>NEXT: STEP 3, PLACE</button></div>
+    <p class="navhint" id="h2">Next unlocks once every signal is rated and the verdict appears.</p>
+    </div>
+    <div class="steppanel" id="p3" hidden>
+    <div id="placeSec">
+      <div class="seclabel">STEP 3 · PLACE IT ON THE CONTINUUM</div>
+      <div class="lockmsg" id="placeLock">UNLOCKS WHEN STEP 2 HAS A VERDICT</div>
+      <div id="place">
+        <p class="sigkey">Tap a level to review it. The levels are cumulative; higher is not better, just more integrated.</p>
+        <div class="levels"><details class="lvl"><summary><b>Level 1 No AI Use</b></summary><p>Students may not use AI for brainstorming, writing, or research. AI tools can be used for assistance with grammar, syntax, and formatting, but students should not accept suggestions that rewrite sentences or add new ideas.</p><p class="lf"><b>AI literacy focus:</b> Understand limits of AI use · recognize ethical boundaries · identify AI detection and plagiarism concerns</p></details><details class="lvl"><summary><b>Level 2 Limited AI Use</b></summary><p>Students may use AI to support revisions and clarification. AI should not be used to generate, plan, or write content. Focus on building foundational skills and AI literacy.</p><p class="lf"><b>AI literacy focus:</b> Transparency and disclosure · recognize and evaluate bias and misinformation · effective prompting for clarification or revision · reflect on moral, ethical, and academic implications</p></details><details class="lvl"><summary><b>Level 3 Collaborative AI Use</b></summary><p>Students use AI as a thought partner, but may not accept or submit AI-generated text without revision. They must adapt, reshape, and/or reject AI suggestions, demonstrating critical decision-making in what to keep, revise, or discard.</p><p class="lf"><b>AI literacy focus:</b> Prompt strategy and iterative refinement · evaluate and edit AI content critically · identify limitations, biases, and reasoning gaps · work with AI as a thought partner · reflect on decision-making</p></details><details class="lvl"><summary><b>Level 4 Integrated AI Use</b></summary><p>AI tools are embedded in the learning process. Students apply advanced AI techniques while emphasizing reflection, originality, and responsibility, with evidence of purposeful tool choice, iterative refinement, and improvement across multiple steps.</p><p class="lf"><b>AI literacy focus:</b> Ethical reasoning and responsible integration · domain-specific fluency and tool selection · iterative improvement across stages · communicate how AI-informed decisions shaped outcomes</p></details><details class="lvl"><summary><b>Level 5 AI Innovation</b></summary><p>Students innovate with AI. They design, evaluate, and/or advocate for responsible AI practices in academic, professional, or civic domains, demonstrating originality, ethical rigor, and meaningful impact with clear evidence of outcomes.</p><p class="lf"><b>AI literacy focus:</b> AI policy, ethics, and governance · lead or innovate in emerging applications · collaborate with human and AI systems · evaluate and advocate for responsible practice</p></details></div>
+        <div class="pq"><label for="adesc" class="legend">Briefly describe the assignment you chose.</label><p class="hint">What do students do, and what do they turn in? Two or three sentences is enough.</p><textarea id="adesc" style="width:100%;min-height:80px;padding:10px 12px;font-size:14px;font-family:var(--sans);border:1px solid var(--paper-line);border-radius:4px"></textarea></div>
+        <fieldset class="pq"><legend>Where does this assignment sit on the continuum today, as it is currently written?</legend><div class="opts"><label><input type="radio" name="now" value="1"><span>1 · No AI Use</span></label><label><input type="radio" name="now" value="2"><span>2 · Limited AI Use</span></label><label><input type="radio" name="now" value="3"><span>3 · Collaborative AI Use</span></label><label><input type="radio" name="now" value="4"><span>4 · Integrated AI Use</span></label><label><input type="radio" name="now" value="5"><span>5 · AI Innovation</span></label></div></fieldset>
+        <fieldset class="pq"><legend>Which level or levels should your redesign aim for?</legend><p class="hint">Choose more than one if different steps of the assignment call for different levels.</p><div class="opts"><label><input type="checkbox" name="aim" value="1"><span>1 · No AI Use</span></label><label><input type="checkbox" name="aim" value="2"><span>2 · Limited AI Use</span></label><label><input type="checkbox" name="aim" value="3"><span>3 · Collaborative AI Use</span></label><label><input type="checkbox" name="aim" value="4"><span>4 · Integrated AI Use</span></label><label><input type="checkbox" name="aim" value="5"><span>5 · AI Innovation</span></label></div></fieldset>
+        <div class="pq"><label for="ready" class="legend">What would you need to feel ready to support your students at that level?</label><textarea id="ready"></textarea></div>
+        <button id="buildbtn" type="button">BUILD MY SUMMARY</button>
+        <p class="pnote" id="pnote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="sumSec" hidden>
+      <div class="seclabel">YOUR SUMMARY TO SUBMIT</div>
+      <pre id="sumText" tabindex="0"></pre>
+      <div class="sumbtns"><button id="dlbtn" type="button">DOWNLOAD (.TXT)</button><button id="prbtn" type="button">PRINT / SAVE AS PDF</button></div>
+      <p class="hint">Upload this summary as a PDF with the assignment you plan to revise, exactly as students see it today. If the print dialog does not open, open this tool in its own browser tab and try again.</p>
+    </div>
+    <div class="navrow"><button class="backbtn" id="b3" type="button">BACK</button><span></span></div>
+    </div>
+  </main>
+
+  <footer>
+    <button id="resetall">START OVER WITH A NEW CANDIDATE</button>
+    <div class="attrib" id="attrib"></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  $('intro').textContent = CONTENT.intro;
+  $('attrib').textContent = CONTENT.attribution;
+  $('flagName').textContent = CONTENT.flag.name;
+  $('flagQ').textContent = CONTENT.flag.q;
+  $('workLabel').textContent = CONTENT.flag.workLabel;
+  $('workaround').placeholder = CONTENT.flag.workPlaceholder;
+
+  const gateState = {};
+  const sigState  = {};
+  const sigTouched = new Set();
+
+  const gatesEl = $('gates');
+  CONTENT.gates.forEach(g => {
+    const d = document.createElement('div');
+    d.className = 'gate'; d.id = 'gate-' + g.id;
+    d.innerHTML =
+      '<div class="gtop"><div style="flex:1;min-width:240px"><h3>' + g.name + '</h3>' +
+      '<p class="gq">' + g.q + '</p>' +
+      (g.note ? '<p class="gnote">' + g.note + '</p>' : '') + '</div>' +
+      '<div class="yn" role="radiogroup" aria-label="' + g.name + '">' +
+        '<label>&nbsp;<input type="radio" name="' + g.id + '" value="yes"><span>YES</span></label>' +
+        '<label class="no">&nbsp;<input type="radio" name="' + g.id + '" value="no"><span>NO</span></label>' +
+      '</div></div>' +
+      '<div class="sendback"><div class="sb-label">SENT BACK — CHOOSE A DIFFERENT ASSIGNMENT</div>' +
+      '<p>' + g.sendback + '</p>' +
+      '<button type="button" data-reset>START OVER WITH A NEW CANDIDATE</button></div>';
+    gatesEl.appendChild(d);
+    d.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      gateState[g.id] = inp.value;
+      d.classList.toggle('passed', inp.value === 'yes');
+      d.classList.toggle('failed', inp.value === 'no');
+      refresh();
+    }));
+  });
+
+  const flagbox = $('flagbox');
+  document.querySelectorAll('input[name=flag]').forEach(inp =>
+    inp.addEventListener('change', () => {
+      flagbox.classList.toggle('on', inp.value === 'yes' && inp.checked);
+      refresh();
+    }));
+  $('workaround').addEventListener('input', refresh);
+
+  const sigsEl = $('signals');
+  CONTENT.signals.forEach(s => {
+    sigState[s.id] = 3;
+    const d = document.createElement('div');
+    d.className = 'signal';
+    d.innerHTML =
+      '<div class="stop"><h3>' + s.name + '</h3><span class="val" id="val-' + s.id + '">— / ' + s.stops.length + '</span></div>' +
+      '<p class="help">' + s.help + '</p>' +
+      '<div class="rate" role="radiogroup" aria-label="' + s.name + '">' + s.stops.map((t,i) => '<label><input type="radio" name="sig-' + s.id + '" value="' + (i+1) + '"><span><b>' + (i+1) + '</b> ' + t + '</span></label>').join('') + '</div>';
+    sigsEl.appendChild(d);
+    d.querySelectorAll('input').forEach(r => r.addEventListener('change', () => {
+      sigTouched.add(s.id);
+      sigState[s.id] = +r.value;
+      $('val-' + s.id).textContent = r.value + ' / ' + s.stops.length;
+      refresh();
+    }));
+  });
+
+  function refresh(){
+    const answered = CONTENT.gates.every(g => gateState[g.id]);
+    const anyFail  = CONTENT.gates.some(g => gateState[g.id] === 'no');
+    const allPass  = CONTENT.gates.every(g => gateState[g.id] === 'yes');
+
+    $('flagbox').classList.toggle('locked', !allPass);
+    $('flagLock').style.display = allPass ? 'none' : 'block';
+
+    const flagYes = $('flag-yes').checked;
+    const flagNo  = $('flag-no').checked;
+    const flagDone = allPass && (flagNo || (flagYes && $('workaround').value.trim().length >= 20));
+    $('n1').disabled = !(flagDone && !anyFail);
+
+    $('signals').classList.toggle('locked', !flagDone);
+    $('sigLock').style.display = flagDone ? 'none' : 'block';
+
+    const stamp = $('stamp');
+    const total = Object.values(sigState).reduce((a,b)=>a+b,0);
+    const allRated = flagDone && sigTouched.size === CONTENT.signals.length;
+
+    stamp.classList.remove('gold','warn','stamped');
+
+    if(anyFail){
+      setVerdict('SEND BACK','Sent back — the criteria did their job',
+        'A gate failed above; the panel under it explains which workshop step it protects. Pick another candidate and run it again — a well-chosen assignment is the whole point of this module.',
+        'warn','', false);
+    } else if(!answered || !flagDone || !allRated){
+      setVerdict('AWAITING<br>INSPECTION','Complete the gates and signals above',
+        'The stamp renders automatically once every gate has an answer and every signal is rated.',
+        '','', false);
+    } else {
+      const v = CONTENT.VERDICTS.find(v => total >= v.min) || CONTENT.VERDICTS[CONTENT.VERDICTS.length-1];
+      const cls = v === CONTENT.VERDICTS[0] ? 'gold' : (v === CONTENT.VERDICTS[2] ? 'warn' : '');
+      setVerdict(v.stamp.replace(/ — /g,'<br>').replace('FOR THE','FOR THE<br>'), v.label, v.text, cls, total + ' / ' + MAXT, true);
+      stamp.classList.add('stamped');
+    }
+
+    function setVerdict(stampHTML,title,body,cls,score,showCopy){
+      $('stampMain').innerHTML = stampHTML;
+      $('stampScore').textContent = score;
+      $('vtitle').textContent = title;
+      $('vbody').textContent = body;
+      if(cls) stamp.classList.add(cls);
+      $('place').classList.toggle('locked', !showCopy);
+      $('n2').disabled = !showCopy;
+      $('placeLock').style.display = showCopy ? 'none' : 'block';
+    }
+  }
+
+  const LV = {"1": "1 No AI Use", "2": "2 Limited AI Use", "3": "3 Collaborative AI Use", "4": "4 Integrated AI Use", "5": "5 AI Innovation"};
+  let sumTxt = '';
+  $('buildbtn').addEventListener('click', () => {
+    const now = document.querySelector('input[name="now"]:checked');
+    const aims = [...document.querySelectorAll('input[name="aim"]:checked')].map(x => +x.value);
+    const ready = $('ready').value.trim();
+    const adesc = $('adesc').value.trim();
+    if(!$('c-name').value.trim() || !adesc || !now || !aims.length || !ready){
+      $('pnote').textContent = 'Please name the assignment in Step 1, describe it, place it today, choose at least one target level, and answer the readiness question.';
+      return;
+    }
+    $('pnote').textContent = '';
+    const total = Object.values(sigState).reduce((a,b)=>a+b,0);
+    const v = CONTENT.VERDICTS.find(v => total >= v.min) || CONTENT.VERDICTS[CONTENT.VERDICTS.length-1];
+    const flagYes = $('flag-yes').checked;
+    const date = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    sumTxt = [
+      'CHOOSE AND PLACE YOUR ASSIGNMENT: MODULE 4 KNOWLEDGE CHECK',
+      'Teaching Forward: AI Fluency for Practitioners  |  ' + date, '',
+      'ASSIGNMENT',
+      $('c-name').value.trim() + '  |  Course: ' + ($('c-course').value.trim() || 'not given') + '  |  Next taught: ' + ($('c-sem').value.trim() || 'not given'), '',
+      'STEP 1: GATES',
+      'All six gates passed, including the Gate 6 commitment: the redesigned assignment will include at least one step where students use AI.',
+      'Proprietary-materials flag: ' + (flagYes ? 'applies. Workaround: ' + $('workaround').value.trim() : 'not applicable'), '',
+      'STEP 2: QUALITY SIGNALS',
+      CONTENT.signals.map(x => x.name.replace(/Signal \d — /,'') + ': ' + sigState[x.id]).join('  |  '),
+      'Total: ' + total + ' / ' + MAXT + '  |  Verdict: ' + v.label, '',
+      'STEP 3: PLACEMENT ON THE CONTINUUM',
+      'About the assignment: ' + adesc,
+      'Sits today at: Level ' + LV[now.value],
+      'Redesign aims for: ' + aims.map(n => 'Level ' + LV[n]).join('; '),
+      'What I need to feel ready to support my students: ' + ready, '',
+      'Provisional: you will confirm or change your redesign assignment in Module 7.'
+    ].join('\n');
+    $('sumText').textContent = sumTxt;
+    $('sumSec').hidden = false;
+    $('sumSec').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  $('dlbtn').addEventListener('click', () => {
+    const blob = new Blob([sumTxt], {type:'text/plain'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'choose-and-place-summary.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('prbtn').addEventListener('click', () => { try { window.print(); } catch(e) {} });
+
+  function go(n){
+    [1,2,3].forEach(i => { $('p'+i).hidden = i !== n; $('t'+i).className = i === n ? 'on' : (i < n ? 'done' : ''); });
+    $('t'+n).setAttribute('aria-current','step');
+    [1,2,3].filter(i => i !== n).forEach(i => $('t'+i).removeAttribute('aria-current'));
+    $('sheet').scrollIntoView({block:'start'});
+    const h = $('p'+n).querySelector('.seclabel'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+  $('n1').addEventListener('click', () => go(2));
+  $('n2').addEventListener('click', () => go(3));
+  $('b2').addEventListener('click', () => go(1));
+  $('b3').addEventListener('click', () => go(2));
+
+  function resetAll(){
+    document.querySelectorAll('input[type=radio]').forEach(i => i.checked = false);
+    document.querySelectorAll('.gate').forEach(g => g.classList.remove('passed','failed'));
+    CONTENT.signals.forEach(s => {
+      sigState[s.id] = 3;
+      $('val-' + s.id).textContent = '— / ' + s.stops.length;
+    });
+    sigTouched.clear();
+    Object.keys(gateState).forEach(k => delete gateState[k]);
+    flagbox.classList.remove('on');
+    $('workaround').value = '';
+    ['c-name','c-course','c-sem','ready','adesc'].forEach(id => $(id).value = '');
+    document.querySelectorAll('input[name=aim]').forEach(i => i.checked = false);
+    $('sumSec').hidden = true;
+    go(1);
+    refresh();
+    $('c-name').focus();
+  }
+  $('resetall').addEventListener('click', resetAll);
+  document.addEventListener('click', e => { if(e.target.matches('[data-reset]')) resetAll(); });
+
+  refresh();
+})();
+</script>
+<script>
+/* --- Canvas iframe auto-resize (correct pattern) ---
+   Measures the widget wrapper, NOT scrollHeight — scrollHeight is never
+   smaller than the iframe, which creates a runaway grow loop once the
+   host resizes the frame. PAD = body padding top + bottom. */
+var lastH = 0;
+function sendHeight(){
+  try{
+    var el = document.querySelector('#sheet');
+    var h = (el ? el.offsetHeight : document.body.offsetHeight) + 36;
+    if (Math.abs(h - lastH) < 4) return; /* no real change — don't re-send */
+    lastH = h;
+    var msg = {subject:'lti.frameResize', height:h};
+    window.parent.postMessage(msg,'*');
+    window.parent.postMessage(JSON.stringify(msg),'*');
+  }catch(e){}
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if(window.ResizeObserver){
+  new ResizeObserver(sendHeight).observe(document.querySelector('#sheet'));
+}
+</script>
+</body>
+</html>
