@@ -102,6 +102,13 @@
     <textarea id="rails" style="min-height:120px"></textarea>
   </div>
 
+  <span class="step-label">Step 4 · Your Questions</span>
+  <div class="card">
+    <label class="qlabel" for="questions">What are you uncertain about, or what would you like explained? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+    <p class="hint">Your facilitators will respond when they give feedback, or take it up on Day 2.</p>
+    <textarea id="questions" style="min-height:80px"></textarea>
+  </div>
+
   <div class="actions no-print">
     <button class="btn-primary" id="btnGenerate">Generate my summary</button>
     <button class="btn-secondary" id="btnDownload" disabled>Download (.txt)</button>
@@ -144,7 +151,7 @@
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
   document.getElementById('btnGenerate').addEventListener('click', function(){
     var r = document.querySelector('input[name="role"]:checked');
-    var assign = val('assign'), step = val('step'), rails = val('rails'), why = val('why');
+    var assign = val('assign'), step = val('step'), rails = val('rails'), why = val('why'), qs = val('questions');
     var msg = document.getElementById('msg');
     if(!step || !r || !rails){ msg.textContent = 'Please describe the step, choose a role, and name at least one rail.'; return; }
     msg.textContent = '';
@@ -157,12 +164,14 @@
       'THE STEP VULNERABLE TO OVER-RELIANCE ON AI\n'+step+'\n\n'+
       'THE ROLE I WANT AI TO TAKE\n'+r.value+(why ? '\nWhy: '+why : '')+'\n\n'+
       'THE RAILS\n'+rails+'\n\n'+
+      (qs ? 'MY QUESTIONS\n'+qs+'\n\n' : '')+
       'NEXT STEP\nUpload this summary to the Module 5 Knowledge Check, and bring it to the Day 2 stress test.\n';
     document.getElementById('summaryBody').innerHTML =
       '<div class="row"><b>Assignment:</b> '+esc(assign || '(not named)')+'</div>'+
       '<div class="row"><b>The step:</b><br>'+esc(step)+'</div>'+
       '<div class="row"><b>The role:</b> '+r.value+(why ? '<br><em>'+esc(why)+'</em>' : '')+'</div>'+
-      '<div class="row"><b>The rails:</b><br>'+esc(rails)+'</div>';
+      '<div class="row"><b>The rails:</b><br>'+esc(rails)+'</div>'+
+      (qs ? '<div class="row"><b>My questions:</b><br>'+esc(qs)+'</div>' : '');
     document.getElementById('summary').style.display = 'block';
     document.getElementById('btnDownload').disabled = false;
     document.getElementById('btnPrint').disabled = false;
