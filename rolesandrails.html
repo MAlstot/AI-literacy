@@ -52,6 +52,7 @@
   #summary .row b{color:var(--pine)}
   .footnote{font-size:.82rem;color:var(--ink-soft);margin-top:2rem;border-top:1px solid var(--line);padding-top:.8rem}
   @media print{.no-print{display:none !important}#summary{display:block !important}}
+.rm{display:block;font-size:12.5px;font-style:italic;color:var(--ink-soft);margin-top:4px}
 </style>
 </head>
 <body>
@@ -81,14 +82,14 @@
   <h2>Rather than an answer machine, what role would you prefer AI take in supporting students in that step?</h2>
   <p class="hint">Choose one role from Scott's pyramid.</p>
   <div class="roles" role="radiogroup" aria-label="Role for AI">
-    <label class="role"><input type="radio" name="role" value="Scaffold"><span class="rn">Scaffold</span><span class="rd">AI supports without deciding for the student. It slides easily into Executor without clear limits.</span></label>
-    <label class="role"><input type="radio" name="role" value="Reflector"><span class="rn">Reflector</span><span class="rd">AI makes the learner's thinking visible: feedback, gaps, prompts to reflect. Interpretation stays with the learner.</span></label>
-    <label class="role"><input type="radio" name="role" value="Evidence"><span class="rn">Evidence</span><span class="rd">AI output is the object of analysis. Students need enough background knowledge to critique it.</span></label>
-    <label class="role"><input type="radio" name="role" value="Opponent"><span class="rn">Opponent</span><span class="rd">AI challenges, debates, or defends a flawed position by design.</span></label>
+    <label class="role"><input type="radio" name="role" value="Scaffold"><span class="rn">Scaffold</span><span class="rd">AI supports without deciding for the student. It slides easily into Executor without clear limits.</span><span class="rm">Mollick and Mollick (2023): AI as tutor, simulator</span></label>
+    <label class="role"><input type="radio" name="role" value="Reflector"><span class="rn">Reflector</span><span class="rd">AI makes the learner's thinking visible: feedback, gaps, prompts to reflect. Interpretation stays with the learner.</span><span class="rm">Mollick and Mollick (2023): AI as mentor, coach</span></label>
+    <label class="role"><input type="radio" name="role" value="Evidence"><span class="rn">Evidence</span><span class="rd">AI output is the object of analysis. Students need enough background knowledge to critique it.</span><span class="rm">Mollick and Mollick (2023): AI as student</span></label>
+    <label class="role"><input type="radio" name="role" value="Opponent"><span class="rn">Opponent</span><span class="rd">AI challenges, debates, or defends a flawed position by design.</span><span class="rm">Mollick and Mollick (2023): AI as teammate</span></label>
   </div>
-  <p class="note">The answer machine is Scott's <b>Executor</b> role: AI does the task for the learner. It is not wrong when chosen on purpose to reduce load, but this activity asks you to name a role that keeps the thinking with your students.</p>
+  <p class="note">The answer machine is Scott's <b>Executor</b> role: AI does the task for the learner. It is not wrong when chosen on purpose to reduce load, but this activity asks you to name a role that keeps the thinking with your students. In Mollick and Mollick (2023), this is closest to AI as tool.</p>
   <div class="card">
-    <label class="qlabel" for="why">Why this role for this step? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+    <label class="qlabel" for="why">Why this role for this step? What thinking are you trying to protect or help students develop? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
     <textarea id="why" style="min-height:70px"></textarea>
   </div>
 </section>
