@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Consideration: Teaching Forward M6</title>
+<style>
+  :root{--green:#154734;--gold:#FFB81C;--lgreen:#e9f1ec;--sgold:#fdf3dc;--ink:#222;--mid:#5a5a5a;--line:#c9d6cf;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--lgreen);padding:16px;}
+  .wrap{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;}
+  h1{color:var(--green);font-size:1.3rem;margin:0 0 4px;}
+  .sub{color:var(--mid);font-size:.92rem;margin:0 0 12px;}
+  .scenario{border:2px solid var(--green);border-radius:12px;background:var(--green);color:#fff;padding:14px 18px;}
+  .scenario h2{margin:0 0 6px;font-size:1rem;}
+  .scenario p{margin:0;font-size:.97rem;line-height:1.55;}
+  .prompt{font-weight:700;color:var(--green);margin:12px 0 8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--green);font-weight:600;}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .chip{background:#fff;color:var(--green);padding:8px 13px;text-align:left;}
+  .chip:hover{background:var(--lgreen);}
+  .chip.picked{background:var(--green);color:#fff;}
+  .chip .d{display:block;font-weight:400;font-size:.78rem;opacity:.85;}
+  .primary{background:var(--green);color:#fff;padding:10px 16px;} .primary:hover{background:#0e3324;}
+  .secondary{background:#fff;color:var(--green);padding:10px 16px;}
+  button:disabled{opacity:.4;cursor:default;}
+  .fb{margin-top:10px;background:var(--sgold);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 13px;font-size:.94rem;display:none;}
+  .fb.open{display:block;}
+  .nav{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .dots{display:flex;gap:6px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#cdd9d1;}
+  .dot.done{background:var(--gold);} .dot.here{background:var(--green);}
+  .finale{border:2px solid var(--gold);background:var(--sgold);border-radius:12px;padding:16px 20px;}
+  .finale h2{color:var(--green);margin:0 0 8px;font-size:1.1rem;}
+  .small{font-size:.84rem;color:var(--mid);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Spot the Consideration</h1>
+  <p class="sub">Teaching Forward · Module 6 · Five scenarios, five considerations. Name the one each scenario most raises. Ungraded; some raise more than one, and the feedback says which.</p>
+  <div id="stage"></div>
+  <div class="nav">
+    <button type="button" class="secondary" id="prevBtn">Previous</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button type="button" class="primary" id="nextBtn" disabled>Next</button>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var C=[
+ {k:"integrity",n:"Academic integrity",d:"Honesty norms for student work: what AI use is allowed, and what must be disclosed."},
+ {k:"bias",n:"Bias",d:"How AI systems inherit and reproduce skewed patterns from the data they were trained on."},
+ {k:"ip",n:"Intellectual property & disclosure",d:"Who owns AI-assisted work, and who needs to know AI was used."},
+ {k:"assess",n:"Assessment ethics",d:"Fairness and validity in how you evaluate: sound measures, no unreliable detection."},
+ {k:"privacy",n:"Privacy & security",d:"What happens to the data you and your students put into AI tools."}
+];
+var S=[
+ {t:"The Eerily Fluent Essays",f:"A take-home essay assignment returns a batch of submissions more polished than anything the class produced all term. A colleague suggests buying an AI-detection tool and grading accordingly.",a:3,also:[0],fb:"The temptation is an integrity response, but the *move* is an assessment-ethics failure: detectors err in both directions, and grading on their say-so risks false accusations. The design answer lives on the Teaching for Integrity page: expectations, process, and disclosure norms set before the work begins."},
+ {t:"The Hiring Screen",f:"A student team builds a résumé-screening prototype for a class project, training it on a decade of a partner company’s past hires. It keeps surfacing the same kind of candidate.",a:1,also:[],fb:"Bias: the model learned who *used to* get hired and reproduces it. The Amazon case from the Bias page, rebuilt by students who did not intend it. Ten years of skewed data needs no bad intent."},
+ {t:"The Exclusive License",f:"A student generates a logo entirely with AI and sells a client exclusive rights to it. Nobody mentions AI at any point in the deal.",a:2,also:[],fb:"Intellectual property and disclosure, both halves at once: a wholly AI-generated logo is effectively public domain, so the exclusive license oversells, and the silence about AI compounds it. The IP &amp; Disclosure page walks through both halves, and the disclosure you will draft in this module is what prevents it."},
+ {t:"The Grading Assistant",f:"An instructor quietly uses AI to draft feedback on every student submission. The syllabus requires students to disclose any AI use in their own work.",a:0,also:[3,2],fb:"Academic integrity, from the faculty side: an asymmetry students read as hypocrisy. It also brushes assessment ethics (is the feedback sound?) and disclosure. Modeling the norm you require is the cheapest integrity intervention there is."},
+ {t:"The Recommendation Letters",f:"A well-meaning professor pastes recommendation-letter drafts, student names and stories included, into a free chatbot to polish the prose.",a:4,also:[],fb:"Privacy and security: identifiable student information in a consumer tool that may retain and train on it. The fix is on the Safety, Privacy &amp; FERPA page: licensed tools, de-identification, and disclosure."}
+];
+var idx=0, picks=new Array(S.length).fill(null);
+var $=function(id){return document.getElementById(id);};
+function render(){
+  var dots=""; for(var i=0;i<=S.length;i++){ dots+='<span class="dot'+(i<idx?" done":(i===idx?" here":""))+'"></span>'; }
+  $("dots").innerHTML=dots;
+  $("prevBtn").disabled = idx===0;
+  if(idx>=S.length){ finale(); return; }
+  var s=S[idx], p=picks[idx];
+  var h='<div class="scenario"><h2>Scenario '+(idx+1)+" of "+S.length+" · "+s.t+'</h2><p>'+s.f+'</p></div>'
+   +'<p class="prompt">Which consideration does this most raise?</p><div class="chips">'
+   + C.map(function(c,i){ return '<button type="button" class="chip'+(p===i?" picked":"")+'" data-i="'+i+'">'+c.n+'<span class="d">'+c.d+"</span></button>"; }).join("")
+   + '</div><div class="fb'+(p!==null?" open":"")+'" aria-live="polite">'+(p!==null?fb(s,p):"")+"</div>";
+  $("stage").innerHTML=h;
+  $("nextBtn").disabled = p===null;
+  $("nextBtn").textContent = idx===S.length-1 ? "Finish" : "Next";
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){
+    b.addEventListener("click",function(){ picks[idx]=+b.getAttribute("data-i"); render(); });
+  });
+}
+function fb(s,p){
+  var head = p===s.a ? "<strong>That’s the design intent: "+C[s.a].n+".</strong> "
+    : (s.also.indexOf(p)>=0 ? "<strong>Defensible: "+C[p].n+" is in play here too.</strong> The design intent was "+C[s.a].n+". "
+    : "<strong>You said "+C[p].n+".</strong> The design intent was <strong>"+C[s.a].n+"</strong>. ");
+  return head + s.fb;
+}
+function finale(){
+  var hits=0; picks.forEach(function(p,i){ if(p===S[i].a||S[i].also.indexOf(p)>=0) hits++; });
+  var mode=""; try{ mode=new URLSearchParams(window.location.search).get("mode")||""; }catch(e){}
+  var body;
+  if(mode==="pre"){
+    body='<p>You matched the design intent (or a defensible neighbor) on '+hits+' of 5 scenarios. However you scored, you have now met the five ethical considerations this module works through. They are the lens for everything ahead: watch for them as you move through the pages.</p>';
+  } else if(mode==="post"){
+    body='<p>'+hits+' of 5 on the second pass. Think back to your first run at the start of the module: which considerations do you name with confidence now, and which are still fuzzy? Anything still fuzzy is a good candidate for your discussion post, this module\u2019s knowledge check.</p>';
+  } else {
+    body='<p>You matched the design intent (or a defensible neighbor) on '+hits+' of 5 scenarios. More important than the score: you practiced naming the consideration in play, a move you will make again for your own course.</p>';
+  }
+  $("stage").innerHTML='<div class="finale"><h2>'+(mode==="pre"?"Baseline set":"Rehearsal complete")+'</h2>'+body+'<p class="small">Ungraded and unrecorded; run it again anytime.</p></div>';
+  $("nextBtn").disabled=true;
+}
+$("prevBtn").addEventListener("click",function(){ if(idx>0){ idx--; render(); }});
+$("nextBtn").addEventListener("click",function(){ if(idx<S.length){ idx++; render(); }});
+render();
+})();
+</script>
+<script>
+/* Canvas iframe auto-resize: measures the .wrap wrapper (viewport-independent); PAD = body padding 16+16.
+   Uses wrapper offsetHeight (not scrollHeight) to avoid the runaway grow loop; matches the M4 widgets. */
+(function(){
+  var PAD = 32, lastH = 0;
+  function sendHeight(){
+    try{
+      var el = document.querySelector('.wrap');
+      var h = (el ? el.offsetHeight : document.body.offsetHeight) + PAD;
+      if (Math.abs(h - lastH) < 4) return;
+      lastH = h;
+      var msg = {subject:'lti.frameResize', height:h};
+      window.parent.postMessage(msg,'*');
+      window.parent.postMessage(JSON.stringify(msg),'*');
+    }catch(e){}
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if(window.ResizeObserver){
+    var w = document.querySelector('.wrap');
+    if(w) new ResizeObserver(sendHeight).observe(w);
+  }
+  document.addEventListener('toggle', function(){ setTimeout(sendHeight, 60); }, true);
+  setTimeout(sendHeight, 120);
+})();
+</script>
+</body>
+</html>
