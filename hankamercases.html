@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Is the Thinking? Teaching Forward M7</title>
+<style>
+  :root{--green:#154734;--gold:#FFB81C;--lgreen:#e9f1ec;--sgold:#fdf3dc;--ink:#222;--mid:#4f5a55;--line:#c9d6cf;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--lgreen);padding:16px;line-height:1.5;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;}
+  h1{color:var(--green);font-size:1.3rem;margin:0 0 6px;}
+  .sub{color:var(--mid);font-size:.94rem;margin:0 0 14px;}
+  .defs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px;}
+  .defs div{background:var(--sgold);border-top:4px solid var(--gold);border-radius:6px;padding:9px 11px;font-size:.86rem;}
+  .defs strong{display:block;color:var(--green);}
+  .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--green);font-weight:600;background:#fff;color:var(--green);}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .nav button{padding:7px 4px;font-size:.88rem;}
+  .nav button[aria-current=true],.pick[aria-pressed=true]{background:var(--green);color:#fff;}
+  .case{border:2px solid var(--green);border-radius:12px;overflow:hidden;}
+  .case h2{margin:0;background:var(--green);color:#fff;padding:11px 18px;font-size:1.05rem;}
+  .case h2:focus{outline:none;}
+  .in{padding:12px 18px;}
+  .in p{margin:0 0 10px;font-size:.96rem;}
+  .step{background:var(--lgreen);border-left:5px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;}
+  .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
+  .pick{padding:10px 6px;}
+  .pick:hover,.nav button:hover{box-shadow:0 0 0 2px var(--gold);}
+  .fb{background:var(--sgold);border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;}
+  .fb p:last-child{margin:0;}
+  .fb:empty{display:none;}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;}
+  .row button{padding:9px 18px;}
+  .row button:disabled{opacity:.4;cursor:default;}
+  .count{color:var(--mid);font-size:.9rem;}
+  .end{margin-top:14px;border:2px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:.96rem;}
+  @media (max-width:640px){.wrap{padding:16px;}.defs,.picks{grid-template-columns:1fr 1fr;}.nav{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Where Is the Thinking?</h1>
+  <p class="sub">For each assignment, look at one step and make a design decision. You’ll get feedback on every choice, and you can change your answer. More than one answer can be defensible. Ungraded, and nothing is stored. These assignments and professors are fictional.</p>
+  <div class="defs"><div><strong>Automation</strong>AI does the task, and students check it.</div><div><strong>Augmentation</strong>Students and AI work back and forth, and students make the judgments.</div><div><strong>Agency</strong>You or your students set up an AI assistant to work on its own within limits.</div><div><strong>No AI</strong>Students do it themselves.</div></div>
+  <nav class="nav" id="nav" aria-label="Assignments"></nav>
+  <section class="case">
+    <h2 id="t" tabindex="-1"></h2>
+    <div class="in">
+      <p id="b"></p>
+      <p><strong>Learning objective:</strong> <span id="o"></span></p>
+      <p class="step"><strong>Look at this step:</strong> <span id="s"></span></p>
+      <div class="picks" id="picks" role="group" aria-label="Your design decision for this step"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="row"><button id="prev" type="button">Previous</button><span class="count" id="count" aria-live="polite"></span><button id="next" type="button">Next</button></div>
+  <div class="end" id="end" hidden><strong>Now turn to your own assignment.</strong> These five assignments came with a clear objective and enough detail to see the thinking. Your own may be harder to read, because you know what you meant. On the next page, you’ll map your own assignment, step by step, to see what it actually asks students to think about.</div>
+</main>
+<script>
+/* Editable content: case text and feedback */
+const CASES = [
+ {
+  "disc": "Accounting",
+  "title": "Prof. Nakamura: Audit Judgment Memo",
+  "body": "Students receive working papers with a hidden material misstatement. They must find it, decide whether it rises to a reportable condition, and write a memo defending the call, including the risk that they are wrong.",
+  "Learning objective": "Exercise professional skepticism in an ambiguous audit context and defend a judgment under uncertainty.",
+  "Look at this step": "Decide whether the misstatement is a reportable condition, and defend the call.",
+  "Our answer": "No AI",
+  "Feedback for Automation": "If AI makes the call and students check it, they start from AI’s judgment, not their own. The skepticism you want to build comes from facing the uncertainty first.",
+  "Feedback for Augmentation": "You could defend this after students commit to a call of their own. AI could then push back on it. As the first move, though, it could settle the question for them.",
+  "Feedback for Agency": "An assistant could help with background questions. But this step is one judgment under uncertainty, and that judgment is what students are here to practice.",
+  "Feedback for No AI": "The objective is skepticism, and students build it by working through an ambiguous call. If AI offers a confident answer first, that work may never happen.",
+  "Notice": "When an objective names a way of thinking, such as skepticism or doubt, look closely at any use of AI that would settle the question for students."
+ },
+ {
+  "disc": "Marketing",
+  "title": "Prof. Villanueva: Campaign Concept Sprint",
+  "body": "Students generate 20 campaign concepts for a client brief in 48 hours, then use a scoring rubric to defend the three they advance. The rubric rewards range and the defense, not polish. Students submit a prompt log with their final three.",
+  "Learning objective": "Evaluate creative concepts against a strategic brief and defend a selection under time pressure.",
+  "Look at this step": "Generate 20 campaign concepts for the client brief.",
+  "Our answer": "Augmentation",
+  "Feedback for Automation": "This is close, and you could defend it. If AI writes all 20, students still have to judge them. Working back and forth keeps them thinking about the brief as the ideas take shape.",
+  "Feedback for Augmentation": "The objective is to evaluate concepts and defend a selection. Going back and forth with AI can widen the pool, and students make the judgments about what fits the brief.",
+  "Feedback for Agency": "Setting up an assistant takes planning, and it helps most when many students need the same support again and again. This is a 48-hour sprint.",
+  "Feedback for No AI": "Generating ideas can feel like the heart of the work. If you want students to practice that, No AI makes sense. As written, the objective is about evaluating and defending ideas.",
+  "Notice": "Ask whether the step AI would help with is the step the rubric scores. Sometimes it isn’t."
+ },
+ {
+  "disc": "Finance",
+  "title": "Prof. Brennan: Valuation Project",
+  "body": "Students build a discounted cash flow model for a public company from scratch, then write an investment recommendation for a skeptical portfolio committee. The memo must anticipate three counterarguments.",
+  "Learning objective": "Construct a valuation model and communicate a defensible recommendation to a resistant audience.",
+  "Look at this step": "Anticipate three counterarguments from a skeptical portfolio committee.",
+  "Our answer": "Augmentation",
+  "Feedback for Automation": "If AI lists the three counterarguments, students may answer objections they don’t understand. Working back and forth gives them a chance to test their own reasoning.",
+  "Feedback for Augmentation": "Students can practice with AI in the role of a skeptic, going back and forth, then decide which objections deserve an answer. Building the model is a different step, and you might choose No AI there, because that’s where students learn how the assumptions work.",
+  "Feedback for Agency": "You could set up a skeptic for every student to use. That can work well if you’re ready to plan and oversee it. A back-and-forth prompt gets you much of the same practice.",
+  "Feedback for No AI": "Protecting this step is defensible. But it’s also a chance for students to test their reasoning before the committee sees it.",
+  "Notice": "One assignment can hold different decisions. Decide one step at a time."
+ },
+ {
+  "disc": "Management",
+  "title": "Prof. Okonjo: Performance Conversation Simulation",
+  "body": "Students prepare for a difficult termination conversation: they research the legal constraints, draft talking points, then hold the conversation live with a trained role-player while the class observes. A written reflection follows.",
+  "Learning objective": "Navigate a high-stakes interpersonal conversation under emotional and legal constraint.",
+  "Look at this step": "Rehearse the conversation before holding it live.",
+  "Our answer": "Agency",
+  "Feedback for Automation": "If AI writes the talking points and students check them, they skip the rehearsal. Practicing the conversation is the reason for this step.",
+  "Feedback for Augmentation": "This is close, and you could defend it. Each student could prompt AI to play the employee. Agency goes a step further: you set up the assistant once, with your limits, and every student uses it.",
+  "Feedback for Agency": "Every student needs the same kind of practice, more than once. You could set up an AI assistant to play the employee, with clear limits on what it can say and do. Students then judge which approaches hold up. The live conversation stays No AI.",
+  "Feedback for No AI": "The live conversation already keeps the thinking with students. Closing off the rehearsal as well would give them fewer chances to practice.",
+  "Notice": "Agency takes the most planning and the most oversight. It fits best when many students need the same support, again and again."
+ },
+ {
+  "disc": "Operations",
+  "title": "Prof. Sørensen: Supply Chain Diagnostic",
+  "body": "Students receive a messy operational dataset and a vague request: “Something is wrong with our fulfillment times. Find it.” They clean the data, run the analysis, and present findings. They may use any tool. The rubric gives 70% to framing the problem and defending analytical choices.",
+  "Learning objective": "Frame an ambiguous business problem and defend the analytical choices made in response.",
+  "Look at this step": "Clean the messy dataset.",
+  "Our answer": "Automation",
+  "Feedback for Automation": "AI can do the cleaning, and students check it. Most of the grade is for framing the problem and defending analytical choices, so students still have to explain what was changed in the data and why.",
+  "Feedback for Augmentation": "You could defend this, especially if students are still learning to clean data. As written, the objective and 70% of the grade are about judgment, not the mechanics.",
+  "Feedback for Agency": "An assistant could clean data for the whole class. But students need to see what was changed, because they have to defend choices that depend on it.",
+  "Feedback for No AI": "Protecting technical steps is often the right instinct. If data cleaning is a skill you’re teaching, No AI makes sense. Here, the objective is framing the problem and defending choices.",
+  "Notice": "When AI does a step, checking its work becomes the student’s job. Decide how you’ll see that they did it."
+ }
+];
+const DECISIONS = ["Automation","Augmentation","Agency","No AI"];
+const $ = id => document.getElementById(id);
+const chosen = CASES.map(() => null);
+let cur = 0;
+CASES.forEach((c,i) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = c.disc;
+  b.onclick = () => show(i, true); $("nav").appendChild(b);
+});
+DECISIONS.forEach(d => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "pick"; b.textContent = d;
+  b.onclick = () => { chosen[cur] = d; draw(); }; $("picks").appendChild(b);
+});
+function line(label, text){
+  const p = document.createElement("p"), s = document.createElement("strong");
+  s.textContent = label; p.append(s, " " + text); return p;
+}
+function draw(){
+  const c = CASES[cur], d = chosen[cur];
+  [...$("nav").children].forEach((b,i) => {
+    b.setAttribute("aria-current", i === cur); b.textContent = (chosen[i] ? "\u2713 " : "") + CASES[i].disc;
+  });
+  [...$("picks").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === d));
+  $("fb").replaceChildren();
+  if (d) $("fb").append(line("You chose " + d + ".", c["Feedback for " + d]), line("Our answer:", c["Our answer"]), line("Notice:", c["Notice"]));
+  const n = chosen.filter(Boolean).length;
+  $("count").textContent = n + " of " + CASES.length + " answered";
+  $("end").hidden = n < CASES.length;
+  $("prev").disabled = cur === 0; $("next").disabled = cur === CASES.length - 1;
+  setTimeout(sendHeight, 60);
+}
+function show(i, focus){
+  cur = i; const c = CASES[i];
+  $("t").textContent = c.disc + ". " + c.title; $("b").textContent = c.body;
+  $("o").textContent = c["Learning objective"]; $("s").textContent = c["Look at this step"];
+  draw(); if (focus) $("t").focus({preventScroll:true});
+}
+$("prev").onclick = () => show(cur - 1, true);
+$("next").onclick = () => show(cur + 1, true);
+/* Canvas iframe auto-resize: measures the wrapper, not scrollHeight */
+let lastH = 0;
+function sendHeight(){
+  const h = document.querySelector(".wrap").offsetHeight + 40;
+  if (Math.abs(h - lastH) < 4) return;
+  lastH = h;
+  const msg = {subject:"lti.frameResize", height:h};
+  try { parent.postMessage(msg, "*"); parent.postMessage(JSON.stringify(msg), "*"); } catch(e) {}
+}
+addEventListener("resize", sendHeight);
+show(0, false);
+</script>
+</body>
+</html>
