@@ -156,7 +156,7 @@
     ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder gives me structure, like headings and blanks, that I fill in myself.","Reading and watching"],
     ["Reflector","Feedback coach","Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","Writing, practice problems"],
     ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my explanation and asks questions that show me what I left out.","Exam prep, reading"],
-    ["Evidence","Test-taker","Act as my test-taker. A test-taker completes the test or study guide I wrote, then lets me grade the answers. If my grading is wrong, tell me why.","Exam prep, after you've studied"],
+    ["Evidence","Test-taker","Act as my test-taker. A test-taker completes the test or study guide I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
     ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
     ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
   ];
@@ -271,7 +271,7 @@
         { n:"Hint, Not the Answer", role:"Scaffold", why:"Get unstuck without giving the problem away.",
           p:"I'm working on a [course] problem set on [topic]. I'm stuck on this problem: [paste the problem]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Give me a hint for the first step only. Don't solve it or show the next step. Wait for me to try.",
           next:"Try the step. Still stuck? Ask for a second, smaller hint, not the answer." },
-        { n:"Check My Step", role:"Reflector", why:"Find where your thinking went off track. You fix it.",
+        { n:"Check My Step", role:"Scaffold", why:"Find where your thinking went off track. You fix it.",
           p:"Here's my work on a [type of problem] for [course], line by line. Tell me if there's an error and which line it's on. Tell me what kind of mistake it is, but don't fix it or show the correct answer.",
           next:"Find and fix the error yourself. Then rework the problem from the start without looking at your old work." },
         { n:"Worked Example, Then More Like It", role:"Scaffold", why:"Understand why each step works, then do it yourself.",
