@@ -156,6 +156,7 @@
     ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder gives me structure, like headings and blanks, that I fill in myself.","Reading and watching"],
     ["Reflector","Feedback coach","Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","Writing, practice problems"],
     ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my explanation and asks questions that show me what I left out.","Exam prep, reading"],
+    ["Evidence","Test-taker","Act as my test-taker. A test-taker completes the test or study guide I wrote, then lets me grade the answers. If my grading is wrong, tell me why.","Exam prep, after you've studied"],
     ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
     ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
   ];
@@ -189,7 +190,7 @@
         { n:"Argue the Other Side", role:"Opponent", why:"Test your argument so you can make it stronger.",
           p:"Here's my thesis for my [course] paper: [your thesis]. Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin. Push back with one counterpoint at a time and wait for my response. Don't write my rebuttal. Tell me what I might need to research.",
           next:"If the pushback shows a gap, find sources to fill it. A subject librarian can help." },
-        { n:"Check Your Structure", role:"Evidence", why:"See what your draft actually says. You judge whether it matches what you meant.",
+        { n:"Check Your Structure", role:"Reflector", why:"See what your draft actually says. You judge whether it matches what you meant.",
           p:"I'm writing a [type of paper] for [course]. Here's my draft. Write a one-line reverse outline of what each paragraph actually says. Don't add points, reorder anything, or comment on the writing.",
           next:"Compare the outline to what you meant to say. Where they don't match is where to revise." },
         { n:"Feedback on a Draft", role:"Reflector", why:"Get feedback against the assignment, so you know what to revise.",
