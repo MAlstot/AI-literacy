@@ -153,10 +153,11 @@
   var ROLES = [
     ["Scaffold","Quiz partner","Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.","Exam prep, reading"],
     ["Scaffold","Tutor","Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.","Practice problems, reading"],
-    ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder gives me structure, like headings and blanks, that I fill in myself.","Reading and watching"],
+    ["Scaffold","Notes guide builder","Act as my notes guide builder. A notes guide builder gives me headings and questions to answer while I read or watch. I take the notes.","Reading and watching"],
+    ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory.","Exam prep, after you have notes"],
     ["Reflector","Feedback coach","Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","Writing, practice problems"],
-    ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my explanation and asks questions that show me what I left out.","Exam prep, reading"],
-    ["Evidence","Test-taker","Act as my test-taker. A test-taker completes the test or study guide I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
+    ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.","Writing, exam prep, reading"],
+    ["Evidence","Practice student","Act as my practice student. A practice student answers the practice test I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
     ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
     ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
   ];
@@ -170,7 +171,7 @@
       '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
   }
   function rolesHTML(){
-    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the role on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
+    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
     h += ROLES.map(function(r){
       return '<div class="card role lvl-' + r[0] + '"><span class="tag">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2]) + '</p><p class="note">Good for: ' + esc(r[3]) + '</p><div class="row" style="margin-top:auto">' + copyBtn(r[2], r[1] + " role") + '</div></div>';
     }).join("");
@@ -184,20 +185,20 @@
       lead:"Use AI to think about your writing, not to write it. Professors set different AI rules for writing, so check your syllabus first.",
       trap:"Letting AI draft or rewrite your work. Polished sentences feel like your thinking, but the thinking happened in AI, not in you.",
       strats:[
-        { n:"Brainstorm a Topic", role:"Scaffold", why:"Find what you want to write about. You make the choice.",
-          p:"I'm writing a [length] paper for [course] on [assignment topic]. I don't have a topic yet. Interview me about my interests, one question at a time, to help me figure out what I want to write about. Give me [number] topic options, not a thesis. I'll make the choice.",
+        { n:"Brainstorm a Topic", role:"Reflector", why:"Find what you want to write about. You make the choice.",
+          p:"I'm writing a [length] paper for [course] on [assignment topic]. I don't have a topic yet. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Interview me about my interests, one question at a time, to help me figure out what I want to write about. Then give me [number] topic options, not a thesis. Base the options only on what I tell you. I'll make the choice.",
           next:"Pick one. Then write two sentences in your own words about why it interests you." },
         { n:"Argue the Other Side", role:"Opponent", why:"Test your argument so you can make it stronger.",
           p:"Here's my thesis for my [course] paper: [your thesis]. Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin. Push back with one counterpoint at a time and wait for my response. Don't write my rebuttal. Tell me what I might need to research.",
           next:"If the pushback shows a gap, find sources to fill it. A subject librarian can help." },
         { n:"Check Your Structure", role:"Reflector", why:"See what your draft actually says. You judge whether it matches what you meant.",
-          p:"I'm writing a [type of paper] for [course]. Here's my draft. Write a one-line reverse outline of what each paragraph actually says. Don't add points, reorder anything, or comment on the writing.",
+          p:"I'm writing a [type of paper] for [course]. Here's my draft. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Start with a one-line reverse outline of what each paragraph actually says. Don't add points or reorder anything. Don't give feedback until I ask.",
           next:"Compare the outline to what you meant to say. Where they don't match is where to revise." },
         { n:"Feedback on a Draft", role:"Reflector", why:"Get feedback against the assignment, so you know what to revise.",
           p:"I'm writing a [type of paper] for [course]. Here are my draft, the assignment directions, and the rubric. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Tell me which rubric criterion my draft meets least, and where. Be honest, not just positive. One suggestion at a time. Don't rewrite anything or offer to rewrite it.",
           next:"Revise it yourself. Then take your draft to the Center for Writing Excellence for feedback from a person." },
         { n:"Polish Your Wording", role:"Reflector", why:"Flag sentences to fix. You decide how to fix them.",
-          p:"Here's my final draft for [course]. Flag sentences that are awkward, too long, or run-on. Point to them, but don't rewrite them. If you suggest a change, explain why. Keep my voice.",
+          p:"Here's my final draft for [course]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Flag sentences that are awkward, too long, or run-on. Point to them, but don't rewrite them. If you suggest a change, explain why. Keep my voice.",
           next:"Before you change anything, check: does it still say what I meant, in my voice?" }
       ],
       menu:[
@@ -216,15 +217,15 @@
         { n:"Quiz Me on My Notes", role:"Scaffold", why:"Turn your notes into retrieval practice.",
           p:"I'm in [course]. Here are my notes on [chapter or topic]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Ask me [number] questions using only my notes. After I answer them all, list the topics I need to study more.",
           next:"Keep your notes closed for every answer. Study the topics you missed first, then ask to be quizzed again." },
-        { n:"How and Why Questions", role:"Scaffold", why:"Ask how and why, then answer in your own words.",
-          p:"I just finished reading about [topic] for [course]. Ask me one how or why question about it at a time. I'll answer without looking at the reading. Then tell me what my answer is missing, but don't give me the full answer.",
+        { n:"How and Why Questions", role:"Reflector", why:"Ask how and why, then answer in your own words.",
+          p:"I just finished reading about [topic] for [course]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one how or why question about it at a time. I'll answer without looking at the reading. Then tell me what my answer is missing, but don't give me the full answer.",
           next:"Close the reading before you answer. Then add your best answer to your notes in your own words." },
         { n:"Skeleton Notes", role:"Scaffold", why:"Turn your own notes into a fill-in-the-blank activity.",
-          p:"Here are my notes from my [course] lecture on [topic]. Act as my study guide builder. A study guide builder gives me structure, like headings and blanks, that I fill in myself. Keep my headings and leave blanks for the key terms and ideas. Use only my notes. Don't fill in the blanks.",
+          p:"Here are my notes from my [course] lecture on [topic]. Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory. Keep my headings and leave blanks for the key terms and ideas. Use only my notes. Don't fill in the blanks.",
           next:"Fill in the blanks from memory. Then check against your original notes in a different color." },
-        { n:"Note Guide for a Video", role:"Scaffold", why:"Stay active while you watch. You take the notes.",
-          p:"I'm about to watch [video title and length] for [course]. Here's the transcript. Create a note-taking guide with section headings and a few questions to answer as I watch. Follow the video's order. Don't summarize the video or answer the questions.",
-          next:"Watch and take your own notes in the guide. Then close it and quiz yourself. If the video belongs to your instructor, ask before you share the transcript." },
+        { n:"Note-Taking Guide", role:"Scaffold", why:"Stay active while you read or watch. You take the notes.",
+          p:"I'm about to [read or watch] [title, and pages or length] for [course]. Here are the [chapter headings or transcript]. Act as my notes guide builder. A notes guide builder gives me headings and questions to answer while I read or watch. I take the notes. Make a note-taking guide with headings and questions for me to answer. Follow the original order. Don't summarize it or answer the questions.",
+          next:"Take your own notes in the guide as you read or watch. Then close it and quiz yourself. If the recording belongs to your instructor, ask before you share the transcript." },
         { n:"Explain It Back", role:"Reflector", why:"You explain it. AI responds to your thinking without rewriting it.",
           p:"I read about [concept] for [course]. Here's my explanation in my own words: [your explanation]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Ask me a question instead of correcting me.",
           next:"Revise your explanation yourself. Tomorrow, explain it again without your notes." }
@@ -243,16 +244,16 @@
       trap:"Pasting the study guide into AI and reading its explanation of every item. It feels like studying, but it's rereading someone else's answers. Answer from memory first, then use AI to check you.",
       strats:[
         { n:"Diagnostic Pretest", role:"Scaffold", why:"Not sure where to start? A pretest shows you where to focus.",
-          p:"My [course] exam is in [number] days. Here are my notes and the study guide. Give me a short pretest with two questions for each topic on the study guide. Use only my notes and the study guide. No answers until I've answered every question. Then show my strengths and the areas that need more attention.",
+          p:"My [course] exam is in [number] days. Here are my notes and the study guide. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Give me a short pretest with two questions for each topic on the study guide. Use only my notes and the study guide. For this pretest, ask all the questions first. No answers until I've answered every question. Then show my strengths and the areas that need more attention.",
           next:"Spend most of your study time on the areas that need more attention. Don't let AI tell you you're ready." },
         { n:"Keep Testing Yourself", role:"Scaffold", why:"Retrieval practice, repeated over several days.",
           p:"Here are my notes from [units or chapters] in [course]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Use only my notes. Last time I missed questions on [topic], so include more of those.",
           next:"Come back in two or three days and test yourself again. Focus each round on what you missed." },
         { n:"Map It From Memory", role:"Reflector", why:"You draw the connections. AI asks you to explain them.",
-          p:"Here's a photo of a concept map I drew from memory for my [course] unit on [topic]. Ask me to explain each connection, one at a time. Point out missing or unlabeled links, but don't add them for me.",
+          p:"Here's a photo of a concept map I drew from memory for my [course] unit on [topic]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me to explain each connection, one at a time. Point out missing or unlabeled links, but don't add them for me.",
           next:"Add the missing links yourself. In a few days, redraw the map from memory and compare." },
         { n:"Explain It Out Loud", role:"Reflector", why:"Explain out loud with your notes closed.",
-          p:"I'm going to explain [topic] for [course], with my notes closed. Act as my curious listener. A curious listener hears my explanation and asks questions that show me what I left out. Ask me one question at a time. Point out gaps, but don't explain it for me.",
+          p:"I'm going to explain [topic] for [course], with my notes closed. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one question at a time. Point out gaps, but don't explain it for me.",
           next:"Write down the gaps AI pointed out and study those next. Voice mode works well for this one." }
       ],
       menu:[
@@ -272,10 +273,10 @@
           p:"I'm working on a [course] problem set on [topic]. I'm stuck on this problem: [paste the problem]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Give me a hint for the first step only. Don't solve it or show the next step. Wait for me to try.",
           next:"Try the step. Still stuck? Ask for a second, smaller hint, not the answer." },
         { n:"Check My Step", role:"Scaffold", why:"Find where your thinking went off track. You fix it.",
-          p:"Here's my work on a [type of problem] for [course], line by line. Tell me if there's an error and which line it's on. Tell me what kind of mistake it is, but don't fix it or show the correct answer.",
+          p:"Here's my work on a [type of problem] for [course], line by line. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Tell me if there's an error and which line it's on. Tell me what kind of mistake it is, but don't fix it or show the correct answer.",
           next:"Find and fix the error yourself. Then rework the problem from the start without looking at your old work." },
         { n:"Worked Example, Then More Like It", role:"Scaffold", why:"Understand why each step works, then do it yourself.",
-          p:"I'm learning [method or problem type] in [course]. Show me one worked example and explain why each step works. Then give me a similar problem I haven't seen and leave all the steps for me. Don't show the answer until I submit mine.",
+          p:"I'm learning [method or problem type] in [course]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Show me one worked example and explain why each step works. Then give me a similar problem I haven't seen and leave all the steps for me. Don't show the answer until I submit mine.",
           next:"Solve the new problem without looking back at the example." }
       ],
       menu:[
