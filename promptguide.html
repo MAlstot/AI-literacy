@@ -3,370 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prompt Guide | The BEARS AI Basics</title>
-<!--
-  BEARS AI Basics · Module 4: Reach for the AI Assist
-  Prompt Guide: take-it-with-you resource, organized like the M3 Study Strategy Toolkit.
-  Link to one section with #basics (Parts of a Prompt), #roles, #writing, #reading, #exam, or #problems.
-  Nothing typed or copied here is saved or sent anywhere.
--->
+<title>Prompt Guide</title>
+<!-- BEARS AI Basics, take-home Prompt Guide. Replaces the long list of prompts. No AI inside. Nothing typed here is saved or sent. -->
 <style>
-  :root{
-    --green:#154734; --green-deep:#0d2c20; --blue:#3E5384; --blue-lt:#7E91BE; --blue-soft:#E9EDF6; --blue-pale:#DDE3F1;
-    --sage:#E7EFE9; --cream:#FBF8F3; --ink:#1F2A2E; --ink-mid:#4a4f4c; --line:#D9D4CF; --ok:#1e6b45;
-    --warn:#8B2820; --warn-bg:#FDECEA;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5}
-  a{color:var(--blue)}
-  .wrap{max-width:1000px;margin:0 auto;padding:16px}
-  header.top{background:var(--green);color:#fff;border-radius:12px 12px 0 0;padding:20px 22px;border-bottom:6px solid var(--blue)}
-  header.top h1{margin:0;font-size:1.6rem;line-height:1.2}
-  header.top p{margin:8px 0 0;color:#E3EDE7}
-  .intro{background:#fff;border:1px solid var(--line);border-top:0;box-shadow:0 2px 8px rgba(0,0,0,.06);border-radius:0 0 12px 12px;padding:16px 22px;margin-bottom:12px}
-  .intro p{margin:0 0 10px}
-  .blank-key{background:var(--blue-pale);border-radius:4px;padding:0 4px;font-weight:600;color:var(--blue)}
-  details.save{background:var(--sage);border-radius:8px;padding:10px 14px}
-  details.save summary{cursor:pointer;font-weight:700;color:var(--green)}
-  details.save ul{margin:8px 0 0;padding-left:20px}
-  nav.filterbar{position:sticky;top:0;z-index:20;background:#fff;margin:0 -16px 6px;padding:10px 16px;border-bottom:1px solid transparent;transition:box-shadow .15s,border-color .15s}
-  nav.filterbar.stuck{box-shadow:0 4px 10px rgba(0,0,0,.08);border-bottom-color:var(--line)}
-  .filters{display:flex;gap:8px;margin:0;padding:0 0 2px;list-style:none;overflow-x:auto;scrollbar-width:thin}
-  .filters li{flex:0 0 auto}
-  .filters button{font:inherit;font-size:.95rem;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:999px;cursor:pointer;border:2px solid var(--green);background:#fff;color:var(--green)}
-  .filters button[aria-pressed="true"]{background:var(--green);color:#fff}
-  .filters button:focus-visible,.copy:focus-visible,summary:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
-  .note{font-size:.85rem;color:var(--ink-mid);margin:4px 0 10px}
-  h2.sec{margin:22px 0 4px;font-size:1.15rem;color:var(--green);border-bottom:2px solid var(--blue);padding-bottom:4px}
-  p.sec-lead{margin:6px 0 10px;font-size:.95rem}
-  h3.sub{margin:16px 0 6px;font-size:1rem;color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin:8px 0}
-  .card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(21,71,52,.10)}
-  .card.wide{grid-column:1/-1}
-  .card{scroll-margin-top:72px}
-  .stack{display:flex;flex-direction:column;gap:12px;align-self:start}
-  .card.jump{border-top-color:var(--green);padding:12px 16px}
-  .card.jump h3{font-size:.95rem;color:var(--green);margin:0 0 6px}
-  .card.jump ul{list-style:none;padding:0;margin:0}
-  .card.jump li{margin:0;border-top:1px dashed var(--line)}
-  .card.jump li:first-child{border-top:0}
-  .card.jump a{display:block;padding:6px 2px;color:var(--blue);font-weight:600;font-size:.92rem;text-decoration:none}
-  .card.jump a:hover{text-decoration:underline}
-  .card.jump a::before{content:"\2193  ";color:var(--green)}
-  .card.jump a:focus-visible,.card:focus-visible{outline:3px solid var(--blue-lt);outline-offset:2px}
-  .card.basic{background:#fff;border-top:5px solid var(--green)}
-  .card.alert{background:#FBDDD8;border:2px solid var(--warn);border-top-width:2px;padding:0 0 4px;align-self:start;overflow:hidden}
-  .card.alert h3{background:var(--warn);color:#fff;margin:0 0 10px;padding:9px 16px;font-size:1.05rem;display:flex;gap:8px;align-items:center}
-  .card.alert p{padding:0 16px;color:#2a1a18}
-  .card.role{background:var(--sage);border-top-color:var(--green)}
-  .card.role .tag{background:var(--green)}
-  .card.lvl-Opponent .tag{background:var(--green-deep)}
-  .card ol.parts{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
-  .parts li{background:var(--sage);border-left:5px solid var(--green);border-radius:6px;padding:8px 12px;margin:0;font-size:.95rem}
-  .human{background:var(--green);color:#fff;border-radius:10px;padding:12px 16px;margin-top:20px}
-  .human p{margin:0;font-size:.93rem}
-  .card.lvl-Reflector{background:var(--blue-soft);border-top-color:var(--blue)}
-  .card.lvl-Opponent{background:var(--blue-pale);border-top-color:var(--blue-lt)}
-  .card h3{margin:0 0 6px;font-size:1.05rem}
-  .card p{margin:0 0 8px;font-size:.93rem}
-  .card ol,.card ul{margin:0 0 8px;padding-left:20px;font-size:.93rem}
-  .card li{margin:0 0 4px}
-  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;margin:0 0 8px;align-self:flex-start}
-  .tpl{background:var(--blue-soft);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:10px 12px;margin:2px 0 8px;font-size:.92rem}
-  .tpl .b{background:var(--blue-pale);border-radius:4px;padding:0 3px;color:var(--blue);font-weight:600}
-  .next{background:var(--sage);border-radius:6px;padding:8px 10px;font-size:.88rem;margin-top:auto}
-  .row{display:flex;gap:8px;align-items:center;margin:0 0 8px}
-  .copy{font:inherit;font-size:.85rem;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:6px;padding:6px 12px;cursor:pointer}
-  .copy:hover{background:var(--green-deep)}
-  .copy.done{background:var(--ok)}
-  .copy.sm{padding:3px 8px;font-size:.76rem;flex-shrink:0}
-  .rl,.card .rl{list-style:none;padding:0;margin:0}
-  .rl li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line);font-size:.9rem;margin:0}
-  .rl li:first-child{border-top:0}
-  .rl .t{font-weight:700;color:var(--green);display:block}
-  .rl .b{background:var(--blue-pale);border-radius:4px;padding:0 3px;color:var(--blue);font-weight:600}
-  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-  .menu .grp{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-  .menu h4{margin:0 0 4px;font-size:.93rem;color:var(--green)}
-  footer{font-size:.85rem;color:var(--ink-mid);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
-  footer p{margin:0 0 8px}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--g:#154734;--gd:#0d2c20;--b:#385080;--bl:#7890B8;--bs:#ECEFF8;--ln:#d5dbe0;--ink:#1f2a2e;--mid:#4a5358;--r:#8B2820;--rs:#FDECEA;--ok:#1e6b45;--oks:#E8F3EC}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5;padding:16px;background:#fff}
+.w{max-width:820px;margin:0 auto;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+header{background:var(--g);color:#fff;padding:16px 20px;border-bottom:4px solid var(--bl)}header h1{font-size:1.3rem}header p{font-size:.95rem;color:#e1ebe5}
+.in{padding:16px 20px 20px}
+.prog{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:16px}.prog li{border:2px solid var(--ln);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600;color:var(--mid)}
+.prog li.now{border-color:var(--b);color:var(--b);background:var(--bs)}.prog li.done{border-color:var(--g);background:var(--g);color:#fff}
+h2{font-size:1.2rem;color:var(--g);margin-bottom:2px}h2:focus{outline:none}.q{color:var(--mid);margin-bottom:12px}
+fieldset{border:0;margin-top:16px}legend{font-weight:700;color:var(--g);margin-bottom:6px}
+.o{display:grid;gap:8px}.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.o label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ln);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff}
+.o input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--g)}.o strong{display:block;color:var(--g)}
+.o label:has(input:checked){border-color:var(--g);background:var(--oks)}.o label.bad:has(input:checked){border-color:var(--r);background:var(--rs)}
+.o label:has(input:focus-visible),button:focus-visible,textarea:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;border:2px solid #8a949a;border-radius:6px;padding:9px 11px}textarea{min-height:80px;resize:vertical;margin-top:8px}
+.f{font-weight:700;color:var(--g);display:block;margin:12px 0 4px}
+.fb{margin-top:12px;border-left:5px solid var(--b);background:var(--bs);color:#26375c;border-radius:0 6px 6px 0;padding:10px 12px}.fb.bad{border-color:var(--r);background:var(--rs);color:var(--r)}.fb:empty{display:none}.fb strong{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:inherit;font-weight:700;border-radius:8px;padding:10px 20px;cursor:pointer;border:2px solid var(--g);background:#fff;color:var(--g)}details.sv{margin-top:16px;background:var(--oks);border-radius:8px;padding:10px 14px}details.sv summary{font-weight:700;color:var(--g);cursor:pointer}details.sv p,details.sv ul{margin-top:6px}details.sv ul{margin-left:20px}summary:focus-visible{outline:3px solid var(--bl);outline-offset:2px}button.s{text-align:left;font-weight:400;border-color:var(--ln);color:var(--ink);padding:12px 14px}button.s strong{display:block;color:var(--g)}button.s:hover{border-color:var(--g);background:var(--oks)}button.p{background:var(--g);color:#fff}button.p:hover{background:var(--gd)}
+.st{color:var(--r);font-weight:600;font-size:.95rem}.ok{color:var(--ok);font-weight:700}
+.build{margin-top:22px;border:2px solid var(--b);border-radius:10px;overflow:hidden}.build h3{background:var(--b);color:#fff;font-size:1rem;padding:8px 14px}
+.build div{padding:9px 14px;border-top:1px solid var(--ln)}.build b{color:var(--b);font-size:.85rem;display:block}.build .e{color:#5f6a70;font-style:italic}
+.build button{float:right;padding:2px 10px;font-size:.85rem;border-width:1px;margin-left:8px}
+.mat{background:#f6f7f8;border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin-bottom:12px;white-space:pre-line;font-size:.95rem}.mat b{color:var(--b)}
+.note{font-size:.9rem;color:var(--mid);margin-top:12px}
+.sr{position:absolute;left:-9999px}.ex{margin-top:10px}.ex summary{font-weight:600;color:var(--b);cursor:pointer}.ex ul{margin:6px 0 0 20px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.jump a{border:2px solid var(--g);border-radius:8px;padding:8px 18px;font-weight:700;color:var(--g);text-decoration:none}.jump a:hover{background:var(--oks)}a:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+#list section{padding-top:18px}#list section>h2{border-bottom:2px solid var(--b);padding-bottom:4px;margin-bottom:6px;font-size:1.3rem}#list h3{font-size:1.05rem;color:var(--g);margin:16px 0 8px}#list h4{font-size:1rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.card{border:1px solid var(--ln);border-left:6px solid var(--bl);border-radius:8px;padding:12px 14px}.gf{font-size:.9rem;margin-top:6px}
+.rail{background:var(--bs)}#list .rail h3{margin:0 0 4px;color:var(--b)}.rail ul{list-style:none}.rail li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:7px 0;border-top:1px solid #cdd5e6}
+button.c{flex:none;padding:3px 12px;font-size:.85rem;min-width:74px;background:#fff}#list .card>button.c{float:right;margin-left:10px}button.c.y{background:var(--g);color:#fff}
+@media print{button.c,.jump{display:none}.card{break-inside:avoid}}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{padding:7px 14px}
 </style>
 </head>
 <body>
-<div class="wrap" id="top">
-  <header class="top">
-    <h1>Prompt Guide: Keep the Thinking Yours</h1>
-    <p>Prompts that ask AI to support your learning, not replace it, for any class.</p>
-  </header>
-  <section class="intro" aria-label="How to use this guide">
-    <p><strong>You don't need AI to study well.</strong> But when you use it, by choice or because a class requires it, you stay in charge of the thinking.</p>
-    <p>Pick the task you're working on. Copy a prompt, then replace each <span class="blank-key">[bracket]</span> with your own class and assignment details. Check your syllabus for your professor's AI policy first.</p>
-    <details class="save">
-      <summary>Save this page to your phone</summary>
-      <ul>
-        <li><strong>iPhone (Safari):</strong> tap the Share button, then <em>Add to Home Screen</em>.</li>
-        <li><strong>Android (Chrome):</strong> tap the three-dot menu, then <em>Add to Home screen</em>.</li>
-        <li><strong>Laptop:</strong> bookmark this page in your browser.</li>
-      </ul>
-    </details>
-  </section>
-
-  <span id="sentinel" aria-hidden="true"></span>
-  <nav class="filterbar" id="filterbar" aria-label="Choose what to show">
-    <ul class="filters" id="filters">
-      <li><button type="button" data-f="all" aria-pressed="true">All</button></li>
-      <li><button type="button" data-f="basics" aria-pressed="false">Parts of a Prompt</button></li>
-      <li><button type="button" data-f="roles" aria-pressed="false">Roles</button></li>
-      <li><button type="button" data-f="writing" aria-pressed="false">Writing</button></li>
-      <li><button type="button" data-f="reading" aria-pressed="false">Reading and Watching</button></li>
-      <li><button type="button" data-f="exam" aria-pressed="false">Exam Prep</button></li>
-      <li><button type="button" data-f="problems" aria-pressed="false">Practice Problems</button></li>
-    </ul>
-  </nav>
-  <p class="note" id="showing" role="status" aria-live="polite"></p>
-
-  <main id="main"></main>
-
-  <div class="human"><p><strong>Bring a human into the loop.</strong> Getting help is what successful students do. At Baylor: office hours, your TA, tutoring at the Paul L. Foster Success Center, the Center for Writing Excellence, and your subject librarian.</p></div>
-
-  <p class="sr" id="status" role="status" aria-live="polite"></p>
-  <footer>
-    <p>From <strong>The BEARS AI Basics</strong>, Baylor University. Created for the course with the help of AI. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. You may share this guide and use it in any AI tool.</p>
-    <p>Roles adapted from the AI Cognitive Use Pyramid by Dr. Inara Scott, licensed under CC BY-NC-SA 4.0.</p>
-    <p>AI responses vary by tool and over time, so check what comes back.</p>
-  </footer>
+<div class="w" id="w">
+<header><h1>Prompt Guide</h1><p>Prompts that keep you thinking.</p></header>
+<div class="in"><ol class="prog" id="prog" aria-label="Steps"></ol><main><div id="m"></div><div id="list" hidden><button type="button" data-home="1">Back to start</button><h2 id="lh" tabindex="-1" style="margin-top:14px">All roles and rails</h2><p>These are examples. Copy them, change them, or write your own. Start with your goal, then pick a role and two to four rails that support it.</p><nav class="jump" aria-label="Jump to"><a href="#roles">Roles</a><a href="#rails">Rails</a></nav>
+<section id="roles" aria-labelledby="hr" tabindex="-1"><h2 id="hr">Roles</h2><p>A role is a title plus what that job does. The levels come from the AI Cognitive Use Pyramid. The higher the level, the more of the thinking stays with you.</p><h3>Scaffold: AI supports your practice</h3><div class="grid"><div class="card" style="background:#BFE5CB;border-left-color:#1a7a42"><button type="button" class="c" data-t="Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I&#x27;m right." aria-label="Copy: Quiz partner role">Copy</button><h4>Quiz partner</h4><p>Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I&#x27;m right.</p><p class="gf">Good for: exam prep, reading</p></div><div class="card" style="background:#BFE5CB;border-left-color:#1a7a42"><button type="button" class="c" data-t="Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections." aria-label="Copy: Tutor role">Copy</button><h4>Tutor</h4><p>Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.</p><p class="gf">Good for: practice problems, reading</p></div><div class="card" style="background:#BFE5CB;border-left-color:#1a7a42"><button type="button" class="c" data-t="Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes." aria-label="Copy: Notes guide builder role">Copy</button><h4>Notes guide builder</h4><p>Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes.</p><p class="gf">Good for: reading and watching</p></div><div class="card" style="background:#BFE5CB;border-left-color:#1a7a42"><button type="button" class="c" data-t="Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory." aria-label="Copy: Study guide builder role">Copy</button><h4>Study guide builder</h4><p>Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory.</p><p class="gf">Good for: exam prep, after you have notes</p></div></div><h3>Reflector: AI responds to your work or your thinking</h3><div class="grid"><div class="card" style="background:#FAE7A5;border-left-color:#8a6d0f"><button type="button" class="c" data-t="Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it." aria-label="Copy: Feedback coach role">Copy</button><h4>Feedback coach</h4><p>Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.</p><p class="gf">Good for: writing, practice problems</p></div><div class="card" style="background:#FAE7A5;border-left-color:#8a6d0f"><button type="button" class="c" data-t="Act as my writing coach. A writing coach points out what&#x27;s working and what isn&#x27;t, explains why, and asks questions that help me improve my own writing." aria-label="Copy: Writing coach role">Copy</button><h4>Writing coach</h4><p>Act as my writing coach. A writing coach points out what&#x27;s working and what isn&#x27;t, explains why, and asks questions that help me improve my own writing.</p><p class="gf">Good for: writing, while you&#x27;re drafting</p></div><div class="card" style="background:#FAE7A5;border-left-color:#8a6d0f"><button type="button" class="c" data-t="Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven&#x27;t thought about yet." aria-label="Copy: Curious listener role">Copy</button><h4>Curious listener</h4><p>Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven&#x27;t thought about yet.</p><p class="gf">Good for: writing, exam prep, reading</p></div></div><h3>Evidence: You grade AI&#x27;s answers</h3><div class="grid"><div class="card" style="background:#FAD9B5;border-left-color:#b8651b"><button type="button" class="c" data-t="Act as my practice student. A practice student answers the practice test I wrote, then lets me grade the answers. Don&#x27;t grade yourself. I&#x27;ll check my notes." aria-label="Copy: Practice student role">Copy</button><h4>Practice student</h4><p>Act as my practice student. A practice student answers the practice test I wrote, then lets me grade the answers. Don&#x27;t grade yourself. I&#x27;ll check my notes.</p><p class="gf">Good for: exam prep, after you&#x27;ve studied</p></div></div><h3>Opponent: AI pushes back</h3><div class="grid"><div class="card" style="background:#F3CBC6;border-left-color:#a62f26"><button type="button" class="c" data-t="Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin." aria-label="Copy: Skeptical reader role">Copy</button><h4>Skeptical reader</h4><p>Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.</p><p class="gf">Good for: writing</p></div><div class="card" style="background:#F3CBC6;border-left-color:#a62f26"><button type="button" class="c" data-t="Act as my debate partner. A debate partner takes the other side and makes me defend each point." aria-label="Copy: Debate partner role">Copy</button><h4>Debate partner</h4><p>Act as my debate partner. A debate partner takes the other side and makes me defend each point.</p><p class="gf">Good for: writing, discussion prep</p></div></div></section>
+<section id="rails" aria-labelledby="hl" tabindex="-1"><h2 id="hl">Rails</h2><p>Rails are the limits you set for AI. Each group is a different kind of limit, so mix them.</p><div style="height:10px"></div><div class="grid"><div class="card rail"><h3>One at a time</h3><ul><li><span>Ask one question at a time. Wait for my answer.</span><button type="button" class="c" data-t="Ask one question at a time. Wait for my answer." aria-label="Copy: Ask one question at a time. Wait for my answer.">Copy</button></li><li><span>Give one suggestion at a time. Wait for my response.</span><button type="button" class="c" data-t="Give one suggestion at a time. Wait for my response." aria-label="Copy: Give one suggestion at a time. Wait for my response.">Copy</button></li><li><span>Explain one idea at a time, then wait for me.</span><button type="button" class="c" data-t="Explain one idea at a time, then wait for me." aria-label="Copy: Explain one idea at a time, then wait for me.">Copy</button></li><li><span>Make one point at a time. Wait for my response.</span><button type="button" class="c" data-t="Make one point at a time. Wait for my response." aria-label="Copy: Make one point at a time. Wait for my response.">Copy</button></li></ul></div><div class="card rail"><h3>Hold back answers</h3><ul><li><span>Don&#x27;t show the answer until I&#x27;ve tried.</span><button type="button" class="c" data-t="Don&#x27;t show the answer until I&#x27;ve tried." aria-label="Copy: Don&#x27;t show the answer until I&#x27;ve tried.">Copy</button></li><li><span>Give me a hint before you explain.</span><button type="button" class="c" data-t="Give me a hint before you explain." aria-label="Copy: Give me a hint before you explain.">Copy</button></li><li><span>Tell me what&#x27;s missing, but don&#x27;t explain it for me.</span><button type="button" class="c" data-t="Tell me what&#x27;s missing, but don&#x27;t explain it for me." aria-label="Copy: Tell me what&#x27;s missing, but don&#x27;t explain it for me.">Copy</button></li></ul></div><div class="card rail"><h3>Don&#x27;t do my work</h3><ul><li><span>Don&#x27;t do the work for me. Point to what&#x27;s missing.</span><button type="button" class="c" data-t="Don&#x27;t do the work for me. Point to what&#x27;s missing." aria-label="Copy: Don&#x27;t do the work for me. Point to what&#x27;s missing.">Copy</button></li><li><span>Don&#x27;t rewrite or fix anything. Point to the spot.</span><button type="button" class="c" data-t="Don&#x27;t rewrite or fix anything. Point to the spot." aria-label="Copy: Don&#x27;t rewrite or fix anything. Point to the spot.">Copy</button></li><li><span>Don&#x27;t answer the questions for me.</span><button type="button" class="c" data-t="Don&#x27;t answer the questions for me." aria-label="Copy: Don&#x27;t answer the questions for me.">Copy</button></li><li><span>Don&#x27;t fill in the blanks.</span><button type="button" class="c" data-t="Don&#x27;t fill in the blanks." aria-label="Copy: Don&#x27;t fill in the blanks.">Copy</button></li><li><span>Don&#x27;t write my response for me.</span><button type="button" class="c" data-t="Don&#x27;t write my response for me." aria-label="Copy: Don&#x27;t write my response for me.">Copy</button></li><li><span>Tell me what I might need to research. Don&#x27;t find it for me.</span><button type="button" class="c" data-t="Tell me what I might need to research. Don&#x27;t find it for me." aria-label="Copy: Tell me what I might need to research. Don&#x27;t find it for me.">Copy</button></li></ul></div><div class="card rail"><h3>Stick to what I give you</h3><ul><li><span>Use only what I give you. If you need more, ask me.</span><button type="button" class="c" data-t="Use only what I give you. If you need more, ask me." aria-label="Copy: Use only what I give you. If you need more, ask me.">Copy</button></li><li><span>Keep my headings.</span><button type="button" class="c" data-t="Keep my headings." aria-label="Copy: Keep my headings.">Copy</button></li><li><span>Follow the original order.</span><button type="button" class="c" data-t="Follow the original order." aria-label="Copy: Follow the original order.">Copy</button></li></ul></div><div class="card rail"><h3>Make me think</h3><ul><li><span>Ask me how and why, not just what.</span><button type="button" class="c" data-t="Ask me how and why, not just what." aria-label="Copy: Ask me how and why, not just what.">Copy</button></li><li><span>Ask me to say it back in my own words.</span><button type="button" class="c" data-t="Ask me to say it back in my own words." aria-label="Copy: Ask me to say it back in my own words.">Copy</button></li><li><span>Ask what I meant before you suggest a change.</span><button type="button" class="c" data-t="Ask what I meant before you suggest a change." aria-label="Copy: Ask what I meant before you suggest a change.">Copy</button></li></ul></div><div class="card rail"><h3>Be honest with me</h3><ul><li><span>Be direct. Point out weaknesses, not just strengths.</span><button type="button" class="c" data-t="Be direct. Point out weaknesses, not just strengths." aria-label="Copy: Be direct. Point out weaknesses, not just strengths.">Copy</button></li><li><span>Be direct. Push back when my answer is weak.</span><button type="button" class="c" data-t="Be direct. Push back when my answer is weak." aria-label="Copy: Be direct. Push back when my answer is weak.">Copy</button></li><li><span>Don&#x27;t tell me I&#x27;m ready. Show me what I missed.</span><button type="button" class="c" data-t="Don&#x27;t tell me I&#x27;m ready. Show me what I missed." aria-label="Copy: Don&#x27;t tell me I&#x27;m ready. Show me what I missed.">Copy</button></li><li><span>If you point out a problem, explain why it&#x27;s a problem.</span><button type="button" class="c" data-t="If you point out a problem, explain why it&#x27;s a problem." aria-label="Copy: If you point out a problem, explain why it&#x27;s a problem.">Copy</button></li><li><span>Tell me if a section of my notes looks thin.</span><button type="button" class="c" data-t="Tell me if a section of my notes looks thin." aria-label="Copy: Tell me if a section of my notes looks thin.">Copy</button></li></ul></div><div class="card rail"><h3>Keep track of gaps</h3><ul><li><span>Keep track of my underdeveloped answers. List them at the end.</span><button type="button" class="c" data-t="Keep track of my underdeveloped answers. List them at the end." aria-label="Copy: Keep track of my underdeveloped answers. List them at the end.">Copy</button></li><li><span>Keep track of the gaps you find. List them at the end.</span><button type="button" class="c" data-t="Keep track of the gaps you find. List them at the end." aria-label="Copy: Keep track of the gaps you find. List them at the end.">Copy</button></li></ul></div><div class="card rail"><h3>Keep my voice</h3><ul><li><span>Keep my voice and my meaning.</span><button type="button" class="c" data-t="Keep my voice and my meaning." aria-label="Copy: Keep my voice and my meaning.">Copy</button></li></ul></div><div class="card rail"><h3>Keep it short</h3><ul><li><span>Keep each question to one sentence.</span><button type="button" class="c" data-t="Keep each question to one sentence." aria-label="Copy: Keep each question to one sentence.">Copy</button></li><li><span>Keep each response under 100 words.</span><button type="button" class="c" data-t="Keep each response under 100 words." aria-label="Copy: Keep each response under 100 words.">Copy</button></li></ul></div><div class="card rail"><h3>When I grade AI</h3><ul><li><span>Answer one question at a time. Wait while I grade it.</span><button type="button" class="c" data-t="Answer one question at a time. Wait while I grade it." aria-label="Copy: Answer one question at a time. Wait while I grade it.">Copy</button></li><li><span>Don&#x27;t tell me if an answer is right or wrong.</span><button type="button" class="c" data-t="Don&#x27;t tell me if an answer is right or wrong." aria-label="Copy: Don&#x27;t tell me if an answer is right or wrong.">Copy</button></li><li><span>Show your reasoning.</span><button type="button" class="c" data-t="Show your reasoning." aria-label="Copy: Show your reasoning.">Copy</button></li></ul></div></div></section>
+<div class="row"><button type="button" class="p" data-build="1">Build a prompt</button></div></div></main></div>
 </div>
-
 <script>
 (function(){
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function marked(s){ return esc(s).replace(/\[([^\]]+)\]/g, '<span class="b">[$1]</span>'); }
-  var COPY = [];
-  function copyBtn(text, label, small){
-    var i = COPY.length; COPY.push({text:text, label:label});
-    return '<button type="button" class="copy' + (small ? ' sm' : '') + '" data-c="' + i + '" aria-label="Copy: ' + esc(label) + '">Copy</button>';
-  }
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function words(s){s=s.trim();return s?s.split(/\s+/).length:0}
+/* Role wording matches the M4.5 role cards */
+var R={quiz:["Quiz partner","A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.","AI asks. You answer from memory."],
+tutor:["Tutor","A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.","AI does some of the explaining. That helps when you're confused. If you can already explain it, would another role make you think more?"],
+listener:["Curious listener","A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.","You do the explaining. AI asks about what's missing."],
+notes:["Notes guide builder","A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes.","AI builds the guide. You still read and take the notes."],
+coach:["Feedback coach","A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","AI points to the problems. You decide what to change."],
+skeptic:["Skeptical reader","A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","AI pushes on your claims. You defend them."],
+builder:["Study guide builder","A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory.","AI makes the blanks. You fill them in from memory."],
+writer:["Writing coach","A writing coach points out what's working and what isn't, explains why, and asks questions that help me improve my own writing.","AI points and asks. You do the rewriting."],
+student:["Practice student","A practice student answers the practice test I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","AI answers, and you grade it. Use this after you've studied, so you can spot what's wrong."],
+debate:["Debate partner","A debate partner takes the other side and makes me defend each point.","AI takes the other side. You defend your point."]};
+var T={exam:{name:"I'm studying for an exam",ph:"studying for an exam",have:["class notes", "study guide", "textbook", "practice test I wrote"],goals:["Explain each phase from memory and tell them apart.", "Find out which topics I don't know yet."],roles:["quiz", "listener", "tutor", "builder", "student"],help:{builder:["Turn my notes on {t} into a study guide with blanks I'll fill in.","Organize my notes on {t} under headings, with the key terms left blank."],student:["Take the practice test I wrote on {t}. I'll grade your answers.","Answer my practice questions on {t} and show your reasoning, so I can look for mistakes."],quiz:["Quiz me on {t}. Mix up the order.","Find out which parts of {t} I mix up."],listener:["Listen while I explain {t}. Ask me how and why questions.","Ask me to explain the key terms for {t} in my own words."],tutor:["Explain one part of {t} a different way, then ask me to say it back.","Ask what confuses me about {t}, then help me connect it to what I know."]}},
+reading:{name:"I'm reading, watching, or taking notes",ph:"reading or watching something",have:["chapter headings", "key terms", "transcript", "my own notes"],goals:["Understand the main ideas in chapter 6.", "Take notes I can study from later."],roles:["notes", "listener", "quiz", "tutor"],help:{quiz:["Quiz me on {t}. Mix up the order.","Find out what I remember about {t}."],notes:["Make a note-taking guide on {t} with questions I'll answer.","Turn my headings on {t} into questions to answer while I read or watch."],listener:["Ask me how and why questions about {t}.","Listen to my summary of {t} and ask about what I left out."],tutor:["Explain one idea from {t} a different way, then ask me to say it back.","Ask me how {t} connects to something I already know."]}},
+writing:{name:"I'm writing something",ph:"working on a paper",have:["draft", "outline", "assignment directions", "rubric"],goals:["Find my main point.", "Find the weakest part of my argument and decide how to fix it."],roles:["listener", "coach", "writer", "skeptic", "debate"],help:{writer:["Tell me what's working and what isn't in my draft on {t}.","Point to sentences that are unclear, and ask me what I meant."],debate:["Take the other side on {t} and make me defend each point.","Argue against my strongest claim about {t}."],coach:["Point to any claim about {t} that needs more evidence.","Tell me whether my main point is clear, and where it gets fuzzy."],skeptic:["Question my claims about {t} the way a doubtful reader would.","Tell me where my reasoning about {t} is thin."],listener:["Ask me questions that help me find my main point about {t}.","Listen to my ideas about {t} and ask what I haven't thought about."]}},
+problems:{name:"I'm working on practice problems",ph:"working on practice problems",have:["the problem", "my work so far", "class notes", "textbook"],goals:["Solve problems 1 to 4 and mark where I get stuck.", "Figure out why I keep missing this kind of problem."],roles:["tutor", "coach", "quiz"],help:{tutor:["Give me a hint for the first step of my problem on {t}.","Ask what I've tried on {t}, then help me find the next step."],coach:["Look at my work on {t} and tell me which line has an error.","Tell me what kind of mistake I'm making with {t}."],quiz:["Give me new problems on {t} without the answers.","Ask me which method to use for {t}, and why."]}},
+other:{name:"Something else",ph:"working on",have:["my notes","directions","a draft or work so far"],goals:["Plan my presentation and decide on my three main points.","Get ready for my discussion group on Thursday."],roles:["listener","tutor","quiz","coach","skeptic"],help:{listener:["Listen to my ideas and ask what I haven't thought about.","Ask me how and why questions."],tutor:["Explain one idea a different way, then ask me to say it back.","Ask what confuses me, then help me connect it to what I know."],quiz:["Quiz me on what I need to know. Mix up the order."],coach:["Tell me what's working and what isn't, and why."],skeptic:["Question my ideas the way a doubtful person would."]}}};
+var RA={"quiz": ["Don't show the answer until I've tried.", "Ask one question at a time. Wait for my answer.", "Use only what I give you. If you need more, ask me.", "Keep track of my underdeveloped answers. List them at the end.", "Don't tell me I'm ready. Show me what I missed."], "listener": ["Ask one question at a time. Wait for my answer.", "Tell me what's missing, but don't explain it for me.", "Use only what I give you. If you need more, ask me.", "Keep track of my underdeveloped answers. List them at the end.", "Ask me how and why, not just what."], "tutor": ["Give me a hint before you explain.", "Explain one idea at a time, then wait for me.", "Don't show the answer until I've tried.", "Use only what I give you. If you need more, ask me.", "Ask me to say it back in my own words."], "notes": ["Use only what I give you. If you need more, ask me.", "Don't answer the questions for me.", "Keep each question to one sentence.", "Follow the original order."], "builder": ["Use only what I give you. If you need more, ask me.", "Don't fill in the blanks.", "Keep my headings.", "Tell me if a section of my notes looks thin."], "student": ["Answer one question at a time. Wait while I grade it.", "Don't tell me if an answer is right or wrong.", "Show your reasoning.", "Use only what I give you. If you need more, ask me."], "coach": ["Don't rewrite or fix anything. Point to the spot.", "Give one suggestion at a time. Wait for my response.", "If you point out a problem, explain why it's a problem.", "Be direct. Point out weaknesses, not just strengths.", "Use only what I give you. If you need more, ask me."], "writer": ["Don't rewrite or fix anything. Point to the spot.", "Ask one question at a time. Wait for my answer.", "Keep my voice and my meaning.", "Be direct. Point out weaknesses, not just strengths.", "Ask what I meant before you suggest a change."], "skeptic": ["Ask one question at a time. Wait for my answer.", "Don't rewrite or fix anything. Point to the spot.", "Tell me what I might need to research. Don't find it for me.", "Keep track of the gaps you find. List them at the end."], "debate": ["Make one point at a time. Wait for my response.", "Don't write my response for me.", "Be direct. Point out weaknesses, not just strengths.", "Tell me what I might need to research. Don't find it for me."], "own": ["Ask one question at a time. Wait for my answer.", "Don't show the answer until I've tried.", "Don't do the work for me. Point to what's missing.", "Use only what I give you. If you need more, ask me.", "Keep track of my underdeveloped answers. List them at the end."]};
 
-  /* ---------- Prompt Basics ---------- */
-  var FOUR = "I'm a [year] student in [course], working on [assignment]. [Paste the directions and rubric.] I'm [where you are: just starting, first draft done, studying for the exam]. Act as my [role]. A [role] [what that job does]. [What you want AI to do.] [Two to four rails.]";
-  var ROLES = [
-    ["Scaffold","Quiz partner","Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.","Exam prep, reading"],
-    ["Scaffold","Tutor","Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.","Practice problems, reading"],
-    ["Scaffold","Notes guide builder","Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes.","Reading and watching"],
-    ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory.","Exam prep, after you have notes"],
-    ["Reflector","Feedback coach","Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","Writing, practice problems"],
-    ["Reflector","Writing coach","Act as my writing coach. A writing coach points out what's working and what isn't, explains why, and asks questions that help me improve my own writing.","Writing, while you're drafting"],
-    ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.","Writing, exam prep, reading"],
-    ["Evidence","Practice student","Act as my practice student. A practice student answers the practice test I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
-    ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
-    ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
-  ];
-  function basicsHTML(){
-    return '<p class="sec-lead">Every prompt in this guide has the same four parts.</p><div class="card basic wide">' +
-      '<ol class="parts">' +
-      '<li><strong>Context:</strong> your class, your assignment, and where you are in it. Paste the directions and rubric.</li>' +
-      '<li><strong>Role:</strong> the job you want AI to do, plus what that job does.</li>' +
-      '<li><strong>Help needed:</strong> the one specific thing you want AI to do.</li>' +
-      '<li><strong>Rails:</strong> the limits that keep AI helping you think instead of thinking for you.</li></ol>' +
-      '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
-  }
-  function rolesHTML(){
-    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you. These are examples, not a complete list. Start with your goal, and write your own.</p><div class="grid">';
-    h += ROLES.map(function(r){
-      return '<div class="card role lvl-' + r[0] + '"><span class="tag">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2]) + '</p><p class="note">Good for: ' + esc(r[3]) + '</p><div class="row" style="margin-top:auto">' + copyBtn(r[2], r[1] + " role") + '</div></div>';
-    }).join("");
-    return h + '</div>';
-  }
-
-  /* ---------- Study tasks ---------- */
-  var TASKS = {
-    writing: { help:[["Is my thesis clear?", "Tell me whether my main point is clear, and where it gets fuzzy."], ["Does my structure flow?", "Tell me whether my paragraphs follow a logical order, and where a reader might get lost."], ["Does my evidence hold up?", "Point to any claim that doesn't have enough evidence behind it."], ["Which sentences are unclear?", "Point to sentences that are wordy or unclear. Don't rewrite them."], ["Does it meet the assignment?", "Tell me which rubric criterion my draft meets least, and where."]],
-      name:"Writing",
-      lead:"Use AI to think about your writing, not to write it. Professors set different AI rules for writing, so check your syllabus first.",
-      trap:"Letting AI draft or rewrite your work. Polished sentences feel like your thinking, but the thinking happened in AI, not in you.",
-      strats:[
-        { n:"Brainstorm a Topic", role:"Reflector", why:"Find what you want to write about. You make the choice.",
-          p:"I'm writing a [length] paper for [course] on [assignment topic]. I don't have a topic yet. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Interview me about my interests, one question at a time, to help me figure out what I want to write about. Then give me [number] topic options, not a thesis. Base the options only on what I tell you. I'll make the choice.",
-          next:"Pick one. Then write two sentences in your own words about why it interests you." },
-        { n:"Argue the Other Side", role:"Opponent", why:"Test your argument so you can make it stronger.",
-          p:"Here's my thesis for my [course] paper: [your thesis]. Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin. Push back with one counterpoint at a time and wait for my response. Don't write my rebuttal. Tell me what I might need to research.",
-          next:"If the pushback shows a gap, find sources to fill it. A subject librarian can help." },
-        { n:"Check Your Structure", role:"Reflector", why:"See what your draft actually says. You judge whether it matches what you meant.",
-          p:"I'm writing a [type of paper] for [course]. Here's my draft. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Start with a one-line reverse outline of what each paragraph actually says. Don't add points or reorder anything. Don't give feedback until I ask.",
-          next:"Compare the outline to what you meant to say. Where they don't match is where to revise." },
-        { n:"Feedback on a Draft", role:"Reflector", why:"Get feedback against the assignment, so you know what to revise.",
-          p:"I'm writing a [type of paper] for [course]. Here are my draft, the assignment directions, and the rubric. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Tell me which rubric criterion my draft meets least, and where. Be honest, not just positive. One suggestion at a time. Don't rewrite anything or offer to rewrite it.",
-          next:"Revise it yourself. Then take your draft to the Center for Writing Excellence for feedback from a person." },
-        { n:"Polish Your Wording", role:"Reflector", why:"Flag sentences to fix. You decide how to fix them.",
-          p:"Here's my final draft for [course]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Flag sentences that are awkward, too long, or run-on. Point to them, but don't rewrite them. If you suggest a change, explain why. Keep my voice.",
-          next:"Before you change anything, check: does it still say what I meant, in my voice?" }
-      ],
-      menu:[
-        ["Keep it my work",["Don't rewrite anything or offer to rewrite it.","Don't write sentences for me. Point to the spot instead.","Give me options, not a thesis."]],
-        ["Stick to the assignment",["Stick to the assignment directions and the rubric.","Judge my draft only against the rubric I gave you."]],
-        ["Be honest",["Point out weaknesses, not just strengths.","Tell me the weakest part first."]],
-        ["One at a time",["One suggestion at a time.","Wait for my response before you move on."]],
-        ["Make me think",["Ask me questions about my argument instead of telling me what to say.","Ask me what I meant before you suggest a change."]],
-        ["Protect my voice",["If you suggest a change, explain why.","Keep my voice. Don't make it sound generic.","Don't change my meaning."]]
-      ] },
-    reading: { help:[["Check what stuck", "Ask me questions about [chapter or topic] to find out what I remember."], ["Find my gaps", "Look at my notes on [topic] and tell me what's missing, but don't fill it in."], ["Explain, then check me", "Explain [concept] briefly, then ask me questions about what you just explained."], ["Use what I already know", "Ask me about a topic I know well, then explain [concept] using examples from that topic."], ["Ask me how and why", "Ask me how and why questions about [chapter or topic]."], ["Connect ideas", "Ask me how [idea] connects to [another idea]."]],
-      name:"Reading and Watching",
-      lead:"Use AI to check what stuck after you read or watch, not to skip the reading.",
-      trap:"\"AI can summarize it, so I don't need to read it.\" The summary feels like learning, but you skipped the encoding work that makes it stick. Read it first, write your own summary, then check it.",
-      strats:[
-        { n:"Quiz Me on My Notes", role:"Scaffold", why:"Turn your notes into retrieval practice.",
-          p:"I'm in [course]. Here are my notes on [chapter or topic]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Ask me [number] questions using only my notes. After I answer them all, list the topics I need to study more.",
-          next:"Keep your notes closed for every answer. Study the topics you missed first, then ask to be quizzed again." },
-        { n:"How and Why Questions", role:"Reflector", why:"Ask how and why, then answer in your own words.",
-          p:"I just finished reading about [topic] for [course]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one how or why question about it at a time. I'll answer without looking at the reading. Then tell me what my answer is missing, but don't give me the full answer.",
-          next:"Close the reading before you answer. Then add your best answer to your notes in your own words." },
-        { n:"Skeleton Notes", role:"Scaffold", why:"Turn your own notes into a fill-in-the-blank activity.",
-          p:"Here are my notes from my [course] lecture on [topic]. Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory. Keep my headings and leave blanks for the key terms and ideas. Use only my notes. Don't fill in the blanks.",
-          next:"Fill in the blanks from memory. Then check against your original notes in a different color." },
-        { n:"Note-Taking Guide", role:"Scaffold", why:"Stay active while you read or watch. You take the notes.",
-          p:"I'm about to [read or watch] [title, and pages or length] for [course]. Here are the [chapter headings and key terms, or transcript]. Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes. Make a note-taking guide with headings and questions for me to answer. Use only what I give you, and follow the original order. If I haven't shared enough, ask me before you start. Don't summarize it or answer the questions.",
-          next:"Take your own notes in the guide as you read or watch. Then close it and quiz yourself. If the recording belongs to your instructor, ask before you share the transcript." },
-        { n:"Explain It Back", role:"Reflector", why:"You explain it. AI responds to your thinking without rewriting it.",
-          p:"I read about [concept] for [course]. Here's my explanation in my own words: [your explanation]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Ask me a question instead of correcting me.",
-          next:"Revise your explanation yourself. Tomorrow, explain it again without your notes." }
-      ],
-      menu:[
-        ["Stick to my material",["Use only my notes.","Only ask about what's in the notes I gave you.","If something isn't in my notes, tell me instead of filling it in."]],
-        ["Hold back answers",["Don't show the answer until I've tried.","Don't summarize the reading for me."]],
-        ["One at a time",["Ask one question at a time.","Wait for my answer before you move on."]],
-        ["Make me think",["Ask me how and why questions, not just definitions.","Ask me for an example from my own life.","Make me explain it in my own words."]],
-        ["Feedback, not fixes",["Point out what's missing, but don't rewrite my answer.","Tell me which part is wrong, and let me fix it."]],
-        ["Finish strong",["Keep each question to one sentence.","When we finish, list the topics I missed."]]
-      ] },
-    exam: { help:[["Find my weak topics", "Give me a short pretest on my study guide and show which topics need more attention."], ["Practice recall", "Quiz me on the study guide topics I missed last time."], ["Explain it out loud", "Listen to me explain [topic] and ask questions that show what I left out."], ["Connect topics", "Ask me how [topic] and [another topic] connect."]],
-      name:"Exam Prep",
-      lead:"Use AI to test yourself, not to reread answers. If it feels a little hard, it's working.",
-      trap:"Pasting the study guide into AI and reading its explanation of every item. It feels like studying, but it's rereading someone else's answers. Answer from memory first, then use AI to check you.",
-      strats:[
-        { n:"Diagnostic Pretest", role:"Scaffold", why:"Not sure where to start? A pretest shows you where to focus.",
-          p:"My [course] exam is in [number] days. Here are my notes and the study guide. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Give me a short pretest with two questions for each topic on the study guide. Use only my notes and the study guide. For this pretest, ask all the questions first. No answers until I've answered every question. Then show my strengths and the areas that need more attention.",
-          next:"Spend most of your study time on the areas that need more attention. Don't let AI tell you you're ready." },
-        { n:"Keep Testing Yourself", role:"Scaffold", why:"Retrieval practice, repeated over several days.",
-          p:"Here are my notes from [units or chapters] in [course]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Use only my notes. Last time I missed questions on [topic], so include more of those.",
-          next:"Come back in two or three days and test yourself again. Focus each round on what you missed." },
-        { n:"Map It From Memory", role:"Reflector", why:"You draw the connections. AI asks you to explain them.",
-          p:"Here's a photo of a concept map I drew from memory for my [course] unit on [topic]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me to explain each connection, one at a time. Point out missing or unlabeled links, but don't add them for me.",
-          next:"Add the missing links yourself. In a few days, redraw the map from memory and compare." },
-        { n:"Explain It Out Loud", role:"Reflector", why:"Explain out loud with your notes closed.",
-          p:"I'm going to explain [topic] for [course], with my notes closed. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one question at a time. Point out gaps, but don't explain it for me.",
-          next:"Write down the gaps AI pointed out and study those next. Voice mode works well for this one." }
-      ],
-      menu:[
-        ["Stick to my materials",["Use only my notes and the study guide.","Don't add topics that aren't in my materials."]],
-        ["Hold back answers",["No answers until I've answered every question.","Don't explain it before I try.","Don't suggest answers."]],
-        ["Pace",["Ask one question at a time.","Ask more questions on the topics I missed last time."]],
-        ["Honest feedback",["Show my strengths and the areas that need more attention.","Don't tell me I'm ready. Show me what I missed.","Be direct about wrong answers."]],
-        ["Make me think",["Ask me to explain, not just recall.","Ask me how two topics connect."]],
-        ["Keep my work mine",["Point out gaps in my concept map, but don't add links.","End by listing the topics I should review next."]]
-      ] },
-    problems: { help:[["Get unstuck", "Give me a hint for the next step only."], ["Find my error", "Show me which step has the error, and help me figure out why I made it. Don't fix it for me."], ["Understand the method", "Show me one worked example of [method] and explain why each step works."], ["Get more practice", "Give me a similar problem I haven't seen, without the answer."]],
-      name:"Practice Problems",
-      lead:"Use AI to get unstuck or find your mistake, not to solve it for you. AI makes mistakes too, so check it against your textbook, notes, or answer key.",
-      trap:"Letting AI solve it while you watch. Following a solution feels like understanding, but on the exam you have to produce the steps yourself.",
-      strats:[
-        { n:"Hint, Not the Answer", role:"Scaffold", why:"Get unstuck without giving the problem away.",
-          p:"I'm working on a [course] problem set on [topic]. I'm stuck on this problem: [paste the problem]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Give me a hint for the first step only. Don't solve it or show the next step. Wait for me to try.",
-          next:"Try the step. Still stuck? Ask for a second, smaller hint, not the answer." },
-        { n:"Check My Step", role:"Scaffold", why:"Find where your thinking went off track. You fix it.",
-          p:"Here's my work on a [type of problem] for [course], line by line. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Tell me if there's an error and which line it's on. Tell me what kind of mistake it is, but don't fix it or show the correct answer.",
-          next:"Find and fix the error yourself. Then rework the problem from the start without looking at your old work." },
-        { n:"Worked Example, Then More Like It", role:"Scaffold", why:"Understand why each step works, then do it yourself.",
-          p:"I'm learning [method or problem type] in [course]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Show me one worked example and explain why each step works. Then give me a similar problem I haven't seen and leave all the steps for me. Don't show the answer until I submit mine.",
-          next:"Solve the new problem without looking back at the example." }
-      ],
-      menu:[
-        ["Hold back answers",["Don't solve it.","Don't show the next step.","No answers until I've submitted mine."]],
-        ["Hints, not solutions",["Give me a hint for one step only.","If I'm still stuck, give me a smaller hint, not the answer."]],
-        ["Find, don't fix",["Tell me which line has an error, but don't fix it.","Tell me what kind of mistake it is, not how to fix it."]],
-        ["Make me explain",["Ask me why I chose that step.","Make me name the method before I start."]],
-        ["Practice that stretches me",["Give me problems I haven't seen.","Give me more problems like the one I keep missing."]],
-        ["Stick to my course",["Use only the methods in my notes.","Match the notation my textbook uses."]]
-      ] }
-  };
-  function taskHTML(k){
-    var t = TASKS[k];
-    var h = '<p class="sec-lead">' + esc(t.lead) + '</p><div class="grid">';
-    var jump = t.strats.map(function(s, i){ return '<li><a href="#' + k + '-' + i + '" data-jump="' + k + '-' + i + '">' + esc(s.n) + '</a></li>'; }).join('') +
-      '<li><a href="#' + k + '-help" data-jump="' + k + '-help">Help Needed Menu</a></li><li><a href="#' + k + '-rails" data-jump="' + k + '-rails">Rail Menu</a></li>';
-    h += '<div class="stack"><div class="card alert" role="note" aria-label="Illusion Alert"><h3><span aria-hidden="true">&#9888;</span> Illusion Alert</h3><p>' + esc(t.trap) + '</p></div>' +
-      '<nav class="card jump" aria-label="' + esc(t.name) + ' prompts in this section"><h3>Jump to a prompt</h3><ul>' + jump + '</ul></nav></div>';
-    t.strats.forEach(function(s, i){
-      h += '<div class="card" id="' + k + '-' + i + '" tabindex="-1"><span class="tag">' + esc(s.role) + '</span><h3>' + esc(s.n) + '</h3><p>' + esc(s.why) + '</p>' +
-        '<div class="tpl">' + marked(s.p) + '</div><div class="row">' + copyBtn(s.p, s.n + " prompt") + '</div>' +
-        '<p class="next"><strong>Next step:</strong> ' + esc(s.next) + '</p></div>';
-    });
-    h += '<div class="card wide basic" id="' + k + '-help" tabindex="-1"><h3>' + esc(t.name) + ' Help Needed Menu</h3><p>What do you need right now? Pick one goal and copy it into the Help Needed part of your prompt.</p><div class="menu">' +
-      t.help.map(function(x){ return '<div class="grp"><h4>' + esc(x[0]) + '</h4><ul class="rl"><li><span>' + marked(x[1]) + '</span>' + copyBtn(x[1], x[0], true) + '</li></ul></div>'; }).join('') + '</div></div>';
-    h += '<div class="card wide basic" id="' + k + '-rails" tabindex="-1"><h3>' + esc(t.name) + ' Rail Menu</h3><p>Copy the rails that fit and stack them at the end of your prompt.</p><div class="menu">';
-    t.menu.forEach(function(g){
-      h += '<div class="grp"><h4>' + esc(g[0]) + '</h4><ul class="rl">' + g[1].map(function(r){ return '<li><span>' + esc(r) + '</span>' + copyBtn(r, "rail: " + r, true) + '</li>'; }).join("") + '</ul></div>';
-    });
-    return h + '</div></div></div>';
-  }
-
-  var SECTIONS = [["basics","Parts of a Prompt",basicsHTML],["roles","Roles",rolesHTML],["writing","Writing",function(){return taskHTML("writing");}],
-                  ["reading","Reading and Watching",function(){return taskHTML("reading");}],["exam","Exam Prep",function(){return taskHTML("exam");}],
-                  ["problems","Practice Problems",function(){return taskHTML("problems");}]];
-  var main = document.getElementById("main");
-  main.innerHTML = SECTIONS.map(function(s){
-    return '<section id="' + s[0] + '" aria-labelledby="h_' + s[0] + '"><h2 class="sec" id="h_' + s[0] + '">' + s[1] + '</h2>' + s[2]() + '</section>';
-  }).join("");
-
-  var filters = document.getElementById("filters"), showing = document.getElementById("showing");
-  function show(f, scroll){
-    Array.prototype.forEach.call(filters.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-f") === f ? "true" : "false"); });
-    SECTIONS.forEach(function(s){ document.getElementById(s[0]).hidden = !(f === "all" || f === s[0]); });
-    showing.textContent = f === "all" ? "Showing everything." : "Showing " + SECTIONS.filter(function(s){ return s[0] === f; })[0][1] + ".";
-    if (scroll && document.getElementById("filterbar").getBoundingClientRect().top <= 1){
-      window.scrollTo(0, document.getElementById("sentinel").offsetTop);
-    }
-  }
-  filters.addEventListener("click", function(e){
-    var b = e.target.closest("button"); if (!b) return;
-    var f = b.getAttribute("data-f"); show(f, true);
-    try { history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f); } catch(err){}
-  });
-  var start = (location.hash || "").replace("#", "");
-  show(SECTIONS.some(function(s){ return s[0] === start; }) ? start : "all", false);
-
-  if (window.IntersectionObserver){
-    new IntersectionObserver(function(es){ document.getElementById("filterbar").classList.toggle("stuck", !es[0].isIntersecting); }).observe(document.getElementById("sentinel"));
-  }
-
-  /* Jump menu: scroll to the card and move focus, without changing the section hash */
-  document.addEventListener("click", function(e){
-    var a = e.target.closest("a[data-jump]"); if (!a) return;
-    var el = document.getElementById(a.getAttribute("data-jump")); if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({behavior: (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "start"});
-    el.focus({preventScroll: true});
-  });
-
-  /* Copy handling */
-  var status = document.getElementById("status");
-  document.addEventListener("click", function(e){
-    var btn = e.target.closest(".copy"); if (!btn) return;
-    var c = COPY[+btn.getAttribute("data-c")];
-    function done(){
-      btn.textContent = "Copied!"; btn.classList.add("done");
-      status.textContent = c.label + " copied. Replace the brackets with your own details.";
-      setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("done"); }, 2000);
-    }
-    function fallback(){
-      var ta = document.createElement("textarea"); ta.value = c.text; ta.setAttribute("readonly","");
-      ta.style.position = "absolute"; ta.style.left = "-9999px"; document.body.appendChild(ta);
-      ta.select(); try { document.execCommand("copy"); done(); } catch(err){ status.textContent = "Copy didn't work. Select the text and copy it instead."; }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(c.text).then(done, fallback); } else { fallback(); }
-  });
-})();
+var P=["Context","Role","Help needed","Rails"],PART=[0,1,1,2,3,4,5],S,step,edit;
+/* Steps: 1 class and materials, 2 goal, 3 role, 4 help needed, 5 rails, 6 finished prompt */
+function fresh(){S={task:"",cl:"",tp:"",have:[],hx:"",goal:"",wk:"",roles:[],rt:"",help:"",rails:[],ro:""};step=0;edit=0}fresh();step=-1;
+function end(s){s=s.trim();return !s||/[.!?]$/.test(s)?s:s+"."}
+function low(s){return /^(I\b|I'|[A-Z]{2})/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)}
+function list(a){return a.length>2?a.slice(0,-1).join(", ")+", and "+a[a.length-1]:a.join(" and ")}
+function ctx(){var o="";if(S.task==="other"){if(S.wk.trim())o="I'm working on "+low(S.wk.trim().replace(/^i'?m (working on )?/i,"").replace(/[.!?]$/,""))+(S.cl.trim()?" for "+S.cl.trim():"")+"."}else if(S.cl.trim())o="I'm in "+S.cl.trim()+", "+T[S.task].ph+(S.tp.trim()?" on "+S.tp.trim():"")+".";o=o.replace("something on","something about");
+ var h=S.have.concat(S.hx.trim()?[S.hx.trim()]:[]).map(function(x){return x.replace(/^(my own|my|the|an?) /i,"")});if(o&&h.length)o+=" I have my "+list(h)+".";
+ var g=S.goal.trim().replace(/^(my goal( for today)? is( to)?|i want to|to)\s+/i,"");if(o&&g)o+=" My goal is to "+end(low(g));return o}
+function role(){var a=S.roles.filter(function(k){return k!=="own"}),o="";if(a.length)o="Act as my "+a.map(function(k){return R[k][0].toLowerCase()}).join(" and my ")+". "+a.map(function(k){return R[k][1]}).join(" ");
+ if(S.roles.indexOf("own")>-1&&S.rt.trim())o+=(o?" ":"")+end(a.length?S.rt.trim().replace(/^act as/i,"Also act as"):S.rt);return o}
+function rails(){return S.rails.concat(S.ro.trim()?[end(S.ro)]:[]).join(" ")}
+function vals(){return[ctx(),role(),end(S.help),rails()]}
+/* Rails for the chosen roles. Takes turns when there are two, and skips rails that set the same limit. */
+function kind(x){var m=x.match(/at a time|use only|rewrite|be direct|research|keep track/i);return m?m[0].toLowerCase():x}
+function offer(){var l=S.roles.map(function(k){return RA[k]}),out=[],seen={};for(var i=0;i<5;i++)l.forEach(function(a){var x=a[i];if(x&&!seen[kind(x)]&&out.length<7){seen[kind(x)]=1;out.push(x)}});return out}
+function opt(type,name,val,title,text,on){return'<label><input type="'+type+'" name="'+name+'" value="'+esc(val)+'"'+(on?" checked":"")+'><span>'+(title?"<strong>"+esc(title)+"</strong>":"")+esc(text)+"</span></label>"}
+function fb(h,t,bad){var f=$("fb");if(f){f.className="fb"+(bad?" bad":"");f.innerHTML=h?"<strong>"+esc(h)+"</strong>"+esc(t):""}}
+var DO=/\b(re)?write (me |my |a |an |the |it)|\bsummari[sz]e|\bsolve\b|\bdo (my|it|this)\b|\b(answer|fix|finish|complete) (my|it|this|the)\b/i;
+function doer(x){return DO.test(x.replace(/(don't|do not|without|ask me|have me|let me|make me)[^.]*/gi,""))}
+function build(){if(step<1)return"";var v=vals(),now=PART[step]-1,done=step===6;return'<section class="build" aria-label="Your prompt"><h3>'+(done?"Your prompt":"Your prompt so far")+"</h3>"+P.map(function(p,i){
+ return"<div>"+(done?'<button type="button" data-go="'+[1,3,4,5][i]+'" aria-label="Change '+p+'">Change</button>':"")+"<b>"+p+"</b>"+(v[i]?"<span>"+esc(v[i])+"</span>":'<span class="e">'+(i===now?"You're working on this now.":"Not yet")+"</span>")+"</div>"}).join("")+"</section>"}
+function head(q,h){return'<h2 id="h" tabindex="-1">'+q+"</h2>"+(h?'<p class="q">'+h+"</p>":"")}
+function ex(a){return'<details class="ex"><summary>See examples</summary><ul>'+a.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul></details>"}
+function grp(n,b,two){return'<fieldset><legend class="sr">'+n+'</legend><div class="o'+(two?" two":"")+'">'+b+"</div></fieldset>"}
+var SAVE="<details class=\"sv\"><summary>Save this page to your phone<\/summary><ul><li><strong>iPhone (Safari):<\/strong> tap the Share button, then <em>Add to Home Screen<\/em>.<\/li><li><strong>Android (Chrome):<\/strong> tap the three-dot menu, then <em>Add to Home screen<\/em>.<\/li><li><strong>Laptop:<\/strong> bookmark this page in your browser.<\/li><\/ul><\/details>";
+function draw(focus){var h="",t=T[S.task];
+ $("prog").innerHTML=step>0?P.map(function(p,i){var n=i+1,d=n<PART[step],c=n===PART[step];return'<li class="'+(d?"done":c?"now":"")+'"'+(c?' aria-current="step"':"")+">"+(d?"✓ ":"")+p+(d?'<span class="sr"> done</span>':"")+"</li>"}).join(""):"";
+ if(step===-1)h=head("What do you need?","You don't need AI to study well. If you use it, check your syllabus for your professor's AI policy first.")+'<div class="o"><button type="button" class="s" data-build="1"><strong>Build a prompt</strong><span>Answer a few questions. Get a four-part prompt you can copy.</span></button><button type="button" class="s" data-list="1"><strong>See roles and rails</strong><span>Look through all the examples and copy what you need.</span></button></div>'+SAVE;
+ if(step===0)h=head("What are you working on?","Pick the one that fits best.")+'<div class="o">'+Object.keys(T).map(function(k){return'<button type="button" class="s" data-s="'+k+'"><strong>'+esc(T[k].name)+"</strong></button>"}).join("")+"</div><div class='row'><button type='button' data-home='1'>Back</button></div>";
+ if(step===1)h=(S.task==="other"?head("Tell me about it")+'<label class="f" for="wk">What are you working on?</label><input type="text" id="wk" value="'+esc(S.wk)+'"><label class="f" for="cl">What course is it for? (optional)</label>':head("What course is this for?")+'<label class="f" for="cl">My course</label>')+'<input type="text" id="cl" value="'+esc(S.cl)+'">'+(S.task==="other"?"":'<label class="f" for="tp">My topic (optional)</label><input type="text" id="tp" value="'+esc(S.tp)+'">')+'<fieldset><legend>What materials do you have?</legend><div class="o two">'+t.have.map(function(m){return opt("checkbox","have",m,"",m,S.have.indexOf(m)>-1)}).join("")+'</div></fieldset><label class="f" for="hx">Something else (optional)</label><input type="text" id="hx" value="'+esc(S.hx)+'">';
+ if(step===2)h=head("What's your goal for today?",'<label for="goal">What do you want to learn or finish in this session?</label>')+'<textarea id="goal">'+esc(S.goal)+"</textarea>"+ex(t.goals);
+ if(step===3)h=head("What role should AI take?","Your goal: <em>"+esc(end(S.goal))+"</em> Pick one or two roles that would help.")+grp("Roles",t.roles.map(function(k){return opt("checkbox","role",k,R[k][0],R[k][1],S.roles.indexOf(k)>-1)}).join("")+opt("checkbox","role","own","Write my own","Give AI a job title, then say what that job does.",S.roles.indexOf("own")>-1))+'<div id="ow"></div>';
+ if(step===4){var hs=[].concat.apply([],S.roles.map(function(k){return t.help[k]||["Ask me how and why questions.","Tell me what's missing from my explanation."]})).map(function(x){return x.replace("{t}",S.tp.trim()||"my topic")});
+  h=head("How can AI be most helpful today?",'<label for="help">Write one or two sentences. Say exactly what you want AI to do to help you reach your goal.</label>')+'<textarea id="help">'+esc(S.help)+"</textarea>"+ex(hs.slice(0,4))}
+ if(step===5)h=head("What limits do you want to put on AI?","These are your rails. They keep the thinking with you. Pick two or more.")+grp("Rails",offer().map(function(x){return opt("checkbox","rail",x,"",x,S.rails.indexOf(x)>-1)}).join(""))+'<label class="f" for="ro">Or write your own (optional)</label><input type="text" id="ro" value="'+esc(S.ro)+'">';
+ if(step===6)h=head("Here's your prompt","Read it once. Who does the thinking, you or AI?");
+ if(step>0&&step<6)h+='<div id="fb" class="fb" role="status"></div><div class="row"><button type="button" class="p" id="next">'+(step===5||edit?"See my prompt":"Next")+'</button><button type="button" id="back">Back</button><span class="st" id="st" role="status"></span></div>';
+ h+='<div id="b">'+build()+"</div>";
+ if(step===6)h+='<div class="row"><button type="button" class="p" id="copy">Copy my prompt</button><button type="button" id="over">Build another</button><span class="ok" id="cp" role="status"></span></div><p class="note">Paste it into a new AI chat, then share your materials. If something isn\'t yours, ask before you share it.</p>';
+ $("list").hidden=true;$("m").hidden=false;$("m").innerHTML=h;own();[].forEach.call(document.querySelectorAll("#m textarea"),grow);react();if(focus){$("h").focus({preventScroll:true});if(window.scrollY>$("w").offsetTop)$("w").scrollIntoView()}size()}
+function grow(x){if(x.tagName==="TEXTAREA"){x.style.height="auto";x.style.height=(x.scrollHeight+4)+"px"}}
+function own(){var o=$("ow");if(o)o.innerHTML=S.roles.indexOf("own")>-1?'<label class="f" for="rt">My role</label><textarea id="rt" placeholder="Act as my [job]. A [job] [what that job does].">'+esc(S.rt)+"</textarea>":""}
+function react(){if(step===3){var a=S.roles.filter(function(k){return k!=="own"});if(a.length)fb("Who does the thinking?",a.length>1?"":R[a[0]][2]),a.length>1&&($("fb").innerHTML+=a.map(function(k){return"<div><b>"+R[k][0]+":</b> "+esc(R[k][2])+"</div>"}).join(""));else if(S.roles.length)fb("Who does the thinking?","Say what the job does, so AI knows how to act.");else fb()}
+ if(step===4){if(doer(S.help))fb("Illusion Alert","This asks AI to do the work for you. Could you ask for questions, a hint, or feedback instead?",1);else fb()}
+ if($("b"))$("b").innerHTML=build();size()}
+function stop(){if(step===1&&S.task==="other"){if(!S.wk.trim())return"Say what you're working on."}else if(step===1&&!S.cl.trim())return"Add your course.";if(step===2&&words(S.goal)<3)return"Write a goal you can finish today.";
+ if(step===3){if(!S.roles.length)return"Pick at least one role.";if(S.roles.indexOf("own")>-1&&words(S.rt)<6)return"Say what your role does."}
+ if(step===4){if(words(S.help)<4)return"Say a little more.";if(doer(S.help))return"Change it so you do the work."}
+ if(step===5&&S.rails.length+(words(S.ro)>2?1:0)<2)return"Pick at least two.";return""}
+document.addEventListener("change",function(e){var n=e.target.name,v=e.target.value;if(!n)return;var all=function(){return[].map.call(document.querySelectorAll("[name="+n+"]:checked"),function(x){return x.value})};$("st").textContent="";
+ if(n==="have")S.have=all();if(n==="rail")S.rails=all();
+ if(n==="role"){var a=all();if(a.length>2){e.target.checked=false;$("st").textContent="Two roles is the most. Uncheck one to switch.";return}S.roles=S.roles.filter(function(k){return a.indexOf(k)>-1});if(a.indexOf(v)>-1&&S.roles.indexOf(v)<0)S.roles.push(v);var o=offer();S.rails=S.rails.filter(function(x){return o.indexOf(x)>-1});own()}
+ react()});
+document.addEventListener("input",function(e){var i=e.target.id;if(!/^(cl|tp|hx|wk|goal|rt|help|ro)$/.test(i))return;S[i]=e.target.value;grow(e.target);$("st").textContent="";react()});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("c")){copyOne(b);return}
+ if(b.dataset.home){step=-1;draw(1);return}
+ if(b.dataset.build){fresh();draw(1);return}
+ if(b.dataset.list){showList(1);return}
+ if(b.dataset.s){fresh();S.task=b.dataset.s;step=1;draw(1)}
+ else if(b.dataset.go){step=+b.dataset.go;edit=1;draw(1)}
+ else if(b.id==="next"){var s=stop();if(s){$("st").textContent=s;return}if(edit&&step===1)step=2;else if(edit){for(step=3;step<6&&!stop();)step++;edit=step<6?1:0}else step++;draw(1)}
+ else if(b.id==="back"){step--;edit=0;draw(1)}
+ else if(b.id==="over"){fresh();draw(1)}
+ else if(b.id==="copy")copy()});
+function showList(focus){$("m").hidden=true;$("list").hidden=false;$("prog").innerHTML="";if(focus){$("lh").focus({preventScroll:true});$("w").scrollIntoView()}size()}
+function copyOne(b){put(b.getAttribute("data-t"),function(){b.textContent="Copied!";b.classList.add("y");setTimeout(function(){b.textContent="Copy";b.classList.remove("y")},1800)},function(){b.textContent="Select it"})}
+function put(t,ok,fail){var no=function(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";document.body.appendChild(a);a.select();var w=false;try{w=document.execCommand("copy")}catch(e){}a.remove();if(w)ok();else fail()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(no);else no()}
+function copy(){put(vals().join("\n\n"),function(){$("cp").textContent="Copied!"},function(){$("cp").textContent="Copy didn't work. Select the text and copy it."})}
+/* Canvas frame height */
+var last=0;function size(){try{var h=$("w").offsetHeight+32;if(Math.abs(h-last)<4)return;last=h;var m={subject:"lti.frameResize",height:h};parent.postMessage(m,"*");parent.postMessage(JSON.stringify(m),"*")}catch(e){}}
+addEventListener("resize",size);if(window.ResizeObserver)new ResizeObserver(size).observe($("w"));draw(0);if(/^#(roles|rails)$/.test(location.hash)){showList(0);$(location.hash.slice(1)).scrollIntoView()}})();
 </script>
 </body>
 </html>
