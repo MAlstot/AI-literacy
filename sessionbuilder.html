@@ -427,6 +427,11 @@
   /* A changed answer makes the built session out of date: hide it until the next check. */
   function stale(){ if ($("out").className === "show"){ $("out").className = ""; $("status").textContent = "You made a change. Select Check my session to update your copy."; } }
 
+  /* Students can write any role. These check for the two parts (title, then what the job does), not for a name on our list. */
+  var DO_IT_ROLE = /\b(ghost ?writer|writer|solver|summarizer|answer key|homework helper)\b/i;
+  function roleTitle(r){ return r.split(/[.!?\n]|\bwho\b|\bthat\b/i)[0]; }
+  function roleDescribed(r){ var rest = r.slice(roleTitle(r).length).replace(/^[.!?\s]+/, ""); return words(rest) >= 4; }
+
   function checkPrompt(t){
     var n = 0, c = val("fCtx"), r = val("fRole"), h = val("fHelp"), rl = val("fRails");
     if (!c){ n++; show("fbfCtx","try","Add some context.","<p>Name the class, the topic or assignment, and where you are in it. AI can't see your syllabus or your notes.</p>"); }
@@ -434,9 +439,11 @@
     else if (needsMaterials() && !MATERIAL_RE.test(c + " " + h + " " + rl)){ n++; show("fbfCtx","try","Give AI something to work from.","<p>" + MATERIALS[picked("task")] + " Without it, AI will guess, and its response may not match your class.</p>"); }
     else { show("fbfCtx","ok","AI knows what you're working on.",""); }
 
-    if (!r){ n++; show("fbfRole","try","Who should AI be?","<p>Try a quiz partner, a tutor, a feedback coach, or a curious listener.</p>"); }
-    else if (ROLE_RE.test(r)){ show("fbfRole","ok","That role can keep the thinking with you.","<p>Make sure your rails match it.</p>"); }
-    else { n++; show("fbfRole","try","Check your role.","<p>Will this role do the work for you, or help you do it? Roles like quiz partner, tutor, or feedback coach keep the thinking with you.</p>"); }
+    if (!r){ n++; show("fbfRole","try","Who should AI be?","<p>Pick one of the examples, or write your own. Start with your goal: what kind of help would get you there?</p>"); }
+    else if (DO_IT_ROLE.test(roleTitle(r))){ n++; show("fbfRole","try","Check your role.","<p>Will this role do the work for you, or help you do it? Pick a job that keeps the thinking with you.</p>"); }
+    else if (!roleDescribed(r)){ n++; show("fbfRole","try","Now say what that job does.","<p>A role is a title plus what that job does. Try: \"A [role] asks me... \" or \"A [role] points out...\"</p>"); }
+    else if (ROLE_RE.test(roleTitle(r))){ show("fbfRole","ok","That role can keep the thinking with you.","<p>Make sure your rails match it.</p>"); }
+    else { show("fbfRole","ok","You wrote your own role.","<p>Does it fit your goal and keep the thinking with you? Use your rails to make sure.</p>"); }
 
     var tester = /practice student|test[- ]taker/i.test(r);
     var doer = has(h + " ", DOER_VERBS) && !tester, learn = has(h, LEARN_VERBS), explainOnly = has(h, ["explain"]) && !learn;

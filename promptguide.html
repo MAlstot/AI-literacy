@@ -172,7 +172,7 @@
       '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
   }
   function rolesHTML(){
-    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
+    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you. These are examples, not a complete list. Start with your goal, and write your own.</p><div class="grid">';
     h += ROLES.map(function(r){
       return '<div class="card role lvl-' + r[0] + '"><span class="tag">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2]) + '</p><p class="note">Good for: ' + esc(r[3]) + '</p><div class="row" style="margin-top:auto">' + copyBtn(r[2], r[1] + " role") + '</div></div>';
     }).join("");
