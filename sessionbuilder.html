@@ -333,7 +333,7 @@
       ex:{ reading:"Don't summarize it for me.", writing:"Don't rewrite anything. Point to the spot instead.", problems:"Don't solve it or show the next step.", exam:"Don't explain the answers before I try." } },
     { id:"source", name:"Stick to what I give you",
       find:["only use","use only","only from","only on","only the","stick to","based on","my notes","i've given","i have given","i gave","i give you","information i","the rubric","directions"],
-      ex:{ reading:"Use only my notes.", writing:"Stick to the assignment directions and rubric.", problems:"Use only the problem and my work.", exam:"Use only my notes and study guide." } },
+      ex:{ reading:"Use only what I give you. If you need more, ask me before you start.", writing:"Stick to the assignment directions and rubric.", problems:"Use only the problem and my work.", exam:"Use only my notes and study guide." } },
     { id:"pace", name:"One at a time",
       find:["one at a time","one question","one suggestion","one hint","one thing","two questions","at a time","one step","wait for my","wait for me","after each"],
       ex:{ all:"One question or suggestion at a time. Wait for my response." } },
@@ -378,6 +378,15 @@
     problems:"I won't look at the solution until I've tried every step.",
     exam:"I won't check my notes until I've answered from memory."
   };
+  /* What AI needs from the student so its response matches the class */
+  var MATERIALS = {
+    reading:"AI can't see your textbook or video. Share the chapter headings and key terms, your notes, or the transcript.",
+    writing:"AI can't see your assignment. Share your draft, the directions, or the rubric.",
+    problems:"AI can't see your work. Share the problem and the steps you've tried.",
+    exam:"AI can't see your class. Share your notes or the study guide."
+  };
+  var MATERIAL_RE = /\b(notes|headings?|key terms|vocab\w*|transcript|outline|study guide|draft|paragraph|thesis|rubric|directions|practice test|concept map|my work|my steps|my answers?|slides|paste|pasting|attach\w*|upload\w*|here's|here is|here are|ask me for)\b/i;
+  function needsMaterials(){ var st = strats(); return !(st.length === 1 && st[0] === "Get started"); }
   function hints(){
     var st = strats().filter(function(x){ return MATCH[x]; }), by = {}, order = [];
     st.forEach(function(x){ var k = MATCH[x]; if (!by[k]){ by[k] = []; order.push(k); } by[k].push(x); });
@@ -421,6 +430,7 @@
     var n = 0, c = val("fCtx"), r = val("fRole"), h = val("fHelp"), rl = val("fRails");
     if (!c){ n++; show("fbfCtx","try","Add some context.","<p>Name the class, the topic or assignment, and where you are in it. AI can't see your syllabus or your notes.</p>"); }
     else if (words(c) < 8){ n++; show("fbfCtx","try","A little more detail will help.","<p>Try adding the class name and exactly what you're working on.</p>"); }
+    else if (needsMaterials() && !MATERIAL_RE.test(c + " " + h + " " + rl)){ n++; show("fbfCtx","try","Give AI something to work from.","<p>" + MATERIALS[picked("task")] + " Without it, AI will guess, and its response may not match your class.</p>"); }
     else { show("fbfCtx","ok","AI knows what you're working on.",""); }
 
     if (!r){ n++; show("fbfRole","try","Who should AI be?","<p>Try a quiz partner, a tutor, a feedback coach, or a curious listener.</p>"); }
