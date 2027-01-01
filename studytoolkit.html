@@ -5,91 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Strategy Toolkit | The BEARS AI Basics</title>
 <style>
-  :root{
-    --green:#154734; --terra:#D38B6A; --terra-dk:#9A5236; --pale:#FAEDE6;
-    --sage:#E7EFE9; --char:#1F2A2E; --gray:#5E676B; --line:#D9D4CF; --cream:#FBF8F3;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);color:var(--char);
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5}
-  a{color:var(--terra-dk)}
-  .wrap{max-width:960px;margin:0 auto;padding:16px}
-  header.top{background:var(--green);color:#fff;border-radius:12px 12px 0 0;padding:20px 22px;border-bottom:6px solid var(--terra)}
-  header.top h1{margin:0;font-size:1.6rem;line-height:1.2}
-  header.top p{margin:8px 0 0;color:#E3EDE7}
-  .intro{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:16px 22px;margin-bottom:16px}
-  .intro p{margin:0 0 10px}
-  details.save{background:var(--sage);border-radius:8px;padding:10px 14px}
-  details.save summary{cursor:pointer;font-weight:700;color:var(--green)}
-  details.save ul{margin:8px 0 0;padding-left:20px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-  .filters button{font:inherit;font-size:.95rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;
-       border:2px solid var(--green);background:#fff;color:var(--green)}
-  .filters button[aria-pressed="true"]{background:var(--green);color:#fff}
-  .filters button:focus-visible,.btn:focus-visible,.vbtn:focus-visible{outline:3px solid var(--terra-dk);outline-offset:2px}
-  .stop{margin:0 0 6px;font-size:1.15rem;color:var(--green);border-bottom:2px solid var(--terra);padding-bottom:4px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:0 0 22px}
-  .card{background:var(--pale);border-top:6px solid var(--terra);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column}
-  .card h3{margin:0 0 8px;font-size:1.15rem;color:var(--char)}
-  .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--terra-dk);margin:0 0 8px}
-  .card p.what{margin:0 0 8px}
-  .card ol{margin:0 0 10px;padding-left:20px}
-  .card ol li{margin:0 0 4px}
-  .card img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff;margin:0 0 10px}
-  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 12px;border-radius:8px;
-       background:var(--terra-dk);color:#fff;border:2px solid var(--terra-dk)}
-  .btn.ghost{background:#fff;color:var(--terra-dk)}
-  .vids{margin:8px 0 0}
-  .vbtn{font:inherit;font-size:.88rem;font-weight:600;text-align:left;width:100%;cursor:pointer;margin:6px 0 0;
-        padding:8px 10px;border-radius:8px;border:1.5px solid var(--green);background:#fff;color:var(--green)}
-  .vframe{position:relative;padding-top:56.25%;margin:6px 0 0}
-  .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
-  .note{font-size:.85rem;color:var(--gray);margin:0 0 8px}
-  footer{font-size:.85rem;color:var(--gray);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
-  footer p{margin:0 0 8px}
-  [hidden]{display:none !important}
+:root{--g:#154734;--gd:#0d2c20;--t:#9A5236;--tl:#D38B6A;--ts:#FAEDE6;--ln:#D9D4CF;--ink:#1F2A2E;--mid:#4a5358;--oks:#E8F3EC}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5;padding:16px;background:#fff}
+.w{max-width:820px;margin:0 auto;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+header{background:var(--g);color:#fff;padding:16px 20px;border-bottom:4px solid var(--tl)}header h1{font-size:1.3rem}header p{font-size:.95rem;color:#e1ebe5}
+.in{padding:18px 20px 20px}h2{font-size:1.2rem;color:var(--g);margin-bottom:2px}h2:focus{outline:none}.q{color:var(--mid);margin-bottom:12px}
+h3.stop{font-size:1.05rem;color:var(--g);border-bottom:2px solid var(--tl);padding-bottom:3px;margin:20px 0 10px}
+.o{display:grid;gap:8px}button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:700;padding:10px 20px}
+button.s{text-align:left;font-weight:400;border-color:var(--ln);color:var(--ink);padding:12px 14px}button.s strong{display:block;color:var(--g)}button.s:hover{border-color:var(--g);background:var(--oks)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.p{background:var(--g);color:#fff}.p:hover{background:var(--gd)}
+.k{border:1px solid var(--ln);border-left:6px solid var(--tl);border-radius:8px;margin-bottom:10px;background:#fff}.k[open]{background:var(--ts)}
+.k>summary{cursor:pointer;padding:12px 14px;list-style:none;position:relative;padding-right:44px}.k>summary::-webkit-details-marker{display:none}.k>summary::after{content:"+";position:absolute;right:16px;top:8px;font-size:1.5rem;font-weight:700;color:var(--t)}.k[open]>summary::after{content:"\2212"}
+.k .n{font-size:1.05rem;color:var(--g);display:block}.k .lab{display:inline-block;background:var(--t);color:#fff;border-radius:999px;font-size:.8rem;font-weight:700;padding:1px 10px;margin-bottom:4px}
+.bd{padding:0 14px 14px}.why{background:#fff;border-radius:6px;padding:8px 12px;margin-bottom:10px;border:1px solid var(--ln)}.bd ol{margin:4px 0 10px 22px}.bd li{margin-bottom:4px}
+.bd .m{font-size:.95rem;color:var(--t);margin-top:10px}.bd img{width:100%;max-width:520px;height:auto;border:1px solid var(--ln);border-radius:6px;background:#fff;margin:4px 0 8px;display:block}
+.vbtn{display:block;width:100%;text-align:left;font-size:.95rem;font-weight:600;border-width:1.5px;padding:8px 12px;margin-top:6px}.vframe{position:relative;padding-top:56.25%;margin-top:6px}.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:8px;background:var(--t);color:#fff;border:2px solid var(--t)}.btn.ghost{background:#fff;color:var(--t)}
+.save{margin-top:16px;background:var(--oks);border-radius:8px;padding:10px 14px}.save summary{font-weight:700;color:var(--g);cursor:pointer}.save ul{margin:6px 0 0 20px}
+.nx{background:var(--oks);border-left:6px solid var(--g);border-radius:8px;padding:12px 14px;margin-top:14px}.nx strong{color:var(--g)}.nx button{margin-top:8px;padding:8px 16px}
+footer{font-size:.85rem;color:var(--mid);border-top:1px solid var(--ln);padding:12px 20px}footer p{margin-bottom:6px}footer a{color:var(--t)}.sr{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>Your Study Strategy Toolkit</h1>
-    <p>Study strategies from the science of learning, with guides and short videos you can use in any class.</p>
-  </header>
-  <section class="intro" aria-label="How to use this toolkit">
-    <p>You don't need every strategy for every class. Pick one or two that fit what you're learning, try them in your next study session, and come back for more.</p>
-    <details class="save">
+<div class="w" id="w">
+<header><h1>Your Study Strategy Toolkit</h1><p>Find a strategy that fits what you need today.</p></header>
+<main class="in" id="m"></main>
+<footer>
+    <p>From <strong>The BEARS AI Basics</strong>, Baylor University. Guides marked "BEARS guide" were created for the course with the help of AI. You may share them and use them in any AI tool.</p>
+    <p>Elaboration and Dual Coding posters: <a href="https://www.learningscientists.org/downloadable-materials/" target="_blank" rel="noopener">Six Strategies for Effective Learning</a> by Yana Weinstein, Megan Smith, and Oliver Caviglioli, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Shared unchanged.</p>
+    <p>Videos are hosted on YouTube by their creators and open only when you select them.</p>
+  </footer>
+</div>
+<div id="save" hidden><details class="save">
       <summary>Save this page to your phone</summary>
       <ul>
         <li><strong>iPhone (Safari):</strong> tap the Share button, then <em>Add to Home Screen</em>.</li>
         <li><strong>Android (Chrome):</strong> tap the three-dot menu, then <em>Add to Home screen</em>.</li>
         <li><strong>Laptop:</strong> bookmark this page in your browser.</li>
       </ul>
-    </details>
-  </section>
-
-  <nav aria-label="Filter strategies by learning stop">
-    <ul class="filters" id="filters">
-      <li><button type="button" data-f="all" aria-pressed="true">All strategies</button></li>
-      <li><button type="button" data-f="focus" aria-pressed="false">Focus and energy</button></li>
-      <li><button type="button" data-f="encode" aria-pressed="false">Make it mean something</button></li>
-      <li><button type="button" data-f="schema" aria-pressed="false">Connect ideas</button></li>
-      <li><button type="button" data-f="retrieve" aria-pressed="false">Pull it from memory</button></li>
-      <li><button type="button" data-f="sleep" aria-pressed="false">Rest and sleep</button></li>
-    </ul>
-  </nav>
-  <p class="note" id="status" role="status" aria-live="polite"></p>
-
-  <main id="main"></main>
-
-  <footer>
-    <p>From <strong>The BEARS AI Basics</strong>, Baylor University. Guides marked "BEARS guide" were created for the course with the help of AI. You may share them and use them in any AI tool.</p>
-    <p>Elaboration and Dual Coding posters: <a href="https://www.learningscientists.org/downloadable-materials/" target="_blank" rel="noopener">Six Strategies for Effective Learning</a> by Yana Weinstein, Megan Smith, and Oliver Caviglioli, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Shared unchanged.</p>
-    <p>Videos are hosted on YouTube by their creators and open only when you select them.</p>
-  </footer>
-</div>
-
+    </details></div>
 <script>
 (function(){
   var G = "toolkit/";
@@ -155,71 +110,98 @@
       videos:[["The Benefits of Sleep (3 min)","jZJt9THSjR4"]] }
   ];
 
+
+  /* Each need points to strategies by name, best place to start first, with one line on why it fits. */
+  var NEEDS = [
+    { g:"do", id:"read", label:"I'm going to read or watch something and take notes", pick:[
+      ["Active Reading","It gives you a plan: preview first, take notes in your own words, then check yourself."],
+      ["Elaboration","As you take notes, write down why it happens or how it works."],
+      ["Dual Coding","Use the visuals in the reading, and sketch your own in your notes."]] },
+    { g:"do", id:"notes", label:"I want to study my notes", pick:[
+      ["Retrieval Practice","Rereading can feel like knowing. Close your notes and see what you can remember."],
+      ["Elaboration","Ask why or how about each main idea, and answer in your own words."],
+      ["Dual Coding","Turn part of your notes into a diagram, timeline, or flowchart."]] },
+    { g:"do", id:"problems", label:"I have practice problems to do", ask:"How well do you know this kind of problem?", opts:[
+      { id:"problems-new", label:"It's new, or I keep getting stuck", pick:[
+        ["Worked Examples","Start with a solved problem, so you can see the why behind each step."],
+        ["Concrete Examples","Compare a few examples to see what makes a problem this type."]] },
+      { id:"problems-known", label:"I know the basics", pick:[
+        ["Interleaving","Mix problem types, so you practice choosing the right method."],
+        ["Retrieval Practice","Try each problem without your notes first. Then check."]] }] },
+    { g:"do", id:"exam", label:"I'm studying for an exam or quiz", ask:"How soon is it?", opts:[
+      { id:"exam-soon", notes:true, label:"Tomorrow or the next day", pick:[
+        ["Retrieval Practice","It shows you what you can remember, so you know what to spend your time on."],
+        ["Manage Your Brain's Energy","You don't have much time, so protect your focus."],
+        ["Sleep On It","Skip the all-nighter. Sleep is part of studying."]] },
+      { id:"exam-later", notes:true, label:"In a few days or more", pick:[
+        ["Spaced Practice","You have time to spread it out. Put your sessions on the calendar first."],
+        ["Retrieval Practice","Use it in every session. Pull it from memory, then check."],
+        ["Interleaving","Mix topics in later sessions, so you practice telling them apart."]] }] },
+    { g:"do", id:"plan", label:"I want to plan my study time", pick:[
+      ["Spaced Practice","Start by putting several short sessions on your calendar."],
+      ["Manage Your Brain's Energy","Plan shorter cycles with real breaks."],
+      ["Sleep On It","Plan your sleep, too. It's part of learning."]] },
+    { g:"stuck", id:"focus", label:"I can't focus, or it all feels like too much", pick:[
+      ["Manage Your Brain's Energy","Fewer distractions and smaller pieces leave more of your focus for learning."],
+      ["Sleep On It","It's hard to focus when you're tired."]] },
+    { g:"stuck", id:"stick", label:"I read it or watched it, but it isn't sticking", pick:[
+      ["Elaboration","Explaining why, in your own words, makes you work with the idea."],
+      ["Dual Coding","Turning words into a picture makes you work with the idea a second way."],
+      ["Retrieval Practice","Close the book and see what you can remember. Then you know what to go back to."]] },
+    { g:"stuck", id:"hard", label:"I don't understand a hard idea", pick:[
+      ["Concrete Examples","A real case gives you something to picture."],
+      ["Elaboration","Asking how and why shows you which part is confusing."],
+      ["Dual Coding","Drawing it can show you what the words didn't."]] },
+    { g:"stuck", id:"connect", label:"I know the pieces, but not how they fit together", pick:[
+      ["Concept Mapping","Labeling each line makes you say how the ideas connect."],
+      ["Elaboration","Comparing two ideas shows how they're alike and different."]] },
+    { g:"stuck", id:"forget", label:"I studied, but I forgot it later", pick:[
+      ["Retrieval Practice","Rereading can feel like knowing. Practice remembering without your notes."],
+      ["Spaced Practice","Coming back to it over several days gives you more chances to remember."],
+      ["Sleep On It","Your brain keeps working on what you learned while you sleep."]] }
+  ];
+  var $ = function(id){ return document.getElementById(id); }, from = "";
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
-
-  function cardHTML(c, i){
-    var h = '<article class="card" aria-labelledby="c'+i+'"><h3 id="c'+i+'">'+esc(c.name)+'</h3>';
-    h += '<p class="what">'+esc(c.what)+'</p>';
+  function idx(n){ for (var i=0;i<CARDS.length;i++) if (CARDS[i].name===n) return i; }
+  function card(i, open, lab, why){
+    var c = CARDS[i], N = lab?'h3':'h4', M = lab?'h4':'h5', h = '<details class="k"'+(open?' open':'')+'><summary>'+(lab?'<span class="lab">'+lab+'</span>':'')+'<'+N+' class="n">'+esc(c.name)+'</'+N+'>'+esc(c.what)+'</summary><div class="bd">';
+    if (why) h += '<p class="why"><strong>Why this one?</strong> '+esc(why)+'</p>';
+    h += '<'+M+' class="m">Try it</'+M+'><ol>'+c.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
     if (c.img) h += '<img src="'+G+c.img[0]+'" alt="'+esc(c.img[1])+'" loading="lazy">';
-    h += '<ol>'+c.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
-    if (c.videos){
-      h += '<div class="vids">';
-      c.videos.forEach(function(v, j){
-        var id = 'v'+i+'_'+j;
-        h += '<button type="button" class="vbtn" aria-expanded="false" aria-controls="'+id+'" data-yt="'+esc(v[1])+'">▶ Watch: '+esc(v[0])+'</button>';
-        h += '<div id="'+id+'" class="vslot" hidden></div>';
-      });
-      h += '</div>';
-    }
-    if (c.guide){
-      h += '<div class="acts" style="margin-top:10px">';
-      c.guide.forEach(function(g, k){
-        h += '<a class="btn'+(k?' ghost':'')+'" href="'+g[1]+'" target="_blank" rel="noopener">'+esc(g[0])+'<span class="sr" style="position:absolute;left:-9999px"> (PDF, opens in a new tab)</span></a>';
-      });
-      h += '</div>';
-    }
-    return h + '</article>';
+    if (c.videos) h += '<'+M+' class="m">Watch</'+M+'>'+c.videos.map(function(v,j){ var id='v'+i+'_'+j; return '<button type="button" class="vbtn" aria-expanded="false" aria-controls="'+id+'" data-yt="'+esc(v[1])+'"><span aria-hidden="true">▶</span> '+esc(v[0])+'</button><div id="'+id+'" hidden></div>'; }).join('');
+    if (c.guide) h += '<'+M+' class="m">Take it with you</'+M+'><div class="acts">'+c.guide.map(function(g,k){ return '<a class="btn'+(k?' ghost':'')+'" href="'+g[1]+'" target="_blank" rel="noopener">'+esc(g[0])+'<span class="sr"> for '+esc(c.name)+' (PDF, opens in a new tab)</span></a>'; }).join('')+'</div>';
+    return h+'</div></details>';
   }
-
-  function render(f){
-    var out = "", shown = 0;
-    Object.keys(STOPS).forEach(function(s){
-      if (f !== "all" && f !== s) return;
-      var cs = CARDS.map(function(c,i){return [c,i];}).filter(function(p){return p[0].stop===s;});
-      out += '<section aria-labelledby="h_'+s+'"><h2 class="stop" id="h_'+s+'">'+esc(STOPS[s])+'</h2><div class="grid">';
-      cs.forEach(function(p){ out += cardHTML(p[0], p[1]); shown++; });
-      out += '</div></section>';
-    });
-    document.getElementById("main").innerHTML = out;
-    document.getElementById("status").textContent = "Showing " + shown + (shown === 1 ? " strategy." : " strategies.");
-    resize();
+  function b(to, t, sub){ return '<button type="button" class="s" data-to="'+to+'"><strong>'+esc(t)+'</strong>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</button>'; }
+  function head(t, q){ return '<h2 id="h" tabindex="-1">'+esc(t)+'</h2>'+(q?'<p class="q">'+esc(q)+'</p>':''); }
+  function row(back, more){ return '<div class="row"><button type="button" data-to="'+back+'">Back</button>'+(more||'')+'</div>'; }
+  function results(n, back){
+    return head("Try these", "You don't need all of them. Start with one in your next study session.")+n.pick.map(function(p,k){ return card(idx(p[0]), k===0, k===0?"Start here":"Then try", p[1]); }).join('')+
+      (n.notes?'<div class="nx"><strong>Need to work with your notes first?</strong><p>See ways to do more than reread them.</p><button type="button" data-to="notes" data-from="'+n.id+'">Study my notes</button></div>':'')+
+      row(back, '<button type="button" data-to="start">Start over</button><button type="button" data-to="all">See all strategies</button>');
   }
-
-  document.getElementById("filters").addEventListener("click", function(e){
-    var b = e.target.closest("button"); if (!b) return;
-    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    render(b.getAttribute("data-f"));
+  function view(to){
+    if (to==="start") return head("What do you need?", "Study strategies from the science of learning, with guides and short videos you can use in any class.")+'<div class="o">'+b("pick","Help me pick a strategy","Answer a question or two. Get two or three to try.")+b("all","See all strategies","Look through all "+CARDS.length+".")+'</div>'+$("save").innerHTML;
+    function grp(k){ return '<div class="o">'+NEEDS.filter(function(n){ return n.g===k; }).map(function(n){ return b(n.id,n.label); }).join('')+'</div>'; }
+    if (to==="pick") return head("What are you trying to do, or where are you stuck?", "Pick the one that sounds most like you today.")+'<h3 class="stop">What I\'m trying to do</h3>'+grp("do")+'<h3 class="stop">Where I\'m stuck</h3>'+grp("stuck")+'<div class="o" style="margin-top:20px">'+b("other","Something else")+'</div>'+row("start");
+    if (to==="all"||to==="other") return head(to==="all"?"All strategies":"Look through them all", to==="all"?"Select one to see the steps, videos, and guides.":"Read the one-line descriptions. Open any that sound useful.")+Object.keys(STOPS).map(function(s){ return '<h3 class="stop">'+esc(STOPS[s])+'</h3>'+CARDS.map(function(c,i){ return c.stop===s?card(i):""; }).join(''); }).join('')+row(to==="all"?"start":"pick");
+    for (var i=0;i<NEEDS.length;i++){ var n=NEEDS[i];
+      if (n.id===to) return n.ask ? head(n.ask)+'<div class="o">'+n.opts.map(function(o){ return b(o.id,o.label); }).join('')+'</div>'+row("pick") : results(n,(n.id==="notes"&&from)||"pick");
+      if (n.opts) for (var j=0;j<n.opts.length;j++) if (n.opts[j].id===to) return results(n.opts[j], n.id); }
+    return "";
+  }
+  function go(to, focus){ $("m").innerHTML=view(to); if (focus){ $("h").focus({preventScroll:true}); if (window.scrollY>$("w").offsetTop) $("w").scrollIntoView(); } size(); }
+  document.addEventListener("click", function(e){
+    var x = e.target.closest("button"); if (!x) return;
+    if (x.dataset.to){ from = x.dataset.from || ""; return go(x.dataset.to, 1); }
+    if (x.dataset.yt){ var slot=$(x.getAttribute("aria-controls")), open=x.getAttribute("aria-expanded")==="true"; x.setAttribute("aria-expanded", open?"false":"true"); slot.hidden=open;
+      slot.innerHTML = open?"":'<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/'+x.dataset.yt+'" title="'+esc(x.textContent.replace("▶","").trim())+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'; size(); }
   });
-
-  document.getElementById("main").addEventListener("click", function(e){
-    var b = e.target.closest(".vbtn"); if (!b) return;
-    var slot = document.getElementById(b.getAttribute("aria-controls"));
-    var open = b.getAttribute("aria-expanded") === "true";
-    if (open){ slot.innerHTML = ""; slot.hidden = true; b.setAttribute("aria-expanded","false"); }
-    else {
-      slot.innerHTML = '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute("data-yt")+'" title="'+esc(b.textContent.replace("▶ Watch: ",""))+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
-      slot.hidden = false; b.setAttribute("aria-expanded","true");
-    }
-    resize();
-  });
-
-  function resize(){
-    try { window.parent.postMessage(JSON.stringify({subject:"lti.frameResize", height: document.documentElement.scrollHeight + 10}), "*"); } catch(e){}
-  }
-  window.addEventListener("load", resize);
-  window.addEventListener("resize", resize);
-
-  render("all");
+  /* Canvas frame height */
+  var last=0; function size(){ try{ var h=$("w").offsetHeight+32; if (Math.abs(h-last)<4) return; last=h; var m={subject:"lti.frameResize",height:h}; parent.postMessage(m,"*"); parent.postMessage(JSON.stringify(m),"*"); }catch(e){} }
+  addEventListener("resize",size); if (window.ResizeObserver) new ResizeObserver(size).observe($("w"));
+  addEventListener("hashchange",function(){ if (location.hash==="#all") go("all",1); });
+  go(location.hash==="#all"?"all":"start");
 })();
 </script>
 </body>
