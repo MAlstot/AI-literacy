@@ -91,6 +91,12 @@
   footer{font-size:.85rem;color:var(--ink-mid);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
   footer p{margin:0 0 8px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .card .pp{list-style:none;margin:10px 0 8px;padding:0;border:1px solid #c9d2e4;border-radius:6px;overflow:hidden}
+  .card .pp li{margin:0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;background:#fff}
+  .pp li + li{border-top:1px solid #c9d2e4}
+  .pp li > div{min-width:0;overflow-wrap:anywhere}
+  .pp strong{display:block;color:#385080;font-size:.85em}
+  .pp .copy{flex:none}
 </style>
 </head>
 <body>
@@ -143,13 +149,21 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function marked(s){ return esc(s).replace(/\[([^\]]+)\]/g, '<span class="b">[$1]</span>'); }
   var COPY = [];
-  function copyBtn(text, label, small){
+  var PARTS = ["Context","Role","Help needed","Rails"];
+  /* A prompt is an array of its four parts. Each part copies on its own, to match the Session Builder's four boxes. */
+  function promptHTML(p, label){
+    return '<ul class="pp">' + p.map(function(x, i){
+      return '<li><div><strong>' + PARTS[i] + '</strong> ' + marked(x) + '</div>' + copyBtn(x, label + ", " + PARTS[i], true) + '</li>';
+    }).join("") + '</ul><div class="row">' + copyBtn(p.join("\n\n"), label + ", all four parts", false, "Copy whole prompt") + '</div>';
+  }
+  function copyBtn(text, label, small, words){
+    words = words || "Copy";
     var i = COPY.length; COPY.push({text:text, label:label});
-    return '<button type="button" class="copy' + (small ? ' sm' : '') + '" data-c="' + i + '" aria-label="Copy: ' + esc(label) + '">Copy</button>';
+    return '<button type="button" class="copy' + (small ? ' sm' : '') + '" data-c="' + i + '" aria-label="' + words + ': ' + esc(label) + '">' + words + '</button>';
   }
 
   /* ---------- Prompt Basics ---------- */
-  var FOUR = "I'm a [year] student in [course], working on [assignment]. [Paste the directions and rubric.] I'm [where you are: just starting, first draft done, studying for the exam]. Act as my [role]. A [role] [what that job does]. [What you want AI to do.] [Two to four rails.]";
+  var FOUR = ["I'm a [year] student in [course], working on [assignment]. [Paste the directions and rubric.] I'm [where you are: just starting, first draft done, studying for the exam].", "Act as my [role]. A [role] [what that job does].", "[What you want AI to do.]", "[Two to four rails.]"];
   var ROLES = [
     ["Scaffold","Quiz partner","Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.","Exam prep, reading"],
     ["Scaffold","Tutor","Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.","Practice problems, reading"],
@@ -169,7 +183,7 @@
       '<li><strong>Role:</strong> the job you want AI to do, plus what that job does.</li>' +
       '<li><strong>Help needed:</strong> the one specific thing you want AI to do.</li>' +
       '<li><strong>Rails:</strong> the limits that keep AI helping you think instead of thinking for you.</li></ol>' +
-      '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
+      '' + promptHTML(FOUR, "Four-part template") + '</div>';
   }
   function rolesHTML(){
     var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you. These are examples, not a complete list. Start with your goal, and write your own.</p><div class="grid">';
@@ -187,28 +201,29 @@
       trap:"Letting AI draft or rewrite your work. Polished sentences feel like your thinking, but the thinking happened in AI, not in you.",
       strats:[
         { n:"Brainstorm a Topic", role:"Reflector", why:"Find what you want to write about. You make the choice.",
-          p:"I'm writing a [length] paper for [course] on [assignment topic]. I don't have a topic yet. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Interview me about my interests, one question at a time, to help me figure out what I want to write about. Then give me [number] topic options, not a thesis. Base the options only on what I tell you. I'll make the choice.",
+          p:["I'm writing a [length] paper for [course] on [assignment topic]. I don't have a topic yet.", "Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.", "Interview me about my interests to help me figure out what I want to write about. Then give me [number] topic options, not a thesis.", "One question at a time. Base the options only on what I tell you. I'll make the choice."],
           next:"Pick one. Then write two sentences in your own words about why it interests you." },
         { n:"Argue the Other Side", role:"Opponent", why:"Test your argument so you can make it stronger.",
-          p:"Here's my thesis for my [course] paper: [your thesis]. Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin. Push back with one counterpoint at a time and wait for my response. Don't write my rebuttal. Tell me what I might need to research.",
+          p:["Here's my thesis for my [course] paper: [your thesis].", "Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.", "Push back on my thesis, and tell me what I might need to research.", "One counterpoint at a time. Wait for my response. Don't write my rebuttal."],
           next:"If the pushback shows a gap, find sources to fill it. A subject librarian can help." },
         { n:"Check Your Structure", role:"Reflector", why:"See what your draft actually says. You judge whether it matches what you meant.",
-          p:"I'm writing a [type of paper] for [course]. Here's my draft. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Start with a one-line reverse outline of what each paragraph actually says. Don't add points or reorder anything. Don't give feedback until I ask.",
+          p:["I'm writing a [type of paper] for [course]. Here's my draft.", "Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.", "Start with a one-line reverse outline of what each paragraph actually says.", "Don't add points or reorder anything. Don't give feedback until I ask."],
           next:"Compare the outline to what you meant to say. Where they don't match is where to revise." },
         { n:"Feedback on a Draft", role:"Reflector", why:"Get feedback against the assignment, so you know what to revise.",
-          p:"I'm writing a [type of paper] for [course]. Here are my draft, the assignment directions, and the rubric. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Tell me which rubric criterion my draft meets least, and where. Be honest, not just positive. One suggestion at a time. Don't rewrite anything or offer to rewrite it.",
+          p:["I'm writing a [type of paper] for [course]. Here are my draft, the assignment directions, and the rubric.", "Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.", "Tell me which rubric criterion my draft meets least, and where.", "Be honest, not just positive. One suggestion at a time. Don't rewrite anything or offer to rewrite it."],
           next:"Revise it yourself. Then take your draft to the Center for Writing Excellence for feedback from a person." },
         { n:"Polish Your Wording", role:"Reflector", why:"Flag sentences to fix. You decide how to fix them.",
-          p:"Here's my final draft for [course]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Flag sentences that are awkward, too long, or run-on. Point to them, but don't rewrite them. If you suggest a change, explain why. Keep my voice.",
+          p:["Here's my final draft for [course].", "Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.", "Flag sentences that are awkward, too long, or run-on.", "Point to them, but don't rewrite them. If you suggest a change, explain why. Keep my voice."],
           next:"Before you change anything, check: does it still say what I meant, in my voice?" }
       ],
       menu:[
-        ["Keep it my work",["Don't rewrite anything or offer to rewrite it.","Don't write sentences for me. Point to the spot instead.","Give me options, not a thesis."]],
-        ["Stick to the assignment",["Stick to the assignment directions and the rubric.","Judge my draft only against the rubric I gave you."]],
-        ["Be honest",["Point out weaknesses, not just strengths.","Tell me the weakest part first."]],
-        ["One at a time",["One suggestion at a time.","Wait for my response before you move on."]],
-        ["Make me think",["Ask me questions about my argument instead of telling me what to say.","Ask me what I meant before you suggest a change."]],
-        ["Protect my voice",["If you suggest a change, explain why.","Keep my voice. Don't make it sound generic.","Don't change my meaning."]]
+        ["Keep it my work", ["Don't rewrite anything or offer to rewrite it.", "Give me options, not a thesis."]],
+        ["Stick to the assignment", ["Stick to the assignment directions and the rubric."]],
+        ["Be honest", ["Point out weaknesses, not just strengths."]],
+        ["One at a time", ["One suggestion at a time. Wait for my response before you move on."]],
+        ["Make me think", ["Ask me questions about my argument instead of telling me what to say."]],
+        ["Protect my voice", ["If you suggest a change, explain why.", "Keep my voice. Don't change my meaning."]],
+        ["Keep track of gaps", ["Keep track of the gaps you find. List them at the end."]]
       ] },
     reading: { help:[["Check what stuck", "Ask me questions about [chapter or topic] to find out what I remember."], ["Find my gaps", "Look at my notes on [topic] and tell me what's missing, but don't fill it in."], ["Explain, then check me", "Explain [concept] briefly, then ask me questions about what you just explained."], ["Use what I already know", "Ask me about a topic I know well, then explain [concept] using examples from that topic."], ["Ask me how and why", "Ask me how and why questions about [chapter or topic]."], ["Connect ideas", "Ask me how [idea] connects to [another idea]."]],
       name:"Reading and Watching",
@@ -216,28 +231,28 @@
       trap:"\"AI can summarize it, so I don't need to read it.\" The summary feels like learning, but you skipped the encoding work that makes it stick. Read it first, write your own summary, then check it.",
       strats:[
         { n:"Quiz Me on My Notes", role:"Scaffold", why:"Turn your notes into retrieval practice.",
-          p:"I'm in [course]. Here are my notes on [chapter or topic]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Ask me [number] questions using only my notes. After I answer them all, list the topics I need to study more.",
+          p:["I'm in [course]. Here are my notes on [chapter or topic].", "Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.", "Ask me [number] questions. After I answer them all, list the topics I need to study more.", "Use only my notes. Don't show the answer until I've tried."],
           next:"Keep your notes closed for every answer. Study the topics you missed first, then ask to be quizzed again." },
         { n:"How and Why Questions", role:"Reflector", why:"Ask how and why, then answer in your own words.",
-          p:"I just finished reading about [topic] for [course]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one how or why question about it at a time. I'll answer without looking at the reading. Then tell me what my answer is missing, but don't give me the full answer.",
+          p:["I just finished reading about [topic] for [course].", "Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.", "Ask me how and why questions about it. After I answer, tell me what my answer is missing.", "One question at a time. I'll answer without looking at the reading. Don't give me the full answer."],
           next:"Close the reading before you answer. Then add your best answer to your notes in your own words." },
         { n:"Skeleton Notes", role:"Scaffold", why:"Turn your own notes into a fill-in-the-blank activity.",
-          p:"Here are my notes from my [course] lecture on [topic]. Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory. Keep my headings and leave blanks for the key terms and ideas. Use only my notes. Don't fill in the blanks.",
+          p:["Here are my notes from my [course] lecture on [topic].", "Act as my study guide builder. A study guide builder turns my notes into a study guide with headings and blanks that I fill in from memory.", "Keep my headings and leave blanks for the key terms and ideas.", "Use only my notes. Don't fill in the blanks."],
           next:"Fill in the blanks from memory. Then check against your original notes in a different color." },
         { n:"Note-Taking Guide", role:"Scaffold", why:"Stay active while you read or watch. You take the notes.",
-          p:"I'm about to [read or watch] [title, and pages or length] for [course]. Here are the [chapter headings and key terms, or transcript]. Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes. Make a note-taking guide with headings and questions for me to answer. Use only what I give you, and follow the original order. If I haven't shared enough, ask me before you start. Don't summarize it or answer the questions.",
+          p:["I'm about to [read or watch] [title, and pages or length] for [course]. Here are the [chapter headings and key terms, or transcript].", "Act as my notes guide builder. A notes guide builder asks for my chapter headings, key terms, or transcript, then gives me headings and questions to answer while I read or watch. I take the notes.", "Make a note-taking guide with headings and questions for me to answer.", "Use only what I give you, and follow the original order. If I haven't shared enough, ask me before you start. Don't summarize it or answer the questions."],
           next:"Take your own notes in the guide as you read or watch. Then close it and quiz yourself. If the recording belongs to your instructor, ask before you share the transcript." },
         { n:"Explain It Back", role:"Reflector", why:"You explain it. AI responds to your thinking without rewriting it.",
-          p:"I read about [concept] for [course]. Here's my explanation in my own words: [your explanation]. Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it. Ask me a question instead of correcting me.",
+          p:["I read about [concept] for [course]. Here's my explanation in my own words: [your explanation].", "Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.", "Ask me a question about anything that's missing or unclear.", "Ask me instead of correcting me. Don't rewrite my explanation."],
           next:"Revise your explanation yourself. Tomorrow, explain it again without your notes." }
       ],
       menu:[
-        ["Stick to my material",["Use only my notes.","Only ask about what's in the notes I gave you.","If something isn't in my notes, tell me instead of filling it in."]],
-        ["Hold back answers",["Don't show the answer until I've tried.","Don't summarize the reading for me."]],
-        ["One at a time",["Ask one question at a time.","Wait for my answer before you move on."]],
-        ["Make me think",["Ask me how and why questions, not just definitions.","Ask me for an example from my own life.","Make me explain it in my own words."]],
-        ["Feedback, not fixes",["Point out what's missing, but don't rewrite my answer.","Tell me which part is wrong, and let me fix it."]],
-        ["Finish strong",["Keep each question to one sentence.","When we finish, list the topics I missed."]]
+        ["Stick to my material", ["Use only my notes. If something isn't there, tell me instead of filling it in."]],
+        ["Hold back answers", ["Don't show the answer until I've tried.", "Don't summarize the reading for me."]],
+        ["One at a time", ["Ask one question at a time. Wait for my answer before you move on."]],
+        ["Make me think", ["Ask me how and why questions, not just definitions.", "Ask me for an example from my own life."]],
+        ["Feedback, not fixes", ["Point out what's missing, but don't rewrite my answer."]],
+        ["Keep track of gaps", ["Keep track of my underdeveloped answers. List them at the end."]]
       ] },
     exam: { help:[["Find my weak topics", "Give me a short pretest on my study guide and show which topics need more attention."], ["Practice recall", "Quiz me on the study guide topics I missed last time."], ["Explain it out loud", "Listen to me explain [topic] and ask questions that show what I left out."], ["Connect topics", "Ask me how [topic] and [another topic] connect."]],
       name:"Exam Prep",
@@ -245,25 +260,26 @@
       trap:"Pasting the study guide into AI and reading its explanation of every item. It feels like studying, but it's rereading someone else's answers. Answer from memory first, then use AI to check you.",
       strats:[
         { n:"Diagnostic Pretest", role:"Scaffold", why:"Not sure where to start? A pretest shows you where to focus.",
-          p:"My [course] exam is in [number] days. Here are my notes and the study guide. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Give me a short pretest with two questions for each topic on the study guide. Use only my notes and the study guide. For this pretest, ask all the questions first. No answers until I've answered every question. Then show my strengths and the areas that need more attention.",
+          p:["My [course] exam is in [number] days. Here are my notes and the study guide.", "Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.", "Give me a short pretest with two questions for each topic on the study guide. When I finish, show my strengths and the areas that need more attention.", "Use only my notes and the study guide. For this pretest, ask all the questions first. No answers until I've answered every question."],
           next:"Spend most of your study time on the areas that need more attention. Don't let AI tell you you're ready." },
         { n:"Keep Testing Yourself", role:"Scaffold", why:"Retrieval practice, repeated over several days.",
-          p:"Here are my notes from [units or chapters] in [course]. Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right. Use only my notes. Last time I missed questions on [topic], so include more of those.",
+          p:["Here are my notes from [units or chapters] in [course].", "Act as my quiz partner. A quiz partner asks me questions one at a time and waits for my answer before telling me if I'm right.", "Quiz me on my notes. Last time I missed questions on [topic], so include more of those.", "Use only my notes. Don't show the answer until I've tried."],
           next:"Come back in two or three days and test yourself again. Focus each round on what you missed." },
         { n:"Map It From Memory", role:"Reflector", why:"You draw the connections. AI asks you to explain them.",
-          p:"Here's a photo of a concept map I drew from memory for my [course] unit on [topic]. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me to explain each connection, one at a time. Point out missing or unlabeled links, but don't add them for me.",
+          p:["Here's a photo of a concept map I drew from memory for my [course] unit on [topic].", "Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.", "Ask me to explain each connection, and point out missing or unlabeled links.", "One connection at a time. Don't add links for me."],
           next:"Add the missing links yourself. In a few days, redraw the map from memory and compare." },
         { n:"Explain It Out Loud", role:"Reflector", why:"Explain out loud with your notes closed.",
-          p:"I'm going to explain [topic] for [course], with my notes closed. Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet. Ask me one question at a time. Point out gaps, but don't explain it for me.",
+          p:["I'm going to explain [topic] for [course], with my notes closed.", "Act as my curious listener. A curious listener hears my ideas or explanation and asks questions that show me what I left out or haven't thought about yet.", "Ask me questions about my explanation, and point out gaps.", "One question at a time. Don't explain it for me."],
           next:"Write down the gaps AI pointed out and study those next. Voice mode works well for this one." }
       ],
       menu:[
-        ["Stick to my materials",["Use only my notes and the study guide.","Don't add topics that aren't in my materials."]],
-        ["Hold back answers",["No answers until I've answered every question.","Don't explain it before I try.","Don't suggest answers."]],
-        ["Pace",["Ask one question at a time.","Ask more questions on the topics I missed last time."]],
-        ["Honest feedback",["Show my strengths and the areas that need more attention.","Don't tell me I'm ready. Show me what I missed.","Be direct about wrong answers."]],
-        ["Make me think",["Ask me to explain, not just recall.","Ask me how two topics connect."]],
-        ["Keep my work mine",["Point out gaps in my concept map, but don't add links.","End by listing the topics I should review next."]]
+        ["Stick to my materials", ["Use only my notes and the study guide. Don't add other topics."]],
+        ["Hold back answers", ["No answers until I've answered every question.", "Don't suggest answers."]],
+        ["Pace", ["Ask one question at a time. Wait for my answer before you move on."]],
+        ["Honest feedback", ["Don't tell me I'm ready. Show me what I missed."]],
+        ["Make me think", ["Ask me to explain, not just recall.", "Ask me how two topics connect."]],
+        ["Keep my work mine", ["Point out gaps in my concept map, but don't add links."]],
+        ["Keep track of gaps", ["Keep track of my underdeveloped answers. List them at the end."]]
       ] },
     problems: { help:[["Get unstuck", "Give me a hint for the next step only."], ["Find my error", "Show me which step has the error, and help me figure out why I made it. Don't fix it for me."], ["Understand the method", "Show me one worked example of [method] and explain why each step works."], ["Get more practice", "Give me a similar problem I haven't seen, without the answer."]],
       name:"Practice Problems",
@@ -271,39 +287,40 @@
       trap:"Letting AI solve it while you watch. Following a solution feels like understanding, but on the exam you have to produce the steps yourself.",
       strats:[
         { n:"Hint, Not the Answer", role:"Scaffold", why:"Get unstuck without giving the problem away.",
-          p:"I'm working on a [course] problem set on [topic]. I'm stuck on this problem: [paste the problem]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Give me a hint for the first step only. Don't solve it or show the next step. Wait for me to try.",
+          p:["I'm working on a [course] problem set on [topic]. I'm stuck on this problem: [paste the problem].", "Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.", "Give me a hint for the first step only.", "Don't solve it or show the next step. Wait for me to try."],
           next:"Try the step. Still stuck? Ask for a second, smaller hint, not the answer." },
         { n:"Check My Step", role:"Scaffold", why:"Find where your thinking went off track. You fix it.",
-          p:"Here's my work on a [type of problem] for [course], line by line. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Tell me if there's an error and which line it's on. Tell me what kind of mistake it is, but don't fix it or show the correct answer.",
+          p:["Here's my work on a [type of problem] for [course], line by line.", "Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.", "Tell me if there's an error, which line it's on, and what kind of mistake it is.", "Don't fix it or show the correct answer."],
           next:"Find and fix the error yourself. Then rework the problem from the start without looking at your old work." },
         { n:"Worked Example, Then More Like It", role:"Scaffold", why:"Understand why each step works, then do it yourself.",
-          p:"I'm learning [method or problem type] in [course]. Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections. Show me one worked example and explain why each step works. Then give me a similar problem I haven't seen and leave all the steps for me. Don't show the answer until I submit mine.",
+          p:["I'm learning [method or problem type] in [course].", "Act as my tutor. A tutor helps me understand by explaining ideas a different way and asking questions that help me make connections.", "Show me one worked example and explain why each step works. Then give me a similar problem I haven't seen.", "Leave all the steps of the new problem for me. Don't show the answer until I submit mine."],
           next:"Solve the new problem without looking back at the example." }
       ],
       menu:[
-        ["Hold back answers",["Don't solve it.","Don't show the next step.","No answers until I've submitted mine."]],
-        ["Hints, not solutions",["Give me a hint for one step only.","If I'm still stuck, give me a smaller hint, not the answer."]],
-        ["Find, don't fix",["Tell me which line has an error, but don't fix it.","Tell me what kind of mistake it is, not how to fix it."]],
-        ["Make me explain",["Ask me why I chose that step.","Make me name the method before I start."]],
-        ["Practice that stretches me",["Give me problems I haven't seen.","Give me more problems like the one I keep missing."]],
-        ["Stick to my course",["Use only the methods in my notes.","Match the notation my textbook uses."]]
+        ["Hold back answers", ["Don't solve it or show the next step.", "No answers until I've submitted mine."]],
+        ["Hints, not solutions", ["Give me a hint for one step only. If I'm still stuck, give me a smaller hint."]],
+        ["Find, don't fix", ["Tell me which line has an error and what kind of mistake it is, but don't fix it."]],
+        ["Make me explain", ["Ask me why I chose that step.", "Make me name the method before I start."]],
+        ["Practice that stretches me", ["Give me problems I haven't seen."]],
+        ["Stick to my course", ["Use only the methods in my notes.", "Match the notation my textbook uses."]],
+        ["Keep track of gaps", ["Keep track of the kinds of mistakes I make. List them at the end."]]
       ] }
   };
   function taskHTML(k){
     var t = TASKS[k];
-    var h = '<p class="sec-lead">' + esc(t.lead) + '</p><div class="grid">';
+    var h = '<p class="sec-lead">' + esc(t.lead) + ' <strong>Building your own prompt? Copy one part at a time.</strong></p><div class="grid">';
     var jump = t.strats.map(function(s, i){ return '<li><a href="#' + k + '-' + i + '" data-jump="' + k + '-' + i + '">' + esc(s.n) + '</a></li>'; }).join('') +
       '<li><a href="#' + k + '-help" data-jump="' + k + '-help">Help Needed Menu</a></li><li><a href="#' + k + '-rails" data-jump="' + k + '-rails">Rail Menu</a></li>';
     h += '<div class="stack"><div class="card alert" role="note" aria-label="Illusion Alert"><h3><span aria-hidden="true">&#9888;</span> Illusion Alert</h3><p>' + esc(t.trap) + '</p></div>' +
       '<nav class="card jump" aria-label="' + esc(t.name) + ' prompts in this section"><h3>Jump to a prompt</h3><ul>' + jump + '</ul></nav></div>';
     t.strats.forEach(function(s, i){
       h += '<div class="card" id="' + k + '-' + i + '" tabindex="-1"><span class="tag">' + esc(s.role) + '</span><h3>' + esc(s.n) + '</h3><p>' + esc(s.why) + '</p>' +
-        '<div class="tpl">' + marked(s.p) + '</div><div class="row">' + copyBtn(s.p, s.n + " prompt") + '</div>' +
+        promptHTML(s.p, s.n) +
         '<p class="next"><strong>Next step:</strong> ' + esc(s.next) + '</p></div>';
     });
-    h += '<div class="card wide basic" id="' + k + '-help" tabindex="-1"><h3>' + esc(t.name) + ' Help Needed Menu</h3><p>What do you need right now? Pick one goal and copy it into the Help Needed part of your prompt.</p><div class="menu">' +
+    h += '<div class="card wide basic" id="' + k + '-help" tabindex="-1"><h3>' + esc(t.name) + ' Help Needed Menu</h3><p>What do you need right now? Pick one and copy it into the Help Needed part of your prompt.</p><div class="menu">' +
       t.help.map(function(x){ return '<div class="grp"><h4>' + esc(x[0]) + '</h4><ul class="rl"><li><span>' + marked(x[1]) + '</span>' + copyBtn(x[1], x[0], true) + '</li></ul></div>'; }).join('') + '</div></div>';
-    h += '<div class="card wide basic" id="' + k + '-rails" tabindex="-1"><h3>' + esc(t.name) + ' Rail Menu</h3><p>Copy the rails that fit and stack them at the end of your prompt.</p><div class="menu">';
+    h += '<div class="card wide basic" id="' + k + '-rails" tabindex="-1"><h3>' + esc(t.name) + ' Rail Menu</h3><p>Each group is a different kind of limit. Pick two to four kinds and add them to your prompt.</p><div class="menu">';
     t.menu.forEach(function(g){
       h += '<div class="grp"><h4>' + esc(g[0]) + '</h4><ul class="rl">' + g[1].map(function(r){ return '<li><span>' + esc(r) + '</span>' + copyBtn(r, "rail: " + r, true) + '</li>'; }).join("") + '</ul></div>';
     });
@@ -354,9 +371,9 @@
     var btn = e.target.closest(".copy"); if (!btn) return;
     var c = COPY[+btn.getAttribute("data-c")];
     function done(){
-      btn.textContent = "Copied!"; btn.classList.add("done");
+      var was = btn.getAttribute("data-w") || btn.textContent; btn.setAttribute("data-w", was); btn.textContent = "Copied!"; btn.classList.add("done");
       status.textContent = c.label + " copied. Replace the brackets with your own details.";
-      setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("done"); }, 2000);
+      setTimeout(function(){ btn.textContent = was; btn.classList.remove("done"); }, 2000);
     }
     function fallback(){
       var ta = document.createElement("textarea"); ta.value = c.text; ta.setAttribute("readonly","");
