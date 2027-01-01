@@ -156,7 +156,7 @@
     ["Scaffold","Study guide builder","Act as my study guide builder. A study guide builder gives me structure, like headings and blanks, that I fill in myself.","Reading and watching"],
     ["Reflector","Feedback coach","Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.","Writing, practice problems"],
     ["Reflector","Curious listener","Act as my curious listener. A curious listener hears my explanation and asks questions that show me what I left out.","Exam prep, reading"],
-    ["Evidence","Test-taker","Act as my test-taker. A test-taker completes the test or study guide I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
+    ["Evidence","Practice student","Act as my practice student. A practice student answers the practice test I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes.","Exam prep, after you've studied"],
     ["Opponent","Skeptical reader","Act as my skeptical reader. A skeptical reader questions my claims and points out where my reasoning or evidence is thin.","Writing"],
     ["Opponent","Debate partner","Act as my debate partner. A debate partner takes the other side and makes me defend each point.","Writing, discussion prep"]
   ];
@@ -170,7 +170,7 @@
       '<div class="tpl">' + marked(FOUR) + '</div><div class="row">' + copyBtn(FOUR, "four-part template") + '</div></div>';
   }
   function rolesHTML(){
-    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the role on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
+    var h = '<p class="sec-lead">A role is a title plus what that job does. The higher the level on the AI Cognitive Use Pyramid, the more of the thinking stays with you.</p><div class="grid">';
     h += ROLES.map(function(r){
       return '<div class="card role lvl-' + r[0] + '"><span class="tag">' + esc(r[0]) + '</span><h3>' + esc(r[1]) + '</h3><p>' + esc(r[2]) + '</p><p class="note">Good for: ' + esc(r[3]) + '</p><div class="row" style="margin-top:auto">' + copyBtn(r[2], r[1] + " role") + '</div></div>';
     }).join("");

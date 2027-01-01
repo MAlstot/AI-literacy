@@ -320,7 +320,7 @@
   }
   function clearFb(id){ $(id).className = "fb"; $(id).innerHTML = ""; }
 
-  var ROLE_RE = /\b(quiz|tutor|coach|partner|listener|reviewer|reader|opponent|debate|skeptic|skeptical|study buddy|interview|interviewer|critic|questioner|checker|professor|teacher|instructor|ta|mentor|advisor|adviser|classmate|grader|examiner|peer|builder|test[- ]taker)\b/i;
+  var ROLE_RE = /\b(quiz|tutor|coach|partner|listener|reviewer|reader|opponent|debate|skeptic|skeptical|study buddy|interview|interviewer|critic|questioner|checker|professor|teacher|instructor|ta|mentor|advisor|adviser|classmate|grader|examiner|peer|builder|practice student|test[- ]taker)\b/i;
   var DOER_VERBS = ["solve ","summarize","summarise","write my","write a","write an","write the","rewrite","do my","do it","answer the","answer my","complete","finish my","make me a study guide","fix it","fix my"];
   var LEARN_VERBS = ["quiz","ask me","hint","check","feedback","point out","question","test me","flag","which","where","interview","push back","argue","evaluate","strong","weak"];
   /* Rail types students can stack. Each has detection phrases and an example (task-specific where it matters). */
@@ -364,7 +364,7 @@
     builder:["Study guide builder","A study guide builder gives me structure, like headings and blanks, that I fill in myself."],
     coach:["Feedback coach","A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it."],
     listener:["Curious listener","A curious listener hears my explanation and asks questions that show me what I left out."],
-    tester:["Test-taker","A test-taker completes the test or study guide I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes."],
+    tester:["Practice student","A practice student answers the practice test I wrote, then lets me grade the answers. Don't grade yourself. I'll check my notes."],
     skeptic:["Skeptical reader","A skeptical reader questions my claims and points out where my reasoning or evidence is thin."],
     debate:["Debate partner","A debate partner takes the other side and makes me defend each point."]
   };
@@ -426,13 +426,13 @@
     else if (ROLE_RE.test(r)){ show("fbfRole","ok","That role can keep the thinking with you.","<p>Make sure your rails match it.</p>"); }
     else { n++; show("fbfRole","try","Check your role.","<p>Will this role do the work for you, or help you do it? Roles like quiz partner, tutor, or feedback coach keep the thinking with you.</p>"); }
 
-    var tester = /test[- ]taker/i.test(r);
+    var tester = /practice student|test[- ]taker/i.test(r);
     var doer = has(h + " ", DOER_VERBS) && !tester, learn = has(h, LEARN_VERBS), explainOnly = has(h, ["explain"]) && !learn;
     var withhold = has(rl, RAILS[0].find) || has(rl, RAILS[1].find);
     var manyQs = (h.match(/\?/g) || []).length >= 3;
     if (!h){ n++; show("fbfHelp","try","What do you want AI to do?","<p>Name the exact help you need to reach your goal.</p>"); }
     else if (words(h) < 5){ n++; show("fbfHelp","try","Be more specific.","<p>Say exactly what AI should do, so it doesn't have to guess.</p>"); }
-    else if (doer && !withhold){ n++; show("fbfHelp","warn","This sounds like AI doing the work.","<p>Asking AI to solve, summarize, or write puts it in the Executor role. Look back at your goal. Would a quiz, a hint, or feedback get you there instead?</p>"); }
+    else if (doer && !withhold){ n++; show("fbfHelp","warn","This sounds like AI doing the work.","<p>Asking AI to solve, summarize, or write puts it at the Executor level. Look back at your goal. Would a quiz, a hint, or feedback get you there instead?</p>"); }
     else if (tester){ show("fbfHelp","ok","You're grading AI.","<p>This works best after you've studied. Check AI's answers against your notes, even the confident ones.</p>"); }
     else if (explainOnly){ show("fbfHelp","try","An explanation can be a fine start.","<p>Plan your next step: have AI quiz you, or explain it back in your own words and ask what you missed.</p>"); }
     else if (manyQs && !has(rl, RAILS[3].find)){ show("fbfHelp","try","You asked several questions at once.","<p>AI may answer them all in one long response. Consider the rail “One at a time.”</p>"); }
