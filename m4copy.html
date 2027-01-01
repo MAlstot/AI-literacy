@@ -58,9 +58,9 @@
 
   var SETS = {
     writing: { title: "Try It: Writing", blocks: [
-      { kind:"generic", step:S1, label:"Prompt 1: Generic, with the practice paragraph", tag:SAMPLE_NOTE, text:"Fix this paragraph.\n\n" + PARA },
-      { kind:"rails", step:"Step 2: Start a new chat. Paste and send this first.", label:"Prompt 2: With Rails", text:"I'm a first-year student writing an argumentative paper for my English class. The paper needs to be at least 600 words and no longer than 800. This is my opening paragraph. I need to make sure I have a clear argument. The rest of the paragraphs will be where I go into detail about each concern regarding social media and the evidence. Act as a writing coach and evaluate my first paragraph. Do not rewrite the paragraph or any of the sentences for me. Next, I will give you my paragraph." },
-      { kind:"sample", step:"Step 3: When AI asks for your paragraph, paste this.", label:"Practice paragraph", tag:SAMPLE_NOTE, text:PARA }
+      { kind:"generic", step:S1, label:"Prompt 1: Generic, with the practice paragraph", tag:SAMPLE_NOTE, text:"Help me improve this paragraph.\n\n" + PARA },
+      { kind:"rails", step:"Step 2: Start a new chat. Paste and send this first.", label:"Prompt 2: With Rails", text:"I'm a first-year student writing an argumentative paper for my English class. The paper needs to be at least 600 words and no longer than 800. I've drafted my opening paragraph. The rest of the paper will go into detail about each concern about social media, with evidence. I'll paste my opening paragraph in my next message.\n\nAct as my writing coach. A writing coach points out what's working and what isn't, explains why, and asks questions that help me improve my own writing.\n\nTell me whether my argument is clear, and point to any sentences that might confuse a reader.\n\nDon't rewrite my paragraph or any of my sentences. Don't suggest a thesis for me. Ask me one question at a time and wait for my answer." },
+      { kind:"sample", step:"Step 3: Paste this as your next message, in the same chat.", label:"Practice paragraph", tag:SAMPLE_NOTE, text:PARA }
     ]},
     role: { title: "Optional: Try a Role", blocks: [
       { kind:"rails", step:"Pick one. Copy, paste into a new chat, and send.", label:"Feedback coach, with the practice paragraph", tag:SAMPLE_NOTE, text:"Act as my feedback coach. A feedback coach points out strengths and weaknesses in my work and explains why, without rewriting it.\n\nHere's my paragraph:\n" + PARA },
